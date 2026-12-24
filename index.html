@@ -333,6 +333,75 @@ figcaption:empty{display:none}
 }
 @media(max-width:352px){.cover .beginnings a{gap:1px;font-size:14.5px}.cover .beginnings svg{display:none}}
 
+
+#chapter-frontage{grid-template-areas:"pictures words" "movie words";row-gap:30px}
+#chapter-frontage .drawing{align-self:end}
+.movie{grid-area:movie;align-self:start;min-width:0;padding:0 6px}
+.movie video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#2f2921;box-shadow:0 2px 10px #36210b21}
+.movie figcaption{margin-top:13px}
+#filmTitle{font-weight:640}
+@media(max-width:820px){
+ #chapter-portrait,#chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
+ :is(#chapter-portrait,#chapter-frontage) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage) .prose>:last-child{grid-area:sources;justify-self:start}
+ .movie{margin-top:20px;padding:0}
+}
+@media print{.movie{display:none}}
+
+#places{inset:0;margin:auto;width:min(1250px,100%);max-width:100%;max-height:100%;height:min(1050px,100dvh);background:var(--paper);border:1px solid var(--rule)}
+#places .dtop{background:var(--paper);padding:12px 32px;z-index:2}
+#mapClose{width:46px;height:46px;border:1px solid var(--rule);border-radius:100%}
+#mapTitle{font-size:clamp(34px,4.1vw,50px);font-weight:490;padding-top:7px}
+.layoutMap{position:relative;display:grid;grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr);gap:2.1vw;align-items:start;padding:22px 28px 36px}
+.mapSheet{position:sticky;top:98px}
+#mapSurface{position:relative;max-width:min(100%,calc((100dvh - 152px)*1.09));aspect-ratio:1200/1100;margin:auto;border-block:1px solid var(--rule)}
+#atlas{aspect-ratio:1200/1100;mask-image:none}
+#atlasPlaces{position:absolute;inset:0}
+.mapPlace{position:absolute;border-radius:50%;min-height:0;transition:transform .12s}
+.mapPlace:is(:focus-visible,:hover){outline:2px dashed #665039ac;outline-offset:1px;background:#9f630c11;transform:rotate(-2.5deg)}
+.mapNote{font-size:13px;color:var(--warm);line-height:1.4;text-align:center;max-width:600px;margin:13px auto}
+#atlasStories{padding-inline:2%;padding-bottom:20px}
+#atlasStories p{font:italic 460 calc(22px * var(--text))/1.27 var(--serif);max-width:28ch;color:var(--warm)}
+#atlasStories h3{margin-top:23px;margin-bottom:6px;font-size:28px}
+.mapEntry{width:100%;justify-content:space-between;font-size:16px;line-height:1.24;text-align:left;border-top:1px solid var(--rule);border-radius:0;padding-block:9px;font-weight:450}
+.mapEntry svg{flex:none}
+.mapEntry b{display:block;color:var(--red);font-weight:655;font-size:16px;margin-bottom:2px}
+#atlasStories section:last-child b{color:#24564f}
+.mapEntry:hover b{text-decoration:underline;text-underline-offset:.17em}
+@media(max-width:940px){
+ nav{gap:18px}
+ nav button{font-size:15px}
+ #places .dtop{padding:8px 5vw}
+ .layoutMap{gap:8px;padding:18px 3vw}
+}
+@media(max-width:810px),(max-height:560px){
+ #places .dtop{padding:calc(6px + env(safe-area-inset-top)) 4.5vw 6px}
+ .layoutMap{display:block;padding:12px 2vw 28px}
+ .mapSheet{position:relative;top:auto}
+ #mapSurface{max-width:700px}
+ #atlasStories{max-width:620px;margin:auto}
+ #atlasStories p{text-align:center;margin:22px auto 10px}
+ .mapNote{margin:10px auto;padding-inline:4%;font-size:12px}
+ .mapEntry{min-height:58px}
+ .mapEntry b{font-size:17px}
+}
+@media(max-width:745px){.masthead span{display:none}}
+@media(max-width:510px){
+ nav{gap:clamp(14px,4.8vw,22px)}
+ nav [data-symbol]{display:none}
+ nav button{font-size:16px}
+ #type:before{margin-right:0}
+}
+@media(max-width:405px){nav{gap:3.8vw}nav button{font-size:15px}#type{min-width:30px}.masthead{min-width:33px}}
+@media(max-width:352px){nav button{font-size:14px}nav{gap:3.6vw}#type:before{display:none}#type{font-size:23px}}
+
+.movie video:focus-visible{outline:3px solid #24564f;outline-offset:4px}
+@media(max-height:520px){.movie video{max-height:69svh;object-fit:contain}}
+
 </style>
 </head>
 <body>
@@ -344,6 +413,7 @@ figcaption:empty{display:none}
  <span>The Bell <i>family</i></span></button>
  <nav aria-label="Album tools">
  <button data-panel="index" id="contents"><span data-symbol="list"></span><span>Chapters</span></button>
+ <button data-atlas id="atlasLink" aria-haspopup="dialog"><span data-symbol="map"></span><span>Map</span></button>
  <button data-panel="tree" id="tree"><span data-symbol="tree"></span><span>Family tree</span></button>
  <button data-panel="type" aria-label="Reading options" title="Reading options" id="type">Aa</button>
  </nav>
@@ -359,6 +429,16 @@ figcaption:empty{display:none}
 <dialog id="drawer" aria-labelledby="dialogName">
  <div class="dtop"><h2 id="dialogName"></h2><button id="shut" aria-label="Close"><span data-symbol="close"></span></button></div>
  <div id="detail"></div>
+</dialog>
+<dialog id="places" aria-labelledby="mapTitle">
+ <div class="dtop"><h2 id="mapTitle">The family <i>map</i></h2><button id="mapClose" aria-label="Close map"><span data-symbol="close"></span></button></div>
+ <div class="layoutMap">
+  <div class="mapSheet">
+   <div id="mapSurface"><canvas id="atlas" role="img" aria-label="A pencil map of the Thames in east London with ten illustrated places. Choose a drawing or a place in the list to go to its chapter."></canvas><div id="atlasPlaces"></div></div>
+   <div class="mapNote">A sketch of the neighbourhoods, drawn to fit the page. River course and locations © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</div>
+  </div>
+  <div id="atlasStories"></div>
+ </div>
 </dialog>
 <dialog id="lightbox" aria-labelledby="photoTitle">
  <div class="enlargeTop"><h2 id="photoTitle"></h2><button id="zoom" aria-pressed="false">Zoom in</button><button id="closePicture" aria-label="Close photograph"><span data-symbol="close"></span></button></div>
@@ -556,7 +636,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","marshall":"media/marshall.jpg?v=1a9c5d625a"},films={};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -1849,10 +1929,19 @@ const ir=(year,part,id)=>'https://www.irishgenealogy.ie/files/civil/birth_return
 const dir=(n,width='full')=>'https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:'+n+'/full/'+width+'/0/default.jpg'
 const commons=name=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(name)
 const shelf={
+ londonMums:['A mother remembers the journey','Long Whatton village history · 1943','An account from a mother who attended the Woolwich clinic. She describes the train, tea in the village hall, the family she stayed with and the birth of her son at Whatton House.','https://longwhattonvillage.co.uk/other_pages/historypages/memories.html','Read the recollections'],
+ whattonMums:['Having a baby away from London','University of Leicester · East Midlands Oral History Archive','The recording by Mrs Braisted is under Whatton House. The hospital took women from London during the war. We haven’t found a maternity record for Maud.','https://leicester.omeka.net/exhibits/show/ww2/home/evacuees','Hear the recording'],
+ lough:['What the two entries tell us','Civil registration · 1942 and 1943','The birth indexes for the two girls both give Marshall and their mother’s maiden name of Cheeseman. Long Whatton was in the Loughborough registration district. The index does not name a hospital.','https://www.ukbmd.org.uk/reg/districts/loughborough.html','See the district'],
+ map92:['Lamb Lane on the map','Charles Booth · sheet 92, 1898–99','LSE Library, BOOTH/E/2/47. The patch of green beside Lamb Lane is marked Recreation Ground. Look for Thames Street on the other side of Bridge Street.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_92_-_Millwall,_Greenwich,_Maze_Hill.jpg'),'See the full sheet'],
+ meridianEstate:['Ballard House in Greenwich','Royal Borough of Greenwich · planning report, June 2018','The council lists Ballard House among the blocks of flats built on the Meridian Estate in the 1930s. See paragraph 3.2.','https://greenwich.moderngov.co.uk/Data/Planning%20Board/201806201830/Agenda/Agenda%20item%206%20-%20Holt%20Court%2C%2026%20Horseferry%20Place%2C%20Greenwich.%20SE10.pdf#page=3','Greenwich Council'],
+ flatNumbers:['The flat numbers now','Royal Borough of Greenwich · 12 March 2025','A list for building work gives Ballard House as 1–46. We don’t yet know why the two lists differ.','https://greenwich.moderngov.co.uk/documents/g2224/Public%2Breports%2Bpack%2B12th-Mar-2025%2B14.00%2BCabinet.pdf?T=10#page=113','Council papers'],
+ monk:['The first two names at number 61','1939 Register · Greenwich','William G Monk and Maud E Monk come immediately before Thomas, Harry and Maud Cheeseman. The next three households are numbered 62, 63 and 64. This page gives dates of birth and no relationships.',ar(61596,6730223),'Ancestry'],
+ siemens:['Siemens Brothers at Woolwich','Survey of London · volume 48, pages 124–125','Women assembled telephones at the Woolwich works. The firm made the early Neophones there. The history of the factory doesn’t tell us who worked on a particular telephone.','https://www.ucl.ac.uk/bartlett/sites/bartlett/files/sol-woolwich4-ch2.pdf#page=21','University College London'],
+ works:['Women making telephones','Siemens Brothers factory photographs · 1931','One photograph shows women at work. The next shows rows of new telephones waiting to go out. These were taken when Maud was still a child.','https://www.britishtelephones.com/siemensb/factory.htm','See the photographs'],
  marshallPhoto:['The Marshall family photograph','Family collection · undated','Sam identified this as George Marshall’s family and pointed out his grandmother Pauline on the right. The family caption names the girls as Pauline and Patricia. We haven’t dated the sitting.'],
  fico:['Number 11 today','Fico Bianco · Blackheath','The restaurant gives its address as 10–12 Royal Parade, Blackheath, SE3 0TL. The view from the street can be several years old.','https://www.ficobiancoblackheath.co.uk/','Fico Bianco'],
  frontage:['The three shopfronts','OpenStreetMap contributors','The outline of numbers 10–12 shows the divisions along the front of the building, next to number 13.','https://www.openstreetmap.org/way/636953248','Find the building'],
- pring21:['Doris Pring at school','1921 census · 19 June','The National Archives, RG 15/2851, Lee, district 9, household 143. The index gives 51 Brightfield Road. Doris was born in Lee. George worked on the sewers for Lewisham Council. He gave Sevenoaks as Agnes’s birthplace.',ar(63150,5736419),'Ancestry'],
+ pring21:['Doris Pring at school','1921 census · 19 June','The National Archives, RG 15/2851, Lee, district 9, household 143. The index gives 51 Brightfield Road. The last digit is hard to read on the back of the form. Doris was born in Lee. George worked on the sewers for Lewisham Council. He gave Sevenoaks as Agnes’s birthplace.',ar(63150,5736419),'Ancestry'],
  pring39:['George and Agnes at number 35','1939 Register · Woolwich','The National Archives, RG 101/662F, AZTM. The Prings are on lines 23 and 24, immediately above the Bells. The two families have separate entries at the same address.',ar(61596,9566490),'Ancestry'],
  aislibie:['13 Aislibie Road','1921 census · Lee, household 450','The street name is very faint on the back of the Bells’ form. The address of their neighbours at number 11 is clearer. Look at images 902 and 900.','https://www.ancestry.co.uk/imageviewer/collections/63150/images/2852_0902?pid=5738831','Ancestry'],
  oldLee:['The street that changed its name','Running Past · 5 March 2021','Part of Brightfield Road used to be called Robertson Street. The old maps show where the river ran behind the houses.','https://runner500.wordpress.com/2021/03/05/brightfield-road-the-street-with-two-names-part-1/','Read the history of the street'],
@@ -1918,6 +2007,10 @@ const shelf={
 
 // Each picture has a caption, a description, the source and the rights for that particular picture.
 const albumPhotos={
+ lane:['Greenwich in 1898–99','Lamb Lane follows the top of the green recreation ground. Across Bridge Street, Thames Street is marked in blue and pink.','Detail from Charles Booth’s map of London, sheet 92. LSE Library.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_92_-_Millwall,_Greenwich,_Maze_Hill.jpg'),'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
+ estate:['On the Meridian Estate in Greenwich','Washing is hanging out across the balcony of a red brick block of flats.','© Danny Robinson, Geograph 234983, 28 August 2006.',commons('Meridian_Estate,_Greenwich_-_geograph.org.uk_-_234983.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
+ neophone:['The dial of a Siemens Neophone','A black telephone has a metal dial and a paper label that asks the caller to listen before calling.','Science Museum Group Collection, object 1929-897. © The Board of Trustees of the Science Museum.','https://collection.sciencemuseumgroup.org.uk/objects/co33218/siemens-neophone-telephone-1929','CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'],
+ whatton:['Whatton House, Leicestershire','A large house with lawns and a flower bed below the windows.','© Jerry Evans, Geograph 482649, 1 July 2007.','https://www.geograph.org.uk/photo/482649','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  marshall:['George and Maud with their daughters','A sepia photograph of George and Maud with Patricia in a flowered dress on the left and Pauline in a white dress on the right.','Marshall family photograph, shared by the family. The photographer and date are unknown.','','',''],
  lee:['Lee in 1898–99','On this old map, Aislibie Road runs down the left into Brightfield Road. Meadowcourt Road is on the right, just above the river.','Detail from Charles Booth’s map of London, sheet 119. LSE Library.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_119_-_Lewisham,_Ladywell,_Hither_Green_and_Lee.jpg'),'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  camp:['The Curragh Camp, Ireland, about 1860','A sentry stands beside his box on the right. Timber huts line the road to the left of the clock tower.','Robinson, The Curragh Camp, Ireland, about 1860. Albumen print. Robert O. Dougan Collection, gift of Warner Communications, Inc., x1982-338. Image courtesy of the Princeton University Art Museum.','https://artmuseum.princeton.edu/art/collections/objects/14808','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
@@ -1950,13 +2043,13 @@ const chapters=[
   captions:['Blackheath village on a postcard sent in 1906. You can just see the postmark in the sky.'],
   note:'We can follow the neighbours in street directories every few years. They give us an idea of when each shop changed hands. We don’t have an exact date for John’s move.',refs:['cheese','shop','street','roy06','roy14','cecil','shop12','oldParade']},
 
- {id:'frontage',name:'Finding the shop today',title:'Which window <i>was theirs?</i>',when:'11 Royal Parade',photos:['parade'],
+ {id:'frontage',name:'Finding the shop today',title:'Which window <i>was theirs?</i>',when:'11 Royal Parade',photos:['parade'],film:'parade',
   copy:['If you stand on the heath and look across at Fico Bianco, you’re looking at all three shops at once.',
-  'I had to count the windows to work out which was John’s. In this photograph, taken when the restaurant was called Cactus Pit, start at the left of the black paintwork. The first pair of windows upstairs belonged to number 10. The next two are ours.',
+  'I had to count the windows to work out which was John’s. In this photograph, taken when the restaurant was called Cactus Pit, start at the left of the black paintwork. The first pair of windows upstairs is over number 10. The next two are ours.',
   'Now look down at the little white car. It’s parked right outside the cycle shop.'],
   captions:['Royal Parade in May 2012. Number 11 is the middle of the three black shopfronts.'],
   visit:['See it on Street View',51.467548,.007507,139,14,99],
-  note:'The council listed Cactus Pit at 10–12 in 2011. Fico Bianco gives the same address. The upper windows help us pick out number 11. We don’t know which rooms the family used. Google’s photographs may show an earlier tenant.',refs:['fico','shop12','frontage','roy06','home11','oldParade']},
+  note:'The council listed Cactus Pit at 10–12 in 2011. Fico Bianco gives the same address. The upper windows help us pick out number 11. We don’t know which rooms the family used. Google’s photographs may show an earlier tenant. The film starts with a crop of Ben Sutherland’s photograph and uses an AI-assisted reconstruction of the same view. The shopkeepers and their trades are listed in 1906. The lettering, colours, window displays and blind are guesses.',refs:['fico','shop12','frontage','roy06','home11','oldParade']},
 
  {id:'plumstead',name:'John and Mary’s wedding',title:'A Monday <i>wedding</i>',when:'Plumstead, 21 October 1901',photos:['woolwich','church'],
   copy:['John had his shop in Blackheath by the time he married Mary Mansfield. Both of them gave the same address, 13 The Avenue in Plumstead.',
@@ -2028,7 +2121,7 @@ const chapters=[
  {id:'portrait',part:'Pauline’s family',name:'Pauline and Patricia',title:'The girl in the <i>white dress</i>',when:'The Marshalls',photos:['marshall'],
   copy:['The little girl on the right is Pauline. Her big sister Patricia has managed to get a foot into Pauline’s half of the photograph.',
   'Behind them are their mum and dad, Maud and George Marshall. I love the way Patricia has tucked her chin in and is looking up from under her fringe.',
-  'Imagine getting the whole of Maud’s family into a picture when she was as little as Pauline. You’d have needed room for six children.'],
+  'Imagine getting Maud’s family into a picture when she was as little as Pauline. You’d have needed room for six children.'],
   captions:['George and Maud Marshall with Patricia on the left and Pauline on the right.'],
   note:'The picture came from the family. We don’t know the date or where it was taken. Patricia is the older of the two girls. Their mum was the youngest of the six children listed in Lamb Lane in 1921.',refs:['marshallPhoto','family','wed41','height21']},
 
@@ -2039,25 +2132,58 @@ const chapters=[
   plate:'A slip of the pen on the Cheesemans’ census form',alt:'On a drawing of the Cheesemans’ census form, someone has crossed out Daughter beside James and written Son underneath.',
   note:'James signed the form. We can’t tell who made the correction. The older Maud was his wife. Their daughter Maud Edith was born on 15 March 1920.',refs:['height21','lamb','maud20','ballard','medith']},
 
+ {id:'lane',name:'Finding Lamb Lane',title:'The wrong name <i>on the corner</i>',when:'Greenwich',photos:['lane'],
+  copy:['If we went looking for Maud’s old street today we could walk straight past it. The name on the corner is Bardsley Lane. Mr Bardsley was the vicar.',
+  'It’s easier to find on this map. Put a finger on the green patch marked Recreation Ground, just above St Alfege’s Church. Lamb Lane runs along the top of it.',
+  'Maud’s neighbours included the local weights and measures office at number 22. Next door at number 20 was the coroner’s court.',
+  'Keep an eye on Thames Street, just across the main road. We’ll find three of the children living over there in 1939.'],
+  captions:['Greenwich before Maud was born. Tap the map to find Lamb Lane and Thames Street.'],
+  visit:['Walk along Bardsley Lane',51.481083,-.011761,273,3,95],
+  note:'The map dates from 1898–99. It shows the street without the house numbers. Barbara Ludlow’s walk explains the change of name and has pictures of the lane. The two public buildings opened after this map was made.',refs:['map92','lamb','height21','ballard','meridianEstate']},
+
  {id:'hall',name:'The old Town Hall',title:'The old <i>Town Hall</i>',when:'Greenwich High Road',photos:['hall'],
   visit:['Stand outside the old Town Hall',51.476895,-.016152,347,12,92],
-  copy:['You can still walk down Lamb Lane, though the street sign says Bardsley Lane these days. Of the eight people living at number 42, seven were born in Greenwich. James was the odd one out, a Peckham boy.',
+  copy:['Of the eight people living at number 42, seven were born in Greenwich. James was the odd one out, a Peckham boy.',
   'James worked for the council as a builder’s labourer. He gave the Town Hall as his place of work. The tall clock tower that most of us know was still eighteen years away. In James’s day the clock sat just under a dome.'],
   note:'The old Town Hall is now West Greenwich House at 141 Greenwich High Road. James gave the council’s address. His work could have taken him to building sites anywhere in the borough.',refs:['height21','oldHall','hallNow','lamb']},
+
+ {id:'ballard',name:'The two Mauds at number 61',title:'Who else lived <i>at number 61?</i>',when:'Greenwich, September 1939',photos:['estate'],
+  copy:['There’s washing out on the balcony in this photograph. The flats on the Meridian Estate were still quite new when Maud, Thomas and Harry were living there.',
+  'Thomas was a newsagent. He did a paper round himself. Harry worked as a valet in a hotel.',
+  'Five people gave the address 61 Ballard House. The other two were William Monk and a woman called Maud. Could she be their mum?',
+  'She’s about the right age. The trouble is, the register has no column for how anyone was related. In Lamb Lane we had two Mauds in one house. We may still have them both.'],
+  captions:['The Meridian Estate, Greenwich, in 2006. We don’t know which balcony was theirs.'],
+  note:'The older woman is Maud E Monk. Her birthday in the register would make her about a year younger than James Cheeseman’s wife in 1921. We still need a marriage record. A modern council list ends at 46. On the 1939 page, 61 is followed by 62, 63 and 64.',refs:['monk','ballard','height21','meridianEstate','flatNumbers']},
 
  {id:'phone',name:'Maud at nineteen',title:'Dialling <i>a nought</i>',when:'Greenwich, 1939',draw:'dialPhone',
   copy:['The slowest number to dial on an old telephone was a nought. You took your finger nearly all the way round to the stop. Then you had to wait for the dial to wind itself all the way back.',
   'A little spring inside the telephone pulled the dial back. I wonder if that was one of the parts Maud worked on. At nineteen she had a job setting the tension on telephone mechanisms.',
-  'She was living at 61 Ballard House with two of her big brothers. Thomas was a newsagent who also delivered the papers. Harry was a valet in a hotel.'],
+  'Someone came back to that same line in the register years later. In blue ink, just above Cheeseman, they put her married name, Marshall.'],
   alt:'A black telephone with a round dial. The dial turns to the stop and winds back.',plate:'A telephone of the 1930s',
   note:'Beside Maud’s name the clerk wrote “Mechanism Tension” and “Telephone”. The last word looks like Siemens. We don’t know which part she worked on. The drawings in the Siemens booklet show how a dial spring worked.',refs:['ballard','dial','dial29','medith','probate']},
 
+ {id:'works',name:'A telephone from Woolwich',title:'“Listen <i>before calling”</i>',when:'Woolwich, 1929',photos:['neophone'],
+  copy:['Somebody thought we’d need instructions. There they are on the little paper circle in the middle of the dial. “Listen before calling. Pull dial round to stop & let go.”',
+  'Siemens Brothers made these telephones at Woolwich. In a photograph of the works in 1931 you can see women putting telephones together.',
+  'At the end of the line about Maud’s job there’s a word I think says Siemens. She was eleven when the factory photograph was taken. I’d love to know whether she ended up at one of those benches herself.'],
+  captions:['The Science Museum’s Siemens Neophone. The little line at the bottom was for your own number.'],
+  note:'The 1939 Register gives Maud’s work on telephone mechanisms. The handwriting is difficult to read and we can’t be sure who employed her. The telephone in the museum dates from ten years earlier.',refs:['ballard','dial29','siemens','works']},
+
  {id:'greenwich',name:'George and Maud’s wedding',title:'George <i>and Maud</i>',when:'Greenwich, spring 1941',draw:'meridian',
-  copy:['Maud had just turned twenty-one when she married George Edward Marshall in Greenwich. George was twenty-four. Two years later they had Pauline.',
+  copy:['Maud had just turned twenty-one when she married George Edward Marshall in Greenwich. George was twenty-four. Patricia came along the following year and Pauline the year after that.',
   'Before the war you could set your watch in Greenwich just by looking up the hill. When the big red ball on the Observatory roof dropped, it was one o’clock.',
   'It stayed put all through the war. By the time they got it going again, George and Maud had been married ten years.'],
   alt:'The red Greenwich Time Ball at rest on the roof of Flamsteed House.',plate:'The Royal Observatory at Greenwich',
   note:'George and Maud married between April and June 1941. The Observatory stopped the signal when war broke out. It started again on 3 May 1951 for the Festival of Britain, at noon for a while.',refs:['wed41','maud','gmBirth','gmParents','ballard','medith','signals','wartime','festival','family']},
+
+ {id:'whatton',name:'Why Loughborough?',title:'A long way <i>from Greenwich</i>',when:'The Marshall sisters, 1942–43',photos:['whatton'],
+  copy:['Patricia and Pauline have their feet tangled up together in that photograph. In the birth index the two girls are a hundred miles apart.',
+  'Patricia’s name turns up in Loughborough in 1942. It’s the next column that persuades me we’ve got the right girl. Her mum’s maiden name is Cheeseman, just as it is on Pauline’s entry in Greenwich the following year.',
+  'One London mother described going to Leicestershire to have her baby during the war. She’d been going to a clinic in Woolwich. She went up by train with a party of expectant mothers. In the village hall, over tea, she met the people she’d be staying with.',
+  'When she went into labour, the Women’s Voluntary Service took her to Whatton House. It was a maternity hospital in the Loughborough district.',
+  'That was Mrs Braisted’s journey. I wonder if Maud made it too.'],
+  captions:['Whatton House in 2007. It took in mothers from London during the war.'],
+  note:'The two index entries and the family photograph make a good case for Patricia. Her birth certificate should say where she was born. We can’t tell from the index whether Maud went to Whatton House or stayed elsewhere.',refs:['lough','wed41','marshallPhoto','whattonMums','londonMums']},
 
  {id:'hughes',name:'A flat in Deptford',title:'Number 8, <i>Hughes House</i>',when:'Deptford, 1945',photos:['hughes'],
   copy:['Pauline, I wonder if you recognise these flats. When you were about two, someone called Maud Marshall lived at number 8.',
@@ -2109,9 +2235,343 @@ const people=[
  ['Patricia','Pauline’s sister','Patricia is the older of George and Maud’s two girls in the family photograph. She’s the one in the flowered dress.','portrait']
 ]
 
+/* The river follows the course of the Thames at Greenwich (OpenStreetMap
+   relation 2263653). Banks, streets and the sizes of the buildings are drawn
+   freely. The names double as destinations in the two family histories. */
+const atlasW=1200,atlasH=1100,malachite='#185c55',clay='#9b3824'
+const places=[
+ // Chapter, name, label centre, baseline, target width and height, family.
+ ['iron','Canning Town',405,135,342,133,0],
+ ['hughes','Deptford',117,505,226,160,1],
+ ['lane','Greenwich',281,640,253,172,1],
+ ['frontage','Blackheath',549,695,260,197,0],
+ ['quaggy','Lee',460,879,207,153,0],
+ ['bus','Catford',224,1046,254,193,0],
+ ['works','Woolwich',765,513,251,162,1],
+ ['plumstead','Plumstead',1046,505,262,186,0],
+ ['camp','The Curragh',944,813,424,148,0],
+ ['whatton','Whatton House',964,1011,430,151,1]
+]
+const thames=[[-32,193],[25,168],[95,179],[137,232],[130,304],[140,353],[189,405],[224,423],[254,429],[295,429],[345,416],[380,392],[391,367],[384,333],[359,288],[351,246],[360,222],[379,200],[409,189],[447,194],[470,207],[485,220],[512,250],[537,275],[577,296],[621,305],[667,302],[701,296],[719,296],[758,292],[787,290],[830,292],[855,296],[876,297],[920,300],[948,299],[1037,285],[1052,279],[1072,267],[1085,255],[1111,224],[1132,192],[1145,176],[1170,155],[1196,141],[1220,136],[1249,133]]
+function atlasPath(points,steps=8){
+ let a=[]
+ for(let k=0;k<points.length-1;k++){
+   let b=points[k],c=points[k+1],x=points[k-1]||b,y=points[k+2]||c
+   for(let i=0;i<steps;i++){
+     let t=i/steps,t2=t*t,t3=t*t2
+     a.push([0,1].map(j=>.5*(2*b[j]+(c[j]-x[j])*t+(2*x[j]-5*b[j]+4*c[j]-y[j])*t2+(3*b[j]-3*c[j]-x[j]+y[j])*t3)))
+   }
+ }
+ return [...a,points.at(-1)]
+}
+function drawDistrict(p){
+ // Main roads, the smaller rivers, the docks and heathland.
+ const route=(s,w=9,c='#b49068')=>{
+   let d=atlasPath(s,5).flat()
+   p.line(d,w+2,.47,c);p.line(d,w-1,.95,'#fff9df');p.line(d,1,.37,wood)
+ }
+ const wash=(q,c='#83965f',a=.32)=>p.tone(q,c,a,6,-.95,.22,1.2,moss)
+ const park=[330,483,393,459,467,496,439,582,385,584,338,558]
+ const heath=[316,602,373,558,435,582,483,553,509,626,458,655,388,635,332,645]
+ const common=[958,478,883,471,842,545,904,585,934,575,973,594]
+ wash(park);wash(heath);wash(common);wash([1110,575,1168,527,1210,548,1210,656,1164,628],moss,.18)
+ wash([4,791,91,729,147,873,80,926,3,899],moss,.13)
+ wash([535,921,585,918,581,955,677,945,671,1021,593,1034],moss,.13)
+ for(let A of [
+   [[-15,543],[39,511],[170,497],[214,487],[281,454],[350,452],[437,431],[529,390],[625,405],[743,373],[919,347],[1033,359],[1226,289]],
+   [[7,655],[142,602],[244,549],[282,464],[330,493],[345,575],[420,622],[457,613],[555,566],[709,576],[846,484],[945,404],[1134,340]],
+   [[209,489],[180,600],[214,658],[260,684],[306,727],[268,773],[263,869],[219,914],[240,994],[282,1116]],
+   [[-4,819],[92,783],[159,763],[264,722],[422,737],[574,761],[659,790],[745,774],[802,729]],
+   [[150,747],[106,682],[78,584],[52,503],[96,429]],
+   [[-18,1040],[76,943],[202,900],[381,895],[485,841],[530,771],[496,696],[452,612],[403,565]],
+   [[330,493],[481,482],[585,439],[725,489],[807,536],[961,601],[1154,584],[1214,562]],
+   [[243,489],[240,553],[298,662],[377,635],[437,651],[485,730],[393,853],[398,966],[442,1106]],
+   [[119,208],[187,157],[265,154],[421,142],[559,169],[709,141],[1153,98]],
+   [[358,0],[388,102],[523,139],[591,234],[644,283]],[[484,34],[584,107],[618,155],[820,233],[1043,264]],
+   [[721,389],[841,434],[923,433],[1059,417],[1143,491],[1214,487]],
+   [[1178,317],[1021,370],[1053,520],[1097,593]],
+   [[390,927],[343,812],[411,722],[511,677],[601,701],[670,704]]
+ ])route(A)
+ const stream=(s,w)=>{const a=atlasPath(s).flat();p.line(a,w+3,.62,malachite);p.line(a,w,.96,'#9ec1c0');p.line(a,1.75,.9,white)}
+ stream([[220,1110],[207,973],[213,912],[177,834],[248,726],[236,683],[213,628],[194,548],[231,527],[220,504],[255,486],[239,469],[256,430]],10)
+ stream([[700,943],[618,838],[557,767],[462,744],[394,735],[340,740],[264,721],[247,735]],6.4)
+ stream([[324,141],[400,147],[435,157],[477,221]],11)
+ stream([[405,-5],[430,49],[485,87],[442,139],[464,169],[481,213]],14)
+ for(let q of [[197,244,295,244,301,258,251,260,249,296,241,297,239,259,196,259],[641,161,813,148,816,185,648,199],[836,146,1065,125,1069,159,841,177],[843,196,1064,177,1066,200,852,216]]){
+   p.poly(q,'#bad3cf',1.8,blue);p.hatch(q,6,.3,.9,.45,blue)
+ }
+ // Width and banks vary along the reach. Pencil striations follow the bends.
+ const points=atlasPath(thames,6)
+ const bank=(n,k=0)=>points.flatMap(([x,y],i)=>{
+   const [a,b]=points[Math.max(i-1,0)],[c,d]=points[Math.min(i+1,points.length-1)]
+   let dx=c-a,dy=d-b,L=Math.hypot(dx,dy)||1
+   let w=n*(20+clamp((x-300)/500)*5+1.5*Math.sin(i*.12)+k)
+   return [x-dy/L*w,y+dx/L*w]
+ })
+ let A=bank(-1),B=bank(1)
+ let q=[...A,...Array.from({length:points.length},(_,i)=>B.slice(-2*(i+1),B.length-2*i)).flat()]
+ p.fill(q,'#b9d3cf',.95);p.hatch(q,5.3,-.3,1.38,.35,malachite)
+ for(let n of [-1,1]){
+    p.line(n===1?B:A,2.7,.95,blue)
+    p.line(bank(n,4),1.16,.62,malachite)
+    p.line(bank(n,-4),1.88,.76,white)
+    for(let a of [0,.33,.67,.84]){
+      let e=bank(a*n)
+      for(let j=0;j<e.length-12;j+=Math.ceil(p.f(6,15))*2)
+         p.line(e.slice(j,j+2*Math.ceil(p.f(3,7))),1.5,.68,p.r()<.5?white:malachite)
+    }
+ }
+ // A few long brick viaducts and sleepers sketched between the roads.
+ for(let arc of [[[0,514],[122,485],[212,490],[339,498],[504,473],[713,413],[909,360],[1024,385],[1210,326]],[[3,650],[156,592],[280,674],[433,640],[592,684],[708,650]],[[174,1130],[194,915],[234,836],[278,763],[450,794],[670,844]]]){
+    let line=atlasPath(arc,16)
+    p.line(line.flat(),3,.4,graphite)
+    for(let i=1;i<line.length;i++){
+      let [x,y]=line[i],[a,b]=line[i-1],l=Math.hypot(x-a,y-b)||1
+      p.l(x-(y-b)/l*4.2,y+(x-a)/l*4.2,x+(y-b)/l*4.2,y-(x-a)/l*4.2,1.4,.48,graphite)
+    }
+ }
+}
+function atlasCompass(p,x,y,r){
+ p.at(x,y,r/70,-.02,q=>{
+   q.disk(0,0,47,47,paper,1.8,wood,.9)
+   q.arc(0,0,41,41,1.35,.88,stone)
+   for(let i=0;i<32;i++)q.at(0,0,1,i*TAU/32,a=>a.l(0,44,0,i%4?49:53,1.45,.92,bronze))
+   for(let i=0;i<8;i++)q.at(0,0,1,i*TAU/8,a=>{
+     const r=i%2?39:67,w=i%2?6:11
+     a.poly([0,0,-w,-w,0,-r],i===0?clay:graphite,1.5)
+     a.poly([0,0,w,-w,0,-r],white,1.5)
+   })
+   q.disk(0,0,6,6,bronze,2)
+   q.text(1,-72,'N',30,{weight:560})
+ })
+}
+function atlasTrees(p,places){
+ for(let [x,y,s=1] of places){
+   p.at(x,y,s,p.around(.1),q=>{
+     q.l(-11,1,14,1,3,.38,moss)
+     q.l(-2,0,0,-29,4.8,.9,wood)
+     let shape=q.oval(-1,-40,16,23)
+     q.fill(shape,'#c3c69a',.95)
+     q.hatch(shape,3.8,-1.3,1.7,.67,moss)
+     for(let j=0;j<18;j++){
+        let a=j*TAU/18
+        q.arc(14*Math.cos(a),-40+20*Math.sin(a),q.f(4,7),q.f(5,9),1.65,.67,moss,a-1.3,a+1.42)
+     }
+     q.line([-1,-1,0,-33,5,-49],1.8,.88,graphite)
+     q.line([0,-19,-6,-29,-9,-43],1.4,.83,graphite)
+   })
+ }
+}
+function barge(p,x,y,s,colour=clay){
+ p.at(x,y,s,-.036,q=>{
+   q.shade(0,1,75,6,45,blue)
+   q.poly([-70,-15,-43,-12,68,-14,55,1,-58,-1],graphite,2.3)
+   q.l(-67,-10,60,-10,2.3,.93,white)
+   q.l(-17,-13,-17,-117,3.1)
+   q.l(-16,-109,70,-13,1.44)
+   q.l(-17,-98,-74,-16,1.43)
+   const a=q.poly([-12,-97,-12,-21,47,-19,20,-43],colour,2.66,ink,.91,.89)
+   q.hatch(a,4.7,-.85,1.35,.64)
+   q.poly([-21,-91,-24,-26,-60,-20],paper,2.2)
+   for(let i=0;i<3;i++)q.l(-24,-79+16*i,-32-10*i,-22,1.3,.72,bronze)
+   q.line([-61,-12,-66,-21,-46,-21,-42,-14],2.2)
+   q.poly([-16,-117,6,-114,-16,-110],clay,1.45)
+   q.bez(-88,2,-35,4,-15,9,27,6,2.6,.88,white)
+ })
+}
+function belfry(p,x,y,s){
+ p.at(x,y,s,0,q=>{
+   q.shade(-2,0,111,8,76)
+   q.poly([-88,-72,4,-72,32,-43,28,0,-88,0],paper,2.4)
+   q.poly([-98,-41,-75,-77,-9,-77,22,-42],blue,2,graphite,.8,.64)
+   q.hatch([-98,-41,-75,-77,-9,-77,22,-42],5,-1.1,1.55,.63)
+   for(let a=-78;a<-1;a+=20){
+     q.rect(a,-31,10,24,stone,1.7);q.arc(a+5,-31,5,8,1.9,.95,graphite,Math.PI,TAU)
+     q.l(a+5,-35,a+5,-8,1.5)
+   }
+   q.poly([-18,1,-18,-60,26,-105,71,-62,71,1],paper,3)
+   q.line([-24,-58,26,-111,78,-55],3.2)
+   q.line([-15,-53,26,-99,70,-51],1.86)
+   for(let x of [4,20,36]){
+     q.poly([x,-32,x,-58,x+6,-69,x+12,-58,x+12,-32],stone,1.8)
+     q.l(x+6,-63,x+6,-32,1.5);q.l(x,-49,x+13,-49,1.42)
+   }
+   q.poly([12,0,12,-17,25,-28,39,-17,39,0],wood,2.3)
+   q.l(25,-20,25,0,1.9)
+   for(let a of [4,52])q.rect(a,-17,7,16,stone,1.35)
+   q.rect(11,-129,30,20,paper,2.2)
+   for(let a of [15,29]){q.rect(a,-123,8,13,graphite,1.4);q.disk(a+4,-115,3,5,bronze,1)}
+   q.poly([7,-128,25,-152,44,-128],blue,2.3)
+   q.l(25,-146,25,-164,2.3);q.l(19,-158,31,-158,1.45)
+ })
+}
+function dome(p,x,y,s){
+ p.at(x,y,s,0,q=>{
+   q.shade(1,2,81,8,38)
+   q.rect(-71,-50,142,49,paper,2.6)
+   q.box(-70,-49,139,46,brick,.57,6,-1.25,.39)
+   q.poly([-77,-48,-51,-80,51,-80,76,-48],paper,2.2)
+   q.box(-47,-78,96,29,blue,.52,3,-.65,.38)
+   for(let a of [-64,-44,-24,-4,16,36,56]){
+     q.rect(a,-39,11,24,blue,1.5)
+     q.l(a+5,-37,a+5,-15,1.16,.97,white)
+     q.l(a+1,-25,a+11,-25,1.26,.94,white)
+   }
+   for(let a of [-36,-4,28])q.rect(a,-67,10,14,white,1.6)
+   q.rect(-19,-100,38,18,graphite,2)
+   q.l(0,-95,0,-160,4.1)
+   q.disk(0,-127,16,16,clay,2.6)
+   q.arc(1,-126,12,12,1.75,.97,white,3.5,4.36)
+   q.l(-76,-50,77,-50,3.5,.96,ink)
+   q.l(-69,-45,69,-45,2,.91,white)
+ })
+}
+function wharves(p){
+ const woodcut='#5d6767'
+ for(let [x,y,s]of [[684,134,.81],[823,121,.67],[936,109,.72],[1036,94,.69]]){
+   p.at(x,y,s,-.035,q=>{
+     for(let a=0;a<3;a++){
+       let b=-66+a*45,h=q.f(29,53)
+       q.poly([b,0,b,-h,b+23,-h-19,b+46,-h,b+46,0],paper,2.5,woodcut)
+       q.box(b+2,-h,40,h-2,brick,.3,6,-1,.55)
+       q.rect(b+6,-h+14,16,h-15,woodcut,2)
+       q.l(b+30,-h+7,b+30,-h+21,7,.6,woodcut)
+     }
+     q.rect(-75,-80,18,82,brick,1.8)
+     q.l(-78,-80,-53,-80,5,.97,woodcut)
+     q.line([62,-59,68,-125,79,-125,88,-30],3,.85,ink)
+     q.line([39,-94,129,-145,47,-81,39,-94],3.5,.94,woodcut)
+     q.l(80,-126,129,-145,1.8)
+     q.l(125,-141,125,-65,1.5)
+     q.arc(126,-60,4,7,1.7,.87,ink,0,Math.PI*1.6)
+     q.l(-80,3,132,3,2.5,.63,graphite)
+   })
+ }
+}
+function estateBlock(p,x,y){
+ p.at(x,y,.96,0,q=>{
+   q.shade(0,1,91,6,45)
+   // A recessed gallery and two stair towers seen from the courtyard.
+   q.poly([-74,1,-74,-88,67,-88,80,-74,82,-1],paper,2.7)
+   q.box(-72,-86,141,84,brick,.49,4,-1.2,.47)
+   q.poly([-75,-83,-65,-99,66,-98,78,-82],blue,2.7)
+   q.rect(-55,-90,6,-19,brick,1.9);q.rect(40,-88,6,-23,brick,1.9)
+   for(let j=0;j<4;j++){
+     let y=-76+j*20
+     for(let i=0;i<6;i++){
+       let x=-67+i*21
+       q.rect(x,y,10,14,paper,1.55);q.l(x+2,y+6,x+10,y+6,1.7)
+     }
+     q.rect(-20,y+10,100,5,paper,1.4)
+   }
+   q.rect(56,-94,25,92,paper,2.1);q.rect(53,-96,31,5,graphite,1.6)
+   for(let j=0;j<4;j++)q.rect(62,-84+j*20,13,15,blue,1.6)
+   for(let j=0;j<3;j++)q.rect(-16+19*j,-33,15,14,white,1.2)
+ })
+}
+function countryside(p){
+ p.rect(706,618,466,456,paper,1.7,bronze,.86,.96)
+ p.rect(714,626,451,440,null,1.1,wood)
+ for(let [x,y]of [[714,626],[1165,626],[1165,1066],[714,1066]]){
+   p.disk(x,y,6,6,white,1.6,bronze)
+   p.disk(x,y,1.7,1.7,clay,1)
+ }
+ p.text(938,684,'FURTHER AFIELD',32,{face:'DM Sans',weight:600,track:3,col:lightInk})
+ p.bez(755,862,878,859,914,863,1121,862,1.76,.5,bronze)
+ p.at(782,792,.65,0,q=>{
+   q.bez(-69,-31,-35,-96,-10,-57,64,-94,2.8,.7,moss)
+   q.bez(-71,-52,-25,-92,19,-28,67,-68,1.85,.88,moss)
+   for(let [x,y]of [[-34,-11],[44,-28],[0,16]]){
+     q.poly([x-43,y,x-4,y-77,x+35,y],white,2.9)
+     q.poly([x-4,y-77,x+6,y,x+35,y],stone,2,wood,.8,.61)
+     q.poly([x-4,y-50,x-17,y,x+3,y],blue,1.7)
+     q.l(x-4,y-75,x-4,y-87,2)
+   }
+   q.l(-67,17,52,17,3,.8)
+ })
+ p.at(782,976,.73,0,q=>{
+   q.shade(0,0,80,7,55)
+   q.rect(-71,-81,142,81,paper,2.2)
+   q.box(-70,-79,140,78,stone,.32,5,-1,.36)
+   q.poly([-80,-83,-63,-103,57,-103,78,-83],lightInk,2.4)
+   q.l(-79,-81,78,-81,3);q.l(-77,-75,73,-75,2.56)
+   for(let x of [-56,-22,34,59])q.rect(x,-112,8,20,paper,2.2)
+   for(let i=0;i<7;i++){
+     const x=-60+i*18.9
+     for(let y of [-66,-42,-19]){
+       q.rect(x,y,9,16,blue,1.7)
+       q.l(x+4,y,x+4,y+15,1.46,.9,white);q.l(x,y+8,x+9,y+8,1.56,.8,white)
+     }
+   }
+   q.rect(-8,-23,16,25,wood,2.75);q.l(-15,-24,15,-24,2.4)
+ })
+ p.text(993,754,'County Kildare',34,{style:'italic',col:graphite})
+ p.text(995,951,'Leicestershire',34,{style:'italic',col:graphite})
+}
+function plateMap(){
+ const p=new Pencil(24189)
+ drawDistrict(p)
+ wharves(p)
+ p.text(238,324,'Isle of Dogs',33,{style:'italic',col:lightInk})
+ p.text(697,313,'THAMES',32,{face:'DM Sans',track:6,col:'#254f55',weight:565,rot:-.04})
+ p.text(865,176,'Royal Docks',33,{style:'italic',col:graphite,rot:-.089})
+ p.text(225,779,'Ravensbourne',26,{style:'italic',col:malachite,rot:-1.01})
+ p.text(570,742,'Quaggy',28,{style:'italic',col:malachite,rot:.22})
+ atlasCompass(p,105,89,64)
+ barge(p,942,298,.91)
+ barge(p,321,425,.57,brick)
+ birds(p,189,225,.77,3);birds(p,691,658,.79,4)
+ for(let [x,y,s]of [[415,966,.85],[62,668,.62],[553,341,.58],[71,248,.5]])birds(p,x,y,s,2)
+ for(let [x,y,s,n]of [[82,578,.126,3],[301,693,.161,3],[250,198,.133,3],[23,356,.133,3],[933,374,.129,3],[1122,392,.124,3],[825,565,.147,2],[636,426,.17,4],[315,1023,.164,4],[566,868,.142,4]])terrace(p,x,y,s,n)
+ atlasTrees(p,[[106,863,.8],[352,626,.75],[647,810,.73],[377,639,.89],[385,616,.66],[431,595,.82],[351,533,.74],[468,525,.61],[634,547,1.3],[661,728,.59],[664,926,1.14],[547,994,.94],[873,458,.82],[931,477,.64],[895,479,.96],[990,603,.7],[1006,573,.76],[1057,577,.9],[1078,582,.94],[72,756,.77],[52,694,1.2],[131,862,.91],[638,925,.8],[477,1052,.76],[435,1029,.64],[454,1040,1],[967,441,.81],[360,796,.87],[1113,512,.94]])
+ // Building portraits mark the neighbourhood, not a surveyed footprint.
+ estateBlock(p,109,450)
+ dome(p,294,577,.81)
+ belfry(p,1053,447,.91)
+ p.at(683,318,.177,0,q=>{dialPhone(q);dialWheel(q,0)})
+ p.at(445,494,.208,0,q=>shopFront(q))
+ p.at(463,804,.383,0,q=>cycle(q,0,0,1,.54,clay,true))
+ bus(p,230,981,.36,28)
+ // Two crossed ironmonger's keys above Canning Town.
+ for(let k of [-1,1])p.at(407,51,.81,k*.42,q=>{
+   q.disk(-54,0,23,19,white,5,graphite)
+   q.disk(-55,0,13,10,paper,2.4,wood)
+   q.rect(-31,-5,104,11,stone,2.6)
+   q.poly([49,5,49,26,59,26,59,15,66,15,66,26,75,26,75,4],bronze,2.5)
+   q.l(-20,-7,-20,7,4)
+ })
+ countryside(p)
+ return p
+}
+function mapCanvas(canvas){
+ if(canvas.dataset.drawn)return
+ let d=2
+ canvas.width=atlasW*d;canvas.height=atlasH*d
+ let ctx=canvas.getContext('2d')
+ ctx.scale(d,d)
+ const p=plateMap()
+ p.paint(ctx)
+ // Leave open ground under the lettering, as in the book.
+ for(let [id,name,x,y,w,h,family] of places){
+    let boxX=id==='camp'||id==='whatton'?994:x
+    let size=id==='whatton'?42:id==='camp'?46:48
+    ctx.save();ctx.font='615 '+size+'px Newsreader, Georgia';ctx.textAlign='center';ctx.lineJoin='round'
+    ctx.strokeStyle='#f8f3e8';ctx.lineWidth=10;ctx.strokeText(name,boxX,y)
+    ctx.fillStyle=family?malachite:clay;ctx.fillText(name,boxX,y)
+    const len=ctx.measureText(name).width
+    ctx.restore()
+    let inkLine=new Pencil(402+name.length)
+    inkLine.bez(boxX-len*.41,y+10,boxX-len*.12,y+6,boxX+len*.22,y+8,boxX+len*.41,y+9,2.85,.88,family?malachite:clay)
+    inkLine.paint(ctx)
+ }
+ canvas.dataset.drawn='1'
+}
+
 /* The reading room. All navigation stays inside this document. */
 const el=id=>document.getElementById(id)
+const atlasDialog=el("places")
 const symbols={
+ map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16',
  search:'M15.7 15.7 22 22M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M10 6.5v7M6.5 10h7',
  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
  tree:'M10 3h4v5h-4zM3 16h5v5H3zM16 16h5v5h-5zM12 8v4m-6.5 4v-4h13v4',
@@ -2129,7 +2589,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -2184,20 +2644,25 @@ function photoCredits(k){
  const link=(label,href)=>'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
  return '<div class="creditLine">'+link(name,url)+' · '+credit+' '+link(rights,licence)+'</div>'
 }
-const streetView=[
+const mapNames={lee:'Lee',lane:'Greenwich'}
+const streetLabels={
+ lane:[['Lamb Lane',.418,.532],['Thames Street',.463,.206],['St Alfege’s Church',.641,.757]],
+ lee:[
  ['Aislibie Road',.128,.428],
  ['Brightfield Road',.32,.814],
  ['Meadowcourt Road',.856,.225]
-]
+ ]
+}
+let streetView=streetLabels.lee
 const streets=el('streets')
-streets.innerHTML=streetView.map(([name],i)=>'<button data-street="'+i+'" aria-pressed="false">'+name+'</button>').join('')
+const streetButtons=()=>streetView.map(([name],i)=>'<button data-street="'+i+'" aria-pressed="false">'+name+'</button>').join('')
 function zoom(inwards,x=.5,y=.5,street=null){
  const stage=el('magnify')
  const w=stage.clientWidth,h=stage.clientHeight,ratio=(full.naturalWidth||1)/(full.naturalHeight||1)
  // Keep the point that was tapped in view when the frame expands.
  const base=Math.min(w,h*ratio)
  // Frame the entire printed street name, including in landscape.
- const streetScale=street==='0'?4.9*h:street==='1'?Math.min(3.66*w,7.1*h):Math.min(5.2*w,10*h)
+ const streetScale=streetView===streetLabels.lane?Math.min(4.05*w,7.7*h):street==='0'?4.9*h:street==='1'?Math.min(3.66*w,7.1*h):Math.min(5.2*w,10*h)
  const target=street!==null?Math.max(w,Math.min(Math.max(1380,w*1.76),streetScale)):inwards?Math.max(base*2.85,streets.hidden?0:1520):base
  for(const button of streets.children)button.setAttribute('aria-pressed',String(button.dataset.street===street))
  full.style.width=target+'px';full.style.height=(target/ratio)+'px'
@@ -2215,9 +2680,11 @@ window.addEventListener('resize',()=>{if(loupe.open)zoom(false)})
 let selectedStreet=null
 function enlarge(k,street=null){
  selectedStreet=street
- const map=k==='lee'
+ const map=mapNames[k]
+ streetView=streetLabels[k]||[]
+ streets.innerHTML=streetButtons()
  streets.hidden=!map
- el('magnify').setAttribute('aria-label',map?'Map of Lee':'Photograph')
+ el('magnify').setAttribute('aria-label',map?'Map of '+map:'Photograph')
  el('closePicture').setAttribute('aria-label',map?'Close map':'Close photograph')
  full.src=photographs[k]
  full.alt=albumPhotos[k][1]
@@ -2233,7 +2700,7 @@ function fitPicture(){
 }
 full.addEventListener('load',()=>{if(loupe.open)fitPicture()})
 
-const photoSize={marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
+const photoSize={lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
  parade:[1600,900],tilling:[1050,1581],village:[1501,894],woolwich:[1600,1026]}
 function albumPicture(c){
  if(!c.photos){
@@ -2241,7 +2708,7 @@ function albumPicture(c){
  }
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
-   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(k==='lee'?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
+   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      '<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async"></button>'+
      '<figcaption>'+(c.captions?.[i]||title)+'</figcaption></figure>'
  }).join('')
@@ -2253,10 +2720,24 @@ function visitStreet([name,lat,lon,heading,pitch,fov]){
  const params=new URLSearchParams({api:1,map_action:'pano',viewpoint:lat+','+lon,heading,pitch,fov})
  return '<a class="visit" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/@?'+params+'">'+name+icon('open',17)+'</a>'
 }
+function movie(c){
+ if(!c.film)return ''
+ return '<figure class="movie" id="cinema">'+
+   '<video controls playsinline preload="none" width="1280" height="720" poster="'+films.poster+'" src="'+films[c.film]+'" aria-labelledby="filmTitle" aria-describedby="filmText">'+
+   '<a href="'+films[c.film]+'">Watch the film</a></video>'+
+   '<figcaption><span id="filmTitle">Number 11 in 1906</span> · 21 seconds<br><span id="filmText">A reconstruction. The car gives way to a bicycle and John’s striped blind comes down.</span></figcaption></figure>'
+}
 function storyPage(c,i){
  const tag=i?'h2':'h1'
  const heading='<'+tag+' id="title-'+c.id+'" tabindex="-1">'+c.title+'</'+tag+'>'
  const content=c.copy.map(p=>{
+   if(c.id==='lane'){
+     p=p.replace(/this map|Lamb Lane runs|Thames Street/g,w=>{
+       const [s,k]=w==='this map'?[w,'all']:w==='Thames Street'?[w,'1']:['Lamb Lane','0']
+       return '<button class="mapLink" data-lane="'+k+'" aria-haspopup="dialog">'+s+'</button>'+w.slice(s.length)
+     })
+   }
+   if(c.id==='works')p=p.replace('a photograph of the works','<a href="'+shelf.works[3]+'" target="_blank" rel="noopener noreferrer">a photograph of the works</a>')
    if(c.id==='quaggy'||c.id==='meadow')p=p.replace(c.id==='quaggy'?'old map of Lee':'the map',
      phrase=>'<button class="mapLink" data-map="'+(c.id==='meadow'?'2':'all')+'" aria-haspopup="dialog">'+phrase+'</button>')
    return '<p>'+p+'</p>'
@@ -2264,10 +2745,10 @@ function storyPage(c,i){
  const before=c.when?'<div class="kicker">'+(c.part?c.part+' · ':'')+c.when+'</div>':''
  const notes='<button class="reference" data-records="'+c.id+'" aria-label="Sources for '+c.name+'">Sources</button>'
  const after=!i?chapterLinks():
-   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+notes+'</div>':notes
+   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+'<div class="copy">'+content+'</div>'+after+'</div>'+
-   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div></article>'
+   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+movie(c)+'</article>'
 }
 el('story').innerHTML=chapters.map(storyPage).join('')
 const spreads=Array.from(document.querySelectorAll('.spread'))
@@ -2335,7 +2816,9 @@ function navigate(n,change=true){
  if(n<0||n>=chapters.length)return
  if(drawer.open)drawer.close()
  if(loupe.open)loupe.close()
+ if(atlasDialog.open)atlasDialog.close()
  const article=spreads[n],c=chapters[n]
+ for(const video of document.querySelectorAll('video'))if(!article.contains(video)&&!video.paused)video.pause()
  if(change){
    const hash=n?'#'+(editions[c.id]||c.id):''
    if(location.hash!==hash)try{history.pushState(null,'',hash||location.pathname+location.search)}catch{}
@@ -2354,7 +2837,7 @@ function cite(k){
 function evidence(c){
  return '<h3>'+c.name+'</h3><p>'+c.note+'</p><h4>Follow the records</h4>'+
  (c.refs.some(k=>shelf[k][4]==='Ancestry')?'<small>Links open in a new tab. Ancestry may ask you to sign in or subscribe.</small>':'')+
- c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.id==='quaggy'?'The map':'Photographs')+'</h4>'+c.photos.map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
+ c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.photos.some(k=>mapNames[k])?'The map':'Photographs')+'</h4>'+c.photos.map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
 }
 
 // The diagram keeps the direct line compact. The other children get
@@ -2424,17 +2907,17 @@ function renderPanel(kind,source){
  const c=chapters[page]
  if(kind==='index'){
    title='Chapters'
-   html=chapterLinks()+chapters.map((v,i)=>(v.part?'<h4>'+v.part+'</h4>':'')+'<button class="toc'+(page===i?' current':'')+'" data-go="'+v.id+'" '+(page===i?'aria-current="page"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+'</small></span>'+icon('arrow',18)+'</button>').join('')+show('about','About the album')
+   html=chapterLinks()+'<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+chapters.map((v,i)=>(v.part?'<h4>'+v.part+'</h4>':'')+'<button class="toc'+(page===i?' current':'')+'" data-go="'+v.id+'" '+(page===i?'aria-current="page"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+(v.film?' · Film':'')+'</small></span>'+icon('arrow',18)+'</button>').join('')+show('about','About the album')
  }else if(kind==='evidence'){
    title='Sources';html=evidence(source||c)
  }else if(kind==='sources'){
    title='Sources and pictures'
-   html=chapters.map((v,i)=>'<button class="toc" data-records="'+v.id+'"><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+'</small></span>'+icon('arrow',18)+'</button>').join('')
+   html=chapters.map((v,i)=>'<button class="toc" data-records="'+v.id+'"><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+(v.film?' · Film':'')+'</small></span>'+icon('arrow',18)+'</button>').join('')
  }else if(kind==='about'){
    title='About the album'
-   html='<h3>For David and Pauline</h3><p>The drawing on the cover is our idea of how the cycle shop might have looked. The portrait of the Marshalls came from the family. We’ve dated the other photographs and postcards where we can.</p>'+
-   '<p>The family supplied the names of David’s and Pauline’s parents. The notes with each story say where the other details came from.</p>'+
-   show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
+   html='<h3>For David and Pauline</h3><p>The drawing on the cover and the shopfronts in the film are our idea of how Royal Parade might have looked. The portrait of the Marshalls came from the family. We’ve dated the other photographs and postcards where we can.</p>'+
+   '<a class="secondary" href="#film" data-film>'+icon('play')+'Watch the Royal Parade film</a><p>The family supplied the names of David’s and Pauline’s parents. The notes with each story say where the other details came from.</p>'+
+   '<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
  }else if(kind==='tree'){
    title='Family tree'
    if(source===undefined)focusPerson=familyFocus[c.id]??2
@@ -2467,14 +2950,42 @@ function saveDraft(){
  setTimeout(()=>URL.revokeObjectURL(url),60000)
  el('saveNote').textContent='Look for “A family memory.txt” in your downloads. You can also select the text above and copy it. The album sends nothing automatically.'
 }
+let mapReturn=''
+function openMap(change=true){
+ if(drawer.open)drawer.close()
+ if(loupe.open)loupe.close()
+ if(atlasDialog.open)return
+ mapReturn=change?location.hash:''
+ if(change&&location.hash!=='#map')try{history.pushState(null,'','#map')}catch{}
+ const hit=([id,name,x,y,w,h])=>{
+   let bounds=[(x-w/2)/12,(y+19-h)/11,w/12,h/11].map(v=>v.toFixed(3)+'%')
+   return '<button data-go="'+id+'" class="mapPlace" style="left:'+bounds[0]+';top:'+bounds[1]+';width:'+bounds[2]+';height:'+bounds[3]+'" aria-label="'+name+'. '+chapters[indexOf(id)].name+'"></button>'
+ }
+ const link=([id,name])=>'<button data-go="'+id+'" class="mapEntry"><span><b>'+name+'</b><span>'+chapters[indexOf(id)].name+'</span></span>'+icon('arrow',17)+'</button>'
+ el('atlasPlaces').innerHTML=places.map(hit).join('')
+ el('atlasStories').innerHTML='<p>Choose a drawing or a place to read the story.</p>'+
+   ['David’s family','Pauline’s family'].map((family,i)=>'<section><h3>'+family+'</h3>'+places.filter(d=>d[6]===i).sort((a,b)=>indexOf(a[0])-indexOf(b[0])).map(link).join('')+'</section>').join('')
+ mapCanvas(el('atlas'))
+ atlasDialog.showModal()
+ atlasDialog.scrollTop=0
+ el('mapClose').focus({preventScroll:true})
+}
+function closeMap(){
+ if(location.hash==='#map')try{history.replaceState(null,'',mapReturn||location.pathname+location.search)}catch{}
+ atlasDialog.close()
+}
+atlasDialog.addEventListener('cancel',e=>{e.preventDefault();closeMap()})
 document.addEventListener('input',e=>{
  if(e.target.id==='memory'){draft=e.target.value;el('save').disabled=!draft.trim()}
 })
 document.addEventListener('click',e=>{
  if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left){drawer.close();return}
- const b=e.target.closest('button,a[data-go]');if(!b||b.disabled)return
+ const b=e.target.closest('button,a[data-go],a[data-film]');if(!b||b.disabled)return
  if(b.tagName==='A'){if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault()}
  const d=b.dataset
+ if(d.film!==undefined){toMovie();return}
+ if(d.atlas!==undefined){openMap();return}
+ if(b.id==='mapClose'){closeMap();return}
  if(d.go!==undefined){navigate(indexOf(d.go));return}
  if(d.records){renderPanel('evidence',chapters[indexOf(d.records)]);return}
  if(d.panel!==undefined){renderPanel(d.panel);return}
@@ -2493,14 +3004,15 @@ document.addEventListener('click',e=>{
  if(b.id==='shut'||d.close!==undefined){drawer.close();return}
  if(b.id==='closePicture'){loupe.close();return}
  if(b.id==='zoom'){zoom(b.getAttribute('aria-pressed')==='false');return}
- if(d.street!==undefined){const [,x,y]=streetView[d.street];zoom(true,x,y,d.street);return}
+ if(d.street!==undefined){selectedStreet=d.street;const [,x,y]=streetView[d.street];zoom(true,x,y,d.street);return}
+ if(d.lane){enlarge('lane',d.lane==='all'?null:d.lane);return}
  if(d.map){enlarge('lee',d.map==='all'?null:d.map);return}
  if(d.photo){enlarge(d.photo);return}
  if(b.id==='top'||b.id==='home')navigate(0)
  if(b.id==='save')saveDraft()
 })
 document.addEventListener('keydown',e=>{
- if(drawer.open||loupe.open||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+ if(e.target.tagName==='VIDEO'||atlasDialog.open||drawer.open||loupe.open||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
  const choice={ArrowRight:page+1,ArrowLeft:page-1,Home:0,End:chapters.length-1}[e.key]
  if(choice!==undefined){e.preventDefault();navigate(choice)}
 })
@@ -2513,10 +3025,25 @@ function addressChapter(){
    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
    return 0
  }
+ if(hash==='map')return -2
+ if(hash==='film')return -3
  if(!hash)return 0
  return indexOf(Object.keys(editions).find(k=>editions[k]===hash)||hash)
 }
-window.addEventListener('popstate',()=>navigate(addressChapter(),false))
+function toMovie(change=true){
+ const v=el('cinema').querySelector('video')
+ if(change&&location.hash!=='#film')try{history.pushState(null,'','#film')}catch{}
+ navigate(indexOf('frontage'),false)
+ el('cinema').scrollIntoView({block:'center',behavior:'instant'})
+ v.focus({preventScroll:true})
+ if(change)v.play()?.catch(()=>{})
+}
+window.addEventListener('popstate',()=>{
+ const n=addressChapter()
+ if(n===-2)openMap(false)
+ else if(n===-3)toMovie(false)
+ else{if(atlasDialog.open)atlasDialog.close();navigate(n,false)}
+})
 async function openAlbum(){
  try{await Promise.all(['500 20px Newsreader','italic 500 20px Newsreader','500 20px "DM Sans"'].map(face=>document.fonts.load(face)))}catch{}
  if('IntersectionObserver' in window){
@@ -2533,6 +3060,8 @@ async function openAlbum(){
  }else printAll()
  const first=addressChapter()
  if(first>0)navigate(first,false)
+ if(first===-2)openMap(false)
+ if(first===-3)toMovie(false)
  trackPosition()
  document.body.dataset.ready='true'
 }
