@@ -379,15 +379,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
  #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
  #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -526,6 +526,59 @@ figcaption:empty{display:none}
 .signs button{color:var(--red);min-height:44px;font-size:calc(16px * var(--text));text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ad8c7c}
 @media(max-width:440px){.matchNames button{font-size:calc(15px * var(--text));padding-inline:6px}.matchNames div{gap:0}.lanePlans figcaption{max-width:29ch}}
 @media print{.matchNames,.laneBoard svg,.signs{display:none!important}}
+
+/* Four one-room homes at the Curragh. The doors are in the pencil lines,
+   so the route and the hit areas follow the aspect ratio of the sketch. */
+.hutDrawing{max-width:min(100%,80svh)}
+.hutFloor{position:relative;isolation:isolate;aspect-ratio:1000/770}
+.hutRoute{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--red);stroke-width:8.4;filter:drop-shadow(0 .4px .7px #fffdea)}
+.hutFloor button{position:absolute;width:31.2%;height:25.32%;padding:0;display:grid;place-items:center;background:none;font-family:var(--serif)}
+.hutFloor button span{line-height:1;display:grid;place-items:center;width:clamp(25px,3.8vw,47px);aspect-ratio:1;border:1.4px solid #735536a9;background:#fbf6e9eb;color:var(--ink);font-size:clamp(18px,2.3vw,29px);border-radius:52% 48% 53% 50%;font-weight:550;padding-top:.14em;box-shadow:1px 1px 0 #60432227;transform:translateY(-17%)}
+.hutFloor button:is([data-room="2"],[data-room="3"]) span{transform:translateY(17%)}
+.hutFloor button[aria-pressed=true] span{background:var(--red);border-color:var(--red);color:white}
+.hutFloor button:focus-visible{outline-offset:-5px}
+.hutFloor button:hover span{border-color:var(--red)}
+.hutDrawing figcaption{min-height:4.75em;margin-top:14px;max-width:32ch}
+.hutDrawing figcaption b{display:block;color:var(--red);font-weight:540;margin-bottom:5px;font-style:normal}
+@media(max-width:820px){.hutDrawing{max-width:490px}.hutFloor button span{width:clamp(23px,7.5vw,39px);font-size:clamp(18px,5vw,25px)}}
+@media(max-width:500px){#chapter-hut .drawing .hutDrawing{width:100%}.hutDrawing figcaption{min-height:5.55em}}
+
+#chapter-cake{grid-template-areas:"plan words" "pictures words";row-gap:26px}
+#chapter-cake .drawing{align-self:start}
+#chapter-cake .drawing .print{max-width:500px}
+#chapter-cake .mount{width:100%;padding:6px;transform:rotate(-1deg)}
+#chapter-cake .mount img{width:100%;height:auto}
+#chapter-cake .print figcaption{margin-top:9px}
+#chapter-cake .sugarDrawing{grid-area:plan;align-self:end;max-width:min(100%,70svh);margin-bottom:0}
+#chapter-cake canvas{margin-top:-7%}
+.scaleKeys{display:grid;grid-template-columns:1fr 1fr;align-items:center;width:100%;gap:3%;margin-top:5px;color:var(--red)}
+.eggKeys,.sugarKeys{display:flex;align-items:center;justify-content:center;gap:4px}
+.scaleKeys button,.scaleKeys b{font-family:var(--sans);font-size:calc(clamp(15px,1.27vw,18px)*var(--text));display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 9px;line-height:1.2;border:1px solid var(--rule);border-radius:7px;font-weight:600;white-space:nowrap}
+.eggKeys button[aria-pressed=true]{color:var(--paper);background:#24544e;border-color:#24544e}
+.sugarKeys button{border-radius:50%;font-size:24px;width:44px;flex:none}
+.sugarKeys button[aria-disabled=true]{color:#827264;background:#7c684909;cursor:default}
+.sugarKeys b{color:var(--ink);min-width:54px;border:none;padding:0}
+.sugarDrawing figcaption{max-width:34ch;min-height:5.2em;margin-top:15px}
+.sugarDrawing figcaption b{display:block;color:var(--red);font-style:normal;font-weight:550}
+.sugarDrawing figcaption span{display:block}
+@media(max-width:820px){
+ #chapter-cake{grid-template-areas:"eyebrow" "headline" "plan" "copy" "pictures" "sources";row-gap:0}
+ #chapter-cake .sugarDrawing{max-width:475px}
+ #chapter-cake .drawing{margin-top:20px}
+}
+@media(max-width:1040px){
+ .scaleKeys{gap:1%}
+ .scaleKeys button,.scaleKeys b{font-size:calc(14px*var(--text));padding-inline:6px}
+ .sugarKeys button{font-size:23px}
+ .sugarKeys b{min-width:44px;padding-inline:1px}
+}
+@media(max-width:373px){
+ .scaleKeys{gap:3px}.eggKeys,.sugarKeys{gap:2px}
+ .scaleKeys button,.scaleKeys b{padding-inline:4px}
+ .sugarKeys button{max-width:41px}
+ .sugarKeys b{font-size:15px;padding:0;min-width:42px}
+ .sugarDrawing figcaption{min-height:6.3em}
+}
 </style>
 </head>
 <body>
@@ -760,7 +813,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","haddo":"media/haddo.jpg?v=38d49ad152"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","haddo":"media/haddo.jpg?v=38d49ad152","sandwich":"media/sandwich.jpg?v=1106fd208f"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2664,6 +2717,12 @@ const shelf={
  avenue:['The Avenue, Plumstead','George Duckworth · 18 May 1900','Duckworth walked in from Sandy Hill Road and noticed the cottages going downhill. LSE Library, Booth archive B/371, page 179.','https://booth.lse.ac.uk/notebook/booth-b-371?page=92','LSE Library'],
  neighbours:['Lavinia and Emily Bell','Post Office Directory of Essex · 1874','On page 45 the two women at number 95 come immediately before the ironmonger at 94. The street still went by the name of North Woolwich Road.',dir(124934,'1500,'),'University of Leicester'],
  dock:['94 Victoria Dock Road','Kelly’s London Suburban Directory · 1901','Northern volume, street list, page 45. John Bell, ironmonger, was still at number 94.',dir(21964,'1500,'),'University of Leicester'],
+ ration:['Half a pound of sugar','House of Commons · 25 February 1941','The Ministry of Food gave the weekly allowance in a written table. Read down the civilian column. It lists eight ounces of sugar and six ounces for butter and margarine together.','https://api.parliament.uk/historic-hansard/commons/1941/feb/25/civilian-and-service-personnel#S5CV0369P0_19410225_HOC_208','Hansard'],
+ beeton:['Four eggs and their weight in sugar','Isabella Beeton · London, 1861, p. 751','Recipe 1491 is at the foot of the page. The butter and flour each weigh as much as the eggs too. The recipe doesn’t specify how big the eggs should be.','https://iiif.wellcomecollection.org/image/b20392758_0829.jp2/full/1150,/0/default.jpg','Wellcome Collection'],
+ fingers:['A tin for Yorkshire pudding','Isabella Beeton · London, 1861, p. 752','Bake one cake, cut it in two and put jam between the halves. Mrs Beeton cut the sandwich into fingers and stacked them on a glass dish.','https://iiif.wellcomecollection.org/image/b20392758_0830.jp2/full/872,/0/default.jpg','Wellcome Collection'],
+ cakes:['A Victoria sandwich with two eggs','Ministry of Food · 1950, p. 5','Cakes, Puddings, Biscuits and Scones cost threepence. The recipe uses four ounces each of sugar and margarine, eight of flour and two eggs. There are instructions for queen cakes without any eggs on the same page.','https://deriv.nls.uk/dcn23/2476/5234/247652343.23.pdf#page=7','National Library of Scotland'],
+ hutsCount:['How many families lived there?','Census of Ireland · Kildare, 1891, p. 277','The first footnote leaves 430 families at the camp out of the figure for Ballysax parish. That was eleven years after Ellen was born. We don’t know when the Mansfields left.','https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area%2C_houses%2C_and_population%2C_Vol._I%2C_Ireland%2C_1891_Kildare.pdf#page=71','Census report'],
+ hutsExcluded:['Why did so many houses disappear?','Census of Ireland · Kildare, 1891, p. 235','The townland of Curragh had 96 houses in 1881 and 42 in 1891. Note (e) says some of the houses had been counted as huts the second time round.','https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area%2C_houses%2C_and_population%2C_Vol._I%2C_Ireland%2C_1891_Kildare.pdf#page=29','Census report'],
  hut:['Married quarters at the Curragh','Stephen Coy · A Characterisation of the Curragh Camp','Figures 21 and 22 show a hut divided between four families and the Royal Engineers’ workshop. We don’t know which quarters the Mansfields had.','https://consult.kildarecoco.ie/ga/system/files/materials/487/1055/A%20CHARACTERISATION%20OF%20THE%20CURRAGH%20CAMP.pdf#page=48','Kildare County Council'],
  war:['The Observatory fire watchers','Report of the Astronomer Royal · 7 June 1941','In the addendum, the Astronomer Royal records incendiaries in the grounds on 19–20 April and 10–11 May. The staff on duty put them out.','https://www.royalobservatorygreenwich.org/articles.php?article=1277','Read the report'],
  town:['Public shelters in Greenwich','F. R. Waldron · report for 1941','In September 1942 the medical officer described how the council staffed the shelters during air raids.','https://iiif.wellcomecollection.org/image/B18237617_0002.jp2/full/655,/0/default.jpg','Wellcome Collection'],
@@ -2716,6 +2775,7 @@ const shelf={
 
 // Each picture has a caption, a description, the source and the rights for that particular picture.
 const albumPhotos={
+ sandwich:['Victoria sandwiches, recipe 1491','Mrs Beeton’s list calls for four eggs, their weight in sugar, butter and flour, a little salt, and jam or marmalade.','Isabella Beeton, The Book of Household Management, 1861, p. 751. Detail from the Wellcome Collection.','https://wellcomecollection.org/works/fvdfypma','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  haddo:['Haddo Street, Greenwich','The gold bell over the café. A narrow sliver of the building on the far left carries a small blue sign marked Bell House.','© Chris Whippet, Geograph 4703965, 17 October 2015.','https://commons.wikimedia.org/wiki/File:Haddo_Street,_Greenwich_-_geograph.org.uk_-_4703965.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  bloomfield:['Bloomfield Road School','Three brick gables and tall classroom windows above a black iron fence on a sloping street.','© Chris Martyn, Geograph 3968371, 30 June 2006.','https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  ardgowan:['Ardgowan Road, Catford','Two white street signs on the red brick corner house. Further down the street pairs of front doors share a white arch.','© Chris Whippet, Geograph 4625710, 21 August 2015.','https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
@@ -2819,6 +2879,14 @@ const chapters=[
   'Most of the camp was built of wood in those days. As many as four families could share one of the long huts.'],
   captions:['The Curragh about 1860. A sentry stands by his box on the right.','By the time Mary was twenty-one the camp had a new post office. The sheep had the run of the road.'],
   note:'Mary was born on 16 January 1879. Her father registered the birth six days later. Ellen arrived on 31 August 1880. A plan of the married quarters shows how a hut could be divided up. We don’t know which quarters the Mansfields had.',refs:['mary','ellen','bell01','hut','campMap','nlihuts','campPost']},
+
+ {id:'hut',name:'The middle door',title:'The middle <i>door</i>',when:'Married quarters at the Curragh',draw:'fourQuarters',
+  copy:['With three doors at the front, I’d have put three families in this hut. Have a look at the plan.',
+  'Go in through the middle door and you’re in a passage. Straight ahead you can see the way out at the back. There are two doors on your left and two on your right.',
+  'Behind each door was one room, about sixteen feet by ten. That was the whole of your house. Your fireplace backed on to the one next door.',
+  'I wonder where you’d have put a cot for Ellen. If the Mansfields had a room like this, they’d have had to find somewhere for Mary to sleep as well. She was only nineteen months old.'],
+  plate:'A hut divided into four homes',alt:'A timber hut with three doors and two chimneys. The plan below shows four rooms, each with its own way out through a porch and another door into the shared passage.',
+  note:'The army converted 114 huts between 1867 and 1869. Stephen Coy’s drawing, after the plan at The National Archives, gives each room as 4.8 metres by 3. We’ve drawn an example. We don’t know which quarters the Mansfield family had.',refs:['hut','mary','ellen','hutsCount','hutsExcluded']},
 
  {id:'amy',name:'Mary’s older sister Amy',title:'An older sister <i>called Amy</i>',when:'The Curragh, December 1873',photos:['amy'],
   copy:['The first time I looked for the Mansfields at the Curragh I found Mary and Ellen. I missed their big sister altogether.',
@@ -3000,6 +3068,15 @@ const chapters=[
   'M and N had the six to themselves. If you wanted an O you had to go all the way round with the nought.'],
   plate:'The three big letters and the four figures you dialled',alt:'A British telephone dial. G is on 4, R on 7, E on 3 and O on the nought.',
   note:'The handbook gives GREenwich 4311–3. We’ve used the first number. James Cheeseman gave the Town Hall as his work address in 1921. By 1953 the housing office was in the old building. We don’t know if the family ever rang it.',refs:['housingNumber','bigLetters','dialLetters','dialSpeed','height21','hallNow']},
+
+ {id:'cake',name:'Maud turns twenty-one',title:'Four eggs <i>on the scales</i>',when:'Saturday 15 March 1941',draw:'kitchenScales',photos:['sandwich'],
+  copy:['I wonder if anybody managed to make your mum a cake for her twenty-first, Pauline.',
+  'For Mrs Beeton’s Victoria sandwich you could leave the weights in the drawer. Put four eggs in one pan and tip sugar into the other until the two come level.',
+  'If the eggs weighed two ounces apiece, there went a week’s sugar for one person. You’d still have to find half a pound of butter.',
+  'In 1950, the year you turned seven, the Ministry of Food brought out a little red book. They’d got the cake down to two eggs and four ounces of sugar. You still got the jam in the middle.'],
+  alt:'A pair of kitchen scales with four eggs in the left pan and four ounces of sugar in the right.',plate:'The four eggs in this drawing weigh two ounces each.',
+  captions:['Mrs Beeton’s recipe, printed in 1861.'],
+  note:'The date is Maud’s twenty-first birthday. The ration comes from a reply in Parliament eighteen days earlier. We’ve put two published recipes side by side. We don’t know whether Maud had a birthday cake or which recipes she used.',refs:['ballard','medith','ration','beeton','fingers','cakes']},
 
  {id:'call',name:'A call to Greenwich',title:'A call <i>to Greenwich</i>',when:'Wednesday 19 March 1941',photos:['alfege'],
   copy:['Four nights after Maud’s twenty-first birthday, a bomb fell in Greenwich Park. You could hear the windows go over the telephone.',
@@ -3871,6 +3948,438 @@ function planZoom(i){
  el('closePicture').focus({preventScroll:true})
 }
 
+/* Scale sketch of the 1867–69 conversion at the Curragh. Read the plan
+   with the front at the foot. At 65 drawing units to the metre each
+   main room is 312 by 195. The passage and porch widths are approximate.
+   The weather, colour and vegetation are our own. */
+function hutFront(p){
+ const timber='#bd9971', slates='#59656a', paint='#345953'
+ clouds(p,327,66,1.08)
+ birds(p,744,43,.8,3)
+ // The ridge of the hill and a run of grass behind the two porches.
+ p.bez(8,194,172,133,399,175,554,182,2.2,.47,moss)
+ p.bez(691,190,812,140,896,188,1006,165,2.3,.57,moss)
+ p.tone([12,224,45,185,109,173,167,183,869,182,970,179,1002,267,54,267],moss,.102,7,-.96,.32,1.3,moss)
+ for(let j=0;j<51;j++){
+    const x=p.f(9,990),y=p.f(270,293)
+    p.l(x,y,x+p.f(11,102),y+p.around(2),p.f(1.1,2.6),.46,moss)
+ }
+ p.fill([85,262,843,261,923,258,962,272,848,282,124,279],graphite,.18)
+ function boards(l,w,top){
+    p.rect(l,top,w,266-top,'#e9d9bc',2.8,graphite)
+    for(let y=top+8;y<266;y+=10.1){
+       p.l(l+2,y,l+w-1,y,.92,.79,wood)
+       for(let x=l+5;x<l+w-24;x+=p.f(60,100))p.l(x,y+2,Math.min(l+w,x+p.f(20,65)),y+2,1.48,.7,white)
+    }
+    p.box(l,top,w,17,wood,.23,4,-1.4,.49,1)
+    p.box(l,253,w,13,wood,.16,5,.98,.32,1.1)
+    p.l(l,256,l+w,256,2.2,.72)
+    p.l(l,264,l+w,264,3.2,.58)
+ }
+ function door(x,central){
+    const w=central?52:46
+    p.rect(x-w/2-4,146,w+8,113,white,2.3,wood)
+    p.rect(x-w/2,149,w,109,paint,2.6,ink)
+    for(let i=1;i<6;i++){
+       const r=x-w/2+(w*i)/6
+       p.l(r,150,r,254,1.4,.9,graphite);p.l(r+2,155,r+2,251,1,.36,white)
+    }
+    p.l(x-w/2+1,150,x-w/2+1,256,3,.97,ink)
+    p.l(x-w/2+2,151,x+w/2-2,151,4.1,.72,ink)
+    p.disk(x-w/2+8,205,3.6,3.7,'#c7a063',1.5)
+    p.rect(x-w/2-7,258,w+14,8,stone,1.76)
+    if(central){
+       p.disk(x,180,9.8,10,bronze,1.5,ink)
+       p.disk(x,180,7.3,7.4,air,1.5)
+       p.l(x-5,181,x+2,174,2.4,.8,white)
+    }
+ }
+ function window(x){
+    p.rect(x-32,159,64,43,'#f9edce',2.4)
+    p.rect(x-28,162,56,36,slates,2)
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+       const a=x-27+14*i,b=164+17*j
+       p.box(a,b,12,15,air,p.f(.05,.56),4,-1.15,.39,1.5,white)
+       p.l(a,b+1,a+10,b+1,1.5,.77,ink)
+       if(i)p.l(a-1,b-1,a-1,b+15,2,.8,white)
+    }
+    p.l(x-28,179,x+28,179,2.7,.91,white)
+    p.rect(x-35,201,70,4,timber,1.6,ink)
+    p.l(x-31,207,x+32,207,3.5,.61,wood)
+ }
+ function roof(l,w,y,Y){
+    p.rect(l,y,w,Y-y,slates,2.7)
+    p.box(l,y,w,Y-y,blue,.25,3.8,-1.13,.49,1.22,ink)
+    for(let t=y+2;t<Y-2;t+=8){
+       p.l(l,t,l+w,t,1.28,.44,ink)
+       p.l(l+2,t+1.9,l+w-4,t+1.8,1.1,.39,white)
+       for(let x=l+8+p.f(0,15);x<l+w-12;x+=19)if(p.r()<.43)p.l(x,t,x-2,t-6,1.5,.56)
+    }
+    p.l(l,y+2,l+w,y+2,3.3,.76,air)
+    p.rect(l-2,Y-2,w+4,5,paint,1.67)
+    p.l(l+2,Y+4,l+w,Y+4,3.1,.84,ink)
+ }
+ boards(84,832,146)
+ for(let x of [120,880])door(x,false)
+ roof(76,848,113,143)
+ boards(156,688,141)
+ for(let x of [241,383,617,759])window(x)
+ for(let x of [360,640])p.box(x-10,256,20,8,ink,.79,3,1,.89,1.6)
+ door(500,true)
+ for(const x of [157,839])p.rect(x,140,4,121,timber,1.7)
+ roof(148,704,64,137)
+ for(const x of [312,688]){
+    p.fill([x-18,76,x+21,74,x+60,113,x+35,114],ink,.23)
+    p.rect(x-18,13,36,62,'#ca8964',2.7)
+    bricks(p,x-18,13,36,62)
+    p.box(x+5,14,13,60,wood,.59,3,-.97,.89)
+    p.rect(x-22,6,44,8,brick,1.95)
+    p.rect(x-24,71,48,9,air,2.3)
+    p.l(x-22,72,x+21,72,2,.86,white)
+    p.l(x-19,17,x+17,17,2.4,.68,ink)
+ }
+ for(let i=0;i<108;i++){
+    let x=p.f(19,980),y=p.f(252,290)
+    if((x>100&&x<900&&y<266)||Math.abs(x-500)<41)continue
+    for(let k=0;k<4;k++)p.l(x+p.around(2),y,x+p.around(7),y-p.f(3,19),p.f(.9,2.1),p.f(.42,.93),moss)
+ }
+}
+function hutPlan(p){
+ // Fold the same room over the two axes so that all four exits line up.
+ p.rect(463,334,74,398,'#eee0c8',0,wood,.01)
+ p.box(471,342,57,383,stone,.16,8,-.81,.36,1.35)
+ for(let j=0;j<12;j++)p.l(473,349+j*33,527,349+j*33,1.03,.52,wood)
+ for(let n=0;n<4;n++){
+    const dx=n%2?-1:1,dy=n<2?1:-1
+    p.at(500,533,dx,0,q=>{
+       const plaster='#e4d6ba'
+       // Each room has a door to the shared passage and another to a porch.
+       q.fill([-344,-195,-32,-195,-32,-1,-411,-1,-411,-83,-344,-83],plaster,.5)
+       q.box(-411,-79,65,79,wood,.13,6,.94,.4,1.1)
+       for(let k=0;k<13;k++){
+         const x=-330+k*24
+         q.l(x,-190,x,-5,1.2,.35,wood)
+         q.l(x+1,-183,x+1,-15,1.4,.68,white)
+       }
+       function wall(x,y,X,Y){
+          q.l(x,y,X,Y,10,.93,graphite)
+          q.l(x,y,X,Y,4.5,.76,wood)
+          q.l(x,y-2,X,Y-2,1.77,.8,brick)
+       }
+       wall(-32,-195,-32,-56);wall(-32,0,-411,0)
+       wall(-344,-195,-344,-56)
+       wall(-344,-83,-378,-83);wall(-411,-54,-411,0)
+       wall(-344,-195,-287,-195);wall(-232,-195,-144,-195);wall(-89,-195,-32,-195)
+       for(const x of [-287,-144]){
+          q.rect(x+1,-200,54,10,'#b2ced2',2.36,blue)
+          q.l(x+26,-200,x+26,-190,2.45,.94,blue)
+          q.l(x+3,-195,x+51,-195,2.4,.98,white)
+       }
+       q.l(-32,-195,0,-195,1.9,.7,graphite)
+       // Drawn doors are ajar. The colour under them marks the sill.
+       q.l(-33,-54,-88,-54,5,.84,wood)
+       q.l(-344,-54,-292,-54,5,.83,wood)
+       q.l(-411,-55,-378,-82,1.58,.8,wood)
+       q.l(-411,-53,-411,-91,4.7,.88,wood)
+       q.arc(-344,-54,52,51,1.52,.68,lightInk,0,Math.PI/2)
+       q.arc(-33,-54,54,50,1.52,.68,lightInk,Math.PI/2,Math.PI)
+       // Two hearths back to back share a stack.
+       q.rect(-219,-35,62,32,'#c68c72',2.74,ink)
+       q.box(-215,-33,53,25,brick,.6,4,-1,.6)
+       q.rect(-205,-36,34,23,soot,1.7,graphite)
+       q.rect(-222,-45,68,9,stone,1.7)
+    },dy)
+ }
+}
+function fourQuarters(p){hutFront(p);hutPlan(p)}
+
+const hutRooms=['Top left','Top right','Bottom left','Bottom right']
+const hutGuides=[
+ 'Top left. Turn left through the little porch, or right into the passage.',
+ 'Top right. Go out on the right, or turn left into the passage.',
+ 'Bottom left. The porch is on the left and the passage on the right.',
+ 'Bottom right. Go left into the passage or right through the porch.'
+]
+function hutFigure(c){
+ const buttons=hutRooms.map((position,n)=>'<button data-room="'+n+'" type="button" aria-label="Room '+(n+1)+', '+position.toLowerCase()+'" aria-pressed="'+(n===0)+'" style="left:'+(n%2?53.2:15.6)+'%;top:'+((n<2?338:533)/7.7)+'%"><span>'+(n+1)+'</span></button>').join('')
+ return '<figure class="pencil hutDrawing"><div class="hutFloor" role="group" aria-label="Choose one of the four rooms">'+
+  '<canvas width="1000" height="770" data-draw="fourQuarters" role="img" aria-label="'+c.alt+'"></canvas>'+
+  '<svg class="hutRoute" aria-hidden="true" viewBox="0 0 1000 770" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+    '<g><path d="M267 441 Q247 449 226 476 Q203 506 162 506 L130 506 Q118 506 117 491 L106 420"/>'+
+    '<path d="M105 419 l-12 23 m12 -23 l17 19"/>'+
+    '<path d="M357 441 Q377 452 402 486 Q415 506 445 506 L479 506 Q499 506 499 484 L500 303"/>'+
+    '<path d="M500 302 l-15 20 m15 -20 l15 20"/></g></svg>'+buttons+'</div>'+
+    '<figcaption><b>Choose a room to see both ways out.</b> <span aria-live="polite">'+hutGuides[0]+'</span></figcaption></figure>'
+}
+function markRoom(n,play=true){
+ const plan=document.querySelector('.hutFloor')
+ if(!plan || !Number.isInteger(n)||n<0||n>3)return
+ for(const button of plan.querySelectorAll('[data-room]'))button.setAttribute('aria-pressed',String(Number(button.dataset.room)===n))
+ const svg=plan.querySelector('svg'),arrows=svg.querySelector('g')
+ arrows.setAttribute('transform','translate(500 533) scale('+(n%2?-1:1)+' '+(n<2?1:-1)+') translate(-500 -533)')
+ document.querySelector('.hutDrawing figcaption span').textContent=hutGuides[n]
+ const paths=Array.from(arrows.querySelectorAll('path'))
+ paths.forEach((path,i)=>{
+    path.getAnimations?.().forEach(a=>a.cancel())
+    if(play&&motion&&path.animate){
+       const d=path.getTotalLength()+3
+       path.animate([{strokeDasharray:d+' '+d,strokeDashoffset:d},{strokeDasharray:d+' '+d,strokeDashoffset:0}],
+                    {duration:i%2?135:510,delay:(i>=2?345:0)+(i%2?485:0),easing:'ease-in-out',fill:'backwards'})
+    }
+ })
+}
+
+/* A kitchen balance for the cake chapter. Both carriers are vertical,
+   linked by equal parallel arms with fixed pivots above the base. The two
+   bowls have the same tare. Illustrated eggs weigh two ounces apiece. */
+const enamel='#25514e', ochre='#b28139', goldLeaf='#eac678', creamPaper='#fff8e6'
+const kitchenAngle=(eggs,sugar)=>.153*Math.tanh((sugar-2*eggs)*.65)
+function dimBrass(p,x,y,r){
+ p.disk(x,y,r,r,bronze,2.5,ink)
+ p.disk(x,y-1,r*.82,r*.82,goldLeaf,1.65,wood)
+ p.arc(x,y,r*.68,r*.68,2.8,.88,white,3.51,5.31)
+ p.arc(x,y,r*.69,r*.66,3.7,.96,wood,.01,2.51)
+ p.disk(x,y,r*.36,r*.36,stone,1.6,soot)
+ p.l(x-r*.21,y+r*.18,x+r*.21,y-r*.18,1.92)
+}
+function balanceBase(p){
+ p.tone([99,699,292,668,697,665,925,681,980,707,907,730,519,732,284,730,64,716],wood,.15,5,.14,.52,1.4)
+ for(let i=0;i<46;i++){
+    const x=p.f(0,851),y=p.f(663,757)
+    p.l(x,y,x+p.f(42,164),y+p.f(-1.7,1.7),p.f(.6,2.2),.38,graphite)
+ }
+ // Hollow, flared feet of the casting.
+ for(const x of [271,729]){
+    p.at(x,670,1,0,q=>{
+       q.poly([-24,1,24,1,32,25,38,30,37,38,-41,38,-39,30,-29,19],enamel,3.6)
+       q.box(-30,18,57,12,blue,.42,3,-1,.7,1.4)
+       q.l(-36,31,35,31,2.5,.74,air)
+    })
+ }
+ p.poly([165,651,184,640,813,640,837,651,838,677,823,688,178,688,163,678],enamel,4)
+ p.box(174,667,644,17,blue,.17,5,-1,.83,1.5,ink)
+ p.l(172,655,831,655,4,.83,air)
+ p.l(175,659,825,659,2.4,.98,goldLeaf)
+ p.l(181,680,814,680,1.9,.83,ochre)
+ p.line([174,675,166,676,164,670,164,660,169,656],4,.6,white)
+ p.poly([367,642,415,605,442,567,457,420,476,397,524,397,545,423,562,573,590,609,634,642],enamel,4)
+ p.box(467,419,75,207,soot,.19,6,-1.2,.68,1.64)
+ p.bez(385,638,459,606,452,545,465,443,3.5,.82,goldLeaf)
+ p.bez(616,639,540,595,554,555,535,443,2.75,.91,ochre)
+ // Enamel index plate. The long division is directly above the pivot.
+ p.poly([411,154,423,145,453,137,500,133,547,137,579,146,589,154,553,252,448,252],creamPaper,2.8)
+ p.tone([548,140,581,151,586,156,552,250,534,250],wood,.18,4,-.74,.46,1.3)
+ p.fill([445,244,554,244,523,334,523,419,477,419,477,330],enamel,.95)
+ p.line([444,241,476,328,476,417],3.4)
+ p.line([555,241,523,329,523,417],3.4)
+ for(let i=-4;i<=4;i++){
+   const a=i*.05
+   p.at(500,438,1,a,q=>{
+     q.l(0,-291,0,i===0?-250:Math.abs(i)%2?-272:-266,i===0?5:2.45,1,i===0?russet:soot)
+   })
+ }
+ p.bez(418,159,458,136,546,135,582,159,1.7,.97,wood)
+ p.l(446,245,554,245,3.3,.91)
+ p.l(481,330,481,403,2.6,.84,air)
+ p.l(514,317,514,393,2,.73,ochre)
+ for(const x of [220,780])dimBrass(p,x,670,9)
+}
+function scalesEgg(p,x,y,rot,shell){
+ p.at(x,y,1,rot,q=>{
+    let pts=[]
+    for(let i=0;i<=56;i++){
+       const a=TAU*i/56
+       pts.push(45*Math.cos(a)*(1+.142*Math.sin(a)),62*Math.sin(a))
+    }
+    q.poly(pts,shell,2.8,graphite)
+    const shade=[]
+    for(let i=45;i<=77;i++){
+       const a=TAU*i/56
+       shade.push(44*Math.cos(a)*(1+.142*Math.sin(a)),60*Math.sin(a))
+    }
+    shade.push(-1,26,14,4,17,-12)
+    q.tone(shade,wood,.21,3.65,-.82,.73,1.3,wood)
+    q.bez(-30,-14,-28,-32,-23,-40,-9,-48,5,.82,white)
+    q.bez(-35,-12,-34,-24,-30,-29,-26,-37,2.2,.94,white)
+    q.arc(-23,-26,7,7,1.5,.42,white)
+    for(let i=0;i<29;i++){
+       let a=q.f(.2,6.3),r=q.f(.36,.86),u=Math.cos(a)*39*r,v=Math.sin(a)*58*r
+       q.l(u,v,u+q.f(.3,1.1),v+1,q.f(.7,2.1),q.f(.17,.61),wood)
+    }
+ })
+}
+function sugarHeap(p,ounces){
+ if(!ounces)return
+ // Increase volume without changing the grain size or the angle of repose.
+ const r=Math.cbrt(ounces/8),w=147*r,peak=85*r
+ const shape=[-w,3,-w*.84,-peak*.19,-w*.56,-peak*.46,-w*.5,-peak*.58,-w*.27,-peak*.8,-w*.19,-peak*.9,-w*.03,-peak,12,-peak*.99,w*.21,-peak*.85,w*.53,-peak*.51,w*.67,-peak*.4,w*.83,-peak*.2,w,3]
+ p.poly(shape,'#fffdf5',1.98,graphite)
+ p.tone([0,-peak*.98,w*.23,-peak*.8,w*.53,-peak*.51,w*.66,-peak*.37,w,3,-w*.42,3,-w*.33,-5,0,-peak*.39],stone,.24,5.2,.92,.31,1.25)
+ for(let i=0;i<220;i++){
+    const x=p.f(-w,w),v=p.f(0,1)
+    const y=-peak*(1-Math.abs(x/w))*v
+    p.l(x,y,x+1.6,y-.35,p.f(.73,2.78),p.f(.39,.91),i%4===0?graphite:i%3?stone:white)
+ }
+}
+function panAndCarrier(p,eggs=0,sugar=0){
+ // Origin at the top arm joint. The stand is always plumb.
+ p.poly([-99,-78,-99,-64,-45,-49,-18,-31,-19,97,19,97,18,-32,47,-50,96,-64,96,-78],enamel,3.2)
+ p.box(-13,-42,25,135,blue,.12,5.2,-1,.54,1.45,soot)
+ p.bez(-93,-65,-67,-53,-20,-58,-14,-31,3.8,.67,air)
+ p.l(-13,-30,-13,81,2.5,.72,goldLeaf)
+ p.l(12,-37,12,89,3.2,.8,graphite)
+ p.rect(-91,-85,182,14,ochre,2.7)
+ p.l(-88,-83,87,-83,3.2,.91,goldLeaf)
+ p.at(0,-167,1,0,q=>{
+   q.disk(0,1,166,25,'#d8ad63',3.3)
+   q.arc(0,1,159,19,2.7,.93,bronze,Math.PI,TAU)
+   q.arc(0,-6,123,8,2.8,.92,white,3.8,5.8)
+   if(eggs===4){
+      scalesEgg(q,-81,-41,-.68,'#dfaa74')
+      scalesEgg(q,7,-96,.13,'#f1d496')
+      scalesEgg(q,88,-44,.37,'#fff4d9')
+      scalesEgg(q,-1,-29,.88,'#e7c59f')
+   }else if(eggs===2){
+      scalesEgg(q,-43,-41,-.52,'#e7bd8b')
+      scalesEgg(q,54,-37,.79,'#fff4d9')
+   }else sugarHeap(q,sugar)
+   const curve=(a,b,c,d,t)=>a*(1-t)**3+3*b*t*(1-t)**2+3*c*t*t*(1-t)+d*t**3
+   const side=[]
+   for(let n=0;n<=30;n++){
+      const t=n/30
+      side.push(curve(-164,-146,146,164,t),curve(0,125,125,0,t))
+   }
+   for(let n=30;n>=0;n--){
+      const t=n/30
+      side.push(curve(-164,-112,120,164,t),curve(-6,14,14,-6,t))
+   }
+   q.poly(side,'#d3a04e',3.1)
+   q.hatch(side,6,-1.41,1.32,.61,wood)
+   q.tone([-155,7,-103,14,-73,61,-51,82,-85,75,-116,62,-142,40],bronze,.34,3,-.81,.45,1.4)
+   q.tone([61,8,153,6,141,35,108,62,67,79,36,85],bronze,.49,3.4,-.83,.5,1.37)
+   for(let k=0;k<12;k++)q.l(-60+k*3.5,17,-41+k*3,78,1.8,q.f(.31,.82),white)
+   q.bez(-145,24,-103,105,102,105,141,30,3,.72,wood)
+   q.bez(-165,-4,-105,14,104,15,165,-4,5.2,1,bronze)
+   q.bez(-165,-8,-101,11,104,10,165,-8,3.55,.96,creamPaper)
+   q.bez(-164,-11,-87,7,95,7,163,-11,2.36)
+   q.l(9,76,25,73,4,.97,goldLeaf)
+ })
+}
+
+function scaleArm(p,lower=false){
+ const h=lower?10:16
+ p.poly([-255,-h,-204,-h+4,-57,-h+4,-12,-h-6,12,-h-6,57,-h+4,204,-h+4,255,-h,255,h,201,h-3,-201,h-3,-255,h],enamel,2.8,soot)
+ p.l(-246,-h+6,246,-h+6,2.75,.91,air)
+ p.l(-212,h-8,212,h-8,2.3,.81,goldLeaf)
+ p.l(-244,h-4,244,h-4,2.3,.83,graphite)
+ for(const x of [-256,256])dimBrass(p,x,0,lower?18:24)
+ dimBrass(p,0,0,lower?22:34)
+}
+function scaleFace(p){
+ // Two stylised ears of wheat cast into the base.
+ for(const s of [1,-1])p.at(500,655,s,0,q=>{
+   q.bez(23,19,36,13,78,4,103,13,1.7,.86,goldLeaf)
+   for(let j=0;j<8;j++){
+     const x=36+j*8
+     const y=16-Math.sin(j/6*Math.PI)*7
+     q.bez(x,y-1,x+2,y-4,x+2,y-7,x+9,y-7,2.6,.96,goldLeaf)
+     q.bez(x,y+2,x+4,y+6,x+8,y+7,x+12,y+7,2.4,.94,goldLeaf)
+   }
+ },1)
+ p.disk(500,666,15,15,'#bd8c3e',2.1)
+ p.arc(500,666,10,10,2,.95,white)
+}
+function scalePointer(p){
+ p.poly([-5,-8,-4,-229,-12,-226,0,-269,12,-226,4,-229,5,-8],russet,1.9,ink)
+ p.l(-2,-31,-2,-224,1.7,.8,goldLeaf)
+}
+function sugarFigure(c){
+ return '<figure class="pencil sugarDrawing">'+
+   '<canvas width="1000" height="770" data-draw="kitchenScales" role="img" aria-label="'+c.alt+'"></canvas>'+
+   '<div class="scaleKeys">'+
+     '<div role="group" aria-label="Eggs at two ounces each" class="eggKeys"><button type="button" data-eggs="2" aria-pressed="false">2 eggs</button><button type="button" data-eggs="4" aria-pressed="true">4 eggs</button></div>'+
+     '<div role="group" aria-label="Weigh out sugar" class="sugarKeys"><button type="button" data-oz="-1" aria-label="Take out an ounce of sugar">−</button><b id="sugarAmount">4 oz</b><button type="button" data-oz="1" aria-label="Add an ounce of sugar">+</button></div>'+
+   '</div>'+
+   '<figcaption><b>Can you balance the sugar against the eggs?</b> Each egg here weighs two ounces. <span role="status" aria-live="polite" aria-atomic="true">The eggs are heavier. There’s 4 oz of sugar left in the bag.</span></figcaption>'+
+ '</figure>'
+}
+// A change of load moves the equilibrium. The beam keeps its current
+// position and angular velocity, even if another spoonful follows quickly.
+function fitKitchen(){
+ const plate=document.querySelector('.sugarDrawing')
+ const canvas=plate.querySelector('canvas')
+ let sugar=4,eggs=4,angle=kitchenAngle(4,4),speed=0,goal=angle,id=0,time=0
+ const cache=new Map()
+ // Reuse the same pencil strokes through the movement of each rigid part.
+ function layer(key,render){
+    if(!cache.has(key)){
+       const q=new Pencil(977+key.length)
+       render(q)
+       cache.set(key,q)
+    }
+    return cache.get(key)
+ }
+ function paint(){
+    const ctx=canvas.getContext('2d'),s=canvas.width/CW
+    ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,CW,CH)
+    const at=(piece,x,y,a=0)=>{
+       ctx.save();ctx.translate(x,y);ctx.rotate(a);piece.paint(ctx);ctx.restore()
+    }
+    const dx=256*Math.cos(angle),dy=256*Math.sin(angle)
+    at(layer('foot',balanceBase),0,0)
+    at(layer('pin',scalePointer),500,438,angle)
+    at(layer('eggs'+eggs,q=>panAndCarrier(q,eggs)),500-dx,438-dy)
+    at(layer('sugar'+sugar,q=>panAndCarrier(q,0,sugar)),500+dx,438+dy)
+    at(layer('beam',scaleArm),500,438,angle)
+    at(layer('lower',q=>scaleArm(q,true)),500,535,angle)
+    at(layer('wheat',scaleFace),0,0)
+ }
+ function settle(){
+    if(id)cancelAnimationFrame(id)
+    id=0;angle=goal;speed=0
+    if(canvas.dataset.finished)paint()
+ }
+ function tick(now){
+    // Closed-form damped spring, independent of the display refresh rate.
+    const dt=Math.max(0,now-time)/1000
+    time=now
+    const w=13,h=8,r=angle-goal,u=(speed+h*r)/w,k=Math.exp(-h*dt)
+    const c=Math.cos(w*dt),s=Math.sin(w*dt)
+    angle=goal+k*(r*c+u*s)
+    speed=k*(speed*c-(w*r+h*u)*s)
+    const limit=.185
+    if(Math.abs(angle)>limit){angle=Math.sign(angle)*limit;speed*=-.14}
+    if(!motion||document.hidden||Math.abs(angle-goal)+Math.abs(speed)/w<.00023){settle();return}
+    paint()
+    id=requestAnimationFrame(tick)
+ }
+ function weigh(n,m,initial=false){
+    if(n!==2&&n!==4||m<0||m>8||!Number.isInteger(m))return
+    eggs=n;sugar=m;goal=kitchenAngle(eggs,sugar)
+    for(const b of plate.querySelectorAll('[data-eggs]'))b.setAttribute('aria-pressed',String(Number(b.dataset.eggs)===eggs))
+    for(const b of plate.querySelectorAll('[data-oz]'))b.setAttribute('aria-disabled',String(b.dataset.oz==='1'?sugar===8:sugar===0))
+    el('sugarAmount').textContent=sugar+' oz'
+    const level=sugar===eggs*2
+    const feel=level?'Level.':sugar<eggs*2?'The eggs are heavier.':'The sugar is heavier.'
+    const rest=sugar===8?'That’s the whole week’s sugar.':sugar===0?'There’s still half a pound in the bag.':(8-sugar)+' oz left in the bag.'
+    plate.querySelector('[role=status]').textContent=feel+' '+rest
+    const label=eggs+' eggs, '+eggs*2+' ounces. Sugar, '+sugar+' ounces. '+feel
+    canvas.setAttribute('aria-label','Kitchen scales. '+label)
+    if(initial)return
+    if(!canvas.dataset.finished){finish(canvas);drawPicture(canvas,false)}
+    if(!motion){settle();return}
+    if(!id){time=performance.now();id=requestAnimationFrame(tick)}
+ }
+ weigh(4,4,true)
+ plate.addEventListener('click',event=>{
+   const b=event.target.closest('button')
+   if(!b||b.getAttribute('aria-disabled')==='true')return
+   if(b.dataset.oz)weigh(eggs,sugar+Number(b.dataset.oz))
+   if(b.dataset.eggs)weigh(Number(b.dataset.eggs),sugar)
+ })
+ return {paint,stop(){if(id)settle()}}
+}
+
 /* A local model of a Post Office dial. There is no telephone link or network activity. */
 function dialMarkup(c){
  const buttons=phoneHoles.map(({x,y,digit,letters},i)=>
@@ -4038,7 +4547,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -4053,7 +4562,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -4177,8 +4686,8 @@ function enlarge(k,street=null,river=false){
  streets.innerHTML=streetButtons()
  streets.setAttribute('aria-label',map?'Find a street on the map':'Find a sign in the photograph')
  streets.hidden=!streetView.length
- el('magnify').setAttribute('aria-label',map?'Map of '+map:'Photograph')
- el('closePicture').setAttribute('aria-label',map?'Close map':'Close photograph')
+ el('magnify').setAttribute('aria-label',map?'Map of '+map:k==='sandwich'?'Recipe':'Photograph')
+ el('closePicture').setAttribute('aria-label',map?'Close map':k==='sandwich'?'Close recipe':'Close photograph')
  full.src=photographs[k]
  full.alt=river?'From Meadowcourt Road at the top right, the Quaggy flows down to Lee Green, then left behind the houses to the bridge at Brightfield Road.':albumPhotos[k][1]
  el('photoTitle').textContent=river?'The Quaggy':albumPhotos[k][0]
@@ -4194,7 +4703,7 @@ function fitPicture(){
 }
 full.addEventListener('load',()=>{if(loupe.open)fitPicture()})
 
-const photoSize={haddo:[3264,2448],bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
+const photoSize={sandwich:[1481,250],haddo:[3264,2448],bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
  parade:[1600,900],tilling:[1050,1581],village:[1501,894],woolwich:[1600,1026]}
 function otherViews(views){
  if(!views)return ''
@@ -4206,6 +4715,8 @@ function otherViews(views){
 }
 function pencilPlate(c){
  if(c.id==='bellstreet')return laneFigure()
+ if(c.id==='cake')return sugarFigure(c)
+ if(c.id==='hut')return hutFigure(c)
  if(c.id==='walk')return routeFigure(c)
  if(c.id==='dial')return dialMarkup(c)
  return '<figure class="pencil"><canvas width="1000" height="770" data-draw="'+c.draw+'" role="img" aria-label="'+c.alt+'"></canvas><figcaption>'+c.plate+'</figcaption></figure>'
@@ -4215,7 +4726,7 @@ function albumPicture(c){
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
    const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
-   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
+   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':k==='sandwich'?'recipe':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      (k==='lee'?leeWalk(picture):picture)+'</button>'+
      '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier))+'</figcaption>'+(k==='haddo'?'<div class="signs"><button data-sign="1" aria-haspopup="dialog">The gold bell</button><button data-sign="0" aria-haspopup="dialog">The blue plaque</button></div>':'')+'</figure>'
  }).join('')
@@ -4249,6 +4760,8 @@ function storyPage(c,i){
    if(c.id==='ardgowan')p=p.replace('Mr Butcher','<a href="'+shelf.ardDetail[3]+'" target="_blank" rel="noopener noreferrer">Mr Butcher</a>').replace('the 1906 directory','<a href="'+shelf.ardList[3]+'" target="_blank" rel="noopener noreferrer">the 1906 directory</a>').replace('Cycle Repairers','<a href="'+shelf.ardRepair[3]+'" target="_blank" rel="noopener noreferrer">Cycle Repairers</a>')
    if(c.id==='call')p=p.replace('George Orwell','<a href="'+shelf.glass[3]+'" target="_blank" rel="noopener noreferrer">George Orwell</a>').replace('St Alfege','<button class="mapLink" data-lane="2" aria-haspopup="dialog">St Alfege</button>').replace('Lamb Lane','<button class="mapLink" data-lane="0" aria-haspopup="dialog">Lamb Lane</button>')
    if(c.id==='forty')p=p.replace('the house return','<a href="'+shelf.kildareRooms[3]+'" target="_blank" rel="noopener noreferrer">the house return</a>')
+   if(c.id==='cake')p=p.replace('Mrs Beeton’s','<button class="mapLink" type="button" data-recipe aria-haspopup="dialog">Mrs Beeton’s</button>').replace('a week’s sugar','<a href="'+shelf.ration[3]+'" target="_blank" rel="noopener noreferrer">a week’s sugar</a>').replace('little red book','<a href="'+shelf.cakes[3]+'" target="_blank" rel="noopener noreferrer">little red book</a>')
+   if(c.id==='hut')p=p.replace('the plan','<a href="'+shelf.hut[3]+'" target="_blank" rel="noopener noreferrer">the plan</a>')
    if(c.id==='amy')p=p.replace('the fifth line','<a href="'+shelf.amyBirth[3]+'" target="_blank" rel="noopener noreferrer">the fifth line</a>')
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='quaggy')p=p.replace('the directory','<a href="'+shelf.leeWomen[3]+'" target="_blank" rel="noopener noreferrer">the directory</a>')
@@ -4283,6 +4796,7 @@ for(const img of document.querySelectorAll('[data-src]'))img.src=photographs[img
 const active=new Map()
 document.fonts.ready.then(()=>findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair)))
 const pauseDial=fitTelephone()
+const kitchen=fitKitchen()
 const adjustWalk=prepareWalk()
 adjustWalk()
 function finish(canvas){
@@ -4298,6 +4812,12 @@ function drawPicture(canvas,animate){
  if(active.has(canvas)||canvas.dataset.finished)return
  const name=canvas.dataset.draw
  const scale=innerWidth<600?1.1:1.6
+ if(name==='kitchenScales'){
+   canvas.width=CW*scale;canvas.height=CH*scale
+   kitchen.paint()
+   canvas.dataset.finished='true'
+   return
+ }
  const scene=makeScene(name,canvas,scale)
  const session={scene,id:0}
  active.set(canvas,session)
@@ -4320,6 +4840,8 @@ function setMotion(value){
  if(!motion){
    findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair))
    pauseDial()
+   kitchen.stop()
+   markRoom(Number(document.querySelector('[data-room][aria-pressed=true]').dataset.room),false)
    if(trip)floatLeaf(false)
    for(const canvas of active.keys())finish(canvas)
    document.querySelector('.leeWalk')?.classList.remove('walking')
@@ -4327,6 +4849,7 @@ function setMotion(value){
 }
 function printAll(){
  pauseDial()
+ kitchen.stop()
  for(const canvas of pictures){finish(canvas);drawPicture(canvas,false)}
 }
 window.addEventListener('beforeprint',printAll)
@@ -4357,6 +4880,7 @@ function navigate(n,change=true){
  if(atlasDialog.open)atlasDialog.close()
  const article=spreads[n],c=chapters[n]
  if(c.id!=='dial')pauseDial()
+ if(c.id!=='cake')kitchen.stop()
  for(const video of document.querySelectorAll('video'))if(!article.contains(video)&&!video.paused)video.pause()
  if(change){
    const hash=n?'#'+(editions[c.id]||c.id):''
@@ -4376,7 +4900,7 @@ function cite(k){
 function evidence(c){
  return '<h3>'+c.name+'</h3><p>'+c.note+'</p><h4>Follow the records</h4>'+
  (c.refs.some(k=>shelf[k][4]==='Ancestry')?'<small>Links open in a new tab. Ancestry may ask you to sign in or subscribe.</small>':'')+
- c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.photos.some(k=>mapNames[k])?'The map':'Photographs')+'</h4>'+c.photos.map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
+ c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.photos.some(k=>mapNames[k])?'The map':c.id==='cake'?'The recipe':'Photographs')+'</h4>'+c.photos.map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
 }
 
 // The diagram keeps the direct line compact. The other children get
@@ -4554,6 +5078,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a[data-go],a[data-film]');if(!b||b.disabled)return
  if(b.tagName==='A'){if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault()}
  const d=b.dataset
+ if(d.recipe!==undefined){enlarge('sandwich');return}
+ if(d.room!==undefined){markRoom(Number(d.room));return}
  if(d.film!==undefined){toMovie();return}
  if(d.atlas!==undefined){openMap();return}
  if(b.id==='mapClose'){closeMap();return}
@@ -4633,7 +5159,7 @@ async function openAlbum(){
     const observer=new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries){
         if(isIntersecting){
-          const readable=!['oldLane','newLane','weddingWalk','exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
+          const readable=!['kitchenScales','fourQuarters','oldLane','newLane','weddingWalk','exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
           drawPicture(target,motion&&readable)
         }else if(active.has(target))finish(target)
         if(target.dataset.finished)observer.unobserve(target)

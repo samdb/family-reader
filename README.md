@@ -10,6 +10,8 @@ This is a public reading copy. The site has no analytics or sign-in. External ma
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.
 * [Pauline’s family](https://bellfamilyhistory.co.uk/#pauline) starts with George and Maud and their two girls.
+* [The middle door](https://bellfamilyhistory.co.uk/#hut) takes you inside one of the married quarters at the Curragh. Choose a room and follow the two routes out. We don’t know which quarters the Mansfields had.
+* [Maud turns twenty-one](https://bellfamilyhistory.co.uk/#cake) lets you weigh sugar against eggs. The [1861 recipe](https://wellcomecollection.org/works/fvdfypma) is from the Wellcome Collection, public domain. Compare the [Ministry of Food recipe](https://deriv.nls.uk/dcn23/2476/5234/247652343.23.pdf#page=7) from 1950.
 * [Bell Cottage](https://bellfamilyhistory.co.uk/#bellstreet) compares two hand-drawn plans of Greenwich. Select Bell, Lamb, Clive, Sexton or Bardsley to find the name on both.
 * [The two Bells](https://bellfamilyhistory.co.uk/#twobells) can be seen in one [photograph of Haddo Street](https://commons.wikimedia.org/wiki/File:Haddo_Street,_Greenwich_-_geograph.org.uk_-_4703965.jpg) by Chris Whippet. © Chris Whippet, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 * [The little turning](https://bellfamilyhistory.co.uk/#avenue) looks for number 13. The [photograph of Bloomfield Road School](https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg) is © Chris Martyn, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
