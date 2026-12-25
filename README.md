@@ -10,6 +10,8 @@ This is a public reading copy. The site has no analytics or sign-in. External ma
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.
 * [Pauline’s family](https://bellfamilyhistory.co.uk/#pauline) starts with George and Maud and their two girls.
+* [Which windows were theirs?](https://bellfamilyhistory.co.uk/#frontage) opens with [Royal Parade in January 2021](https://kartaview.org/details/3472545/39), by KartaView contributor 36646, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Choose **Find number 11** for a closer look at the shop. The 2012 photograph is under **Earlier photographs**.
+* [The two John Bells](https://bellfamilyhistory.co.uk/#iron) follows Sidney from the ironmonger’s household to a dressmaker’s home in Blackheath. [The baby in Lamb Lane](https://bellfamilyhistory.co.uk/#lamb) gives the names of the children at home in 1921 and the family’s recollection of Great-aunt Violet.
 * [The middle door](https://bellfamilyhistory.co.uk/#hut) takes you inside one of the married quarters at the Curragh. Choose a room and follow the two routes out. We don’t know which quarters the Mansfields had.
 * [Maud turns twenty-one](https://bellfamilyhistory.co.uk/#cake) lets you weigh sugar against eggs. The [1861 recipe](https://wellcomecollection.org/works/fvdfypma) is from the Wellcome Collection, public domain. Compare the [Ministry of Food recipe](https://deriv.nls.uk/dcn23/2476/5234/247652343.23.pdf#page=7) from 1950.
 * [Bell Cottage](https://bellfamilyhistory.co.uk/#bellstreet) compares two hand-drawn plans of Greenwich. Select Bell, Lamb, Clive, Sexton or Bardsley to find the name on both.
