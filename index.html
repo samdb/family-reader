@@ -2115,7 +2115,7 @@ const chapters=[
   'On the left you’ll find Aislibie Road. Your dad lived at number 13 with his four brothers and two sisters. Run your finger down the road and you come straight into Brightfield Road.',
   'George and Agnes Pring lived there with a little girl called Doris. She was five and already at school. I think she was your mum.'],
   captions:['Lee in 1898–99. The blue line is the River Quaggy.'],
-  note:'George Pring called Doris his daughter. Agnes was his wife. The girl’s age is within a month of the birthday we know for David’s mum. Eighteen years later, George and Agnes shared a house with Victor and Doris Bell. We don’t know when the two children met.',refs:['pring21','home21','aislibie','pring39','wool39','oldLee','wed35']},
+  note:'On his census form George listed Doris as his daughter and Agnes as his wife. It doesn’t tell us who was named on Doris’s birth certificate. The girl’s age is within a month of the birthday we know for David’s mum. Eighteen years later, George and Agnes shared a house with Victor and Doris Bell. We don’t know when the two children met.',refs:['pring21','home21','aislibie','pring39','wool39','oldLee','wed35']},
 
  {id:'doris',name:'Two Doris Bells',title:'Two <i>Doris Bells</i>',when:'Lewisham, 1935',draw:'wedding',
   copy:['Doris Bell was seventeen when her big brother Victor got married. From then on, a letter addressed simply to Doris Bell might have been meant for her or for her new sister-in-law.',
@@ -2247,7 +2247,7 @@ const people=[
  ['James Cheeseman','Maud’s brother','When James was ten his dad accidentally put him down as a daughter on the census form.','lamb'],
  ['Thomas Cheeseman','Maud’s brother','Thomas was eight when the family lived in Lamb Lane. In 1939 he was a newsagent and roundsman.','phone'],
  ['Harry Cheeseman','Maud’s brother','Harry was four in 1921. He became a hotel valet and lived with Thomas and Maud at Ballard House.','phone'],
- ['George Pring','Probably Doris’s father','George worked on the sewers for Lewisham Council. He called Doris his daughter in 1921. We think she grew up to marry Victor.','quaggy'],
+ ['George Pring','Doris’s father in the census','George worked on the sewers for Lewisham Council. He called Doris his daughter in 1921. We think she grew up to marry Victor.','quaggy'],
  ['Agnes Pring','George’s wife','Agnes came from Sevenoaks. She and George lived with Doris in Brightfield Road. We know that George called Doris his daughter. We don’t yet know who was named on her birth certificate.','quaggy'],
  ['George Marshall','Probably George’s father','This George married Emily Hassall in Greenwich in 1914. We think they named their son George after his dad.','greenwich'],
  ['Emily Hassall','Probably George’s mother','In 1916, when Pauline’s dad was born, the registrar put down Hassall as his mother’s maiden name. Emily had married a George Marshall in Greenwich two years earlier.','greenwich'],
@@ -2872,7 +2872,7 @@ function evidence(c){
 // their own labelled branch in recorded order underneath the profile.
 const relationships=[
  {parents:[10],partner:1,children:[2],family:bellChildren}, {parents:[8,9],partner:0,children:[2],family:bellChildren,siblings:[11]},
- {parents:[0,1],partner:3,children:[6],siblings:bellChildren.filter(i=>i!==2)}, {parents:[25,26],partner:2,children:[6]},
+ {parents:[0,1],partner:3,children:[6],siblings:bellChildren.filter(i=>i!==2)}, {household:[25,26],partner:2,children:[6]},
  {parents:[27,28],partner:5,children:[7,29]}, {parents:[18,19],partner:4,children:[7,29],siblings:cheeseChildren.filter(i=>i!==5)},
  {parents:[2,3],partner:7}, {parents:[4,5],partner:6,siblings:[29]},
  {partner:9,children:[1,11]},{partner:8,children:[1,11]},
@@ -2880,7 +2880,7 @@ const relationships=[
  ...[12,13,14,15,16,17].map(id=>({parents:[0,1],siblings:bellChildren.filter(i=>i!==id)})),
  {partner:19,children:[5],family:cheeseChildren},{partner:18,children:[5],family:cheeseChildren},
  ...[20,21,22,23,24].map(id=>({parents:[18,19],siblings:cheeseChildren.filter(i=>i!==id)})),
- {partner:26,children:[3]}, {partner:25,children:[3]},
+ {partner:26,household:[3]}, {partner:25,household:[3]},
  {partner:28,children:[4]}, {partner:27,children:[4]}, {parents:[4,5],siblings:[7]}
 ]
 function treePanel(id){
@@ -2890,15 +2890,16 @@ function treePanel(id){
  const join=(n,branch=false)=>'<div aria-hidden="true" class="join'+(n===1?' single':branch?' fork':'')+'"></div>'
  const route=kinship.parents?group(kinship.parents)+join(kinship.parents.length):''
  const desc=kinship.children?join(kinship.children.length,true)+group(kinship.children):''
+ const home=kinship.household?'<h4>Living together in Lee in 1921</h4>'+group(kinship.household):''
  const pair=kinship.partner!==undefined?'<h4>Partner</h4>'+group([kinship.partner]):''
  const kinLinks=kinship.siblings?'<h4>'+(kinship.siblings.length===1?'Sister':'Brothers and sisters')+'</h4>'+kinGrid(kinship.siblings):''
  const more=kinship.family?'<h4>The other children</h4>'+kinGrid(kinship.family.filter(i=>!kinship.children.includes(i))):''
  const view=kinship.family===bellChildren||bellChildren.includes(id)?show('children','The Bell children in 1911 and 1921','secondary','list'):kinship.family===cheeseChildren||cheeseChildren.includes(id)?show('compare','The two households in 1921','secondary','list'):''
  return '<div class="switches">'+[6,7].map(i=>'<button class="branch" data-person="'+i+'" aria-pressed="'+(id===i)+'">'+people[i][0]+'’s family</button>').join('')+'</div>'+
- '<small>Choose a name to see their parents, brothers and sisters.</small>'+
+ '<small>Choose a name to follow that part of the family.</small>'+
  '<div class="people">'+route+group([id])+desc+'</div>'+
  '<div class="treeNote" aria-live="polite"><h3>'+name+'</h3><p>'+bio+'</p>'+go(chapter,chapters[indexOf(chapter)].name)+'</div>'+
- pair+kinLinks+more+view+show('index','All the chapters','secondary','list')
+ pair+home+kinLinks+more+view+show('index','All the chapters','secondary','list')
 }
 function comparisonPanel(){
  const left=[0,1,...bellChildren],right=[18,19,...cheeseChildren]
