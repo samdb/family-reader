@@ -591,6 +591,8 @@ figcaption:empty{display:none}
 .kinStep.new:before,.kinStep:has(+.new):before{display:none}
 .kinStep:after{top:50%;bottom:auto;width:8px;height:8px;background:var(--paper);border:1px solid #817363;border-radius:50%;transform:translate(-50%,-50%)}
 .kinStep small{font:500 13px/1.3 var(--sans)}
+.kinStep small span{font:inherit;letter-spacing:normal}
+.kinStep small em{display:none;font:inherit}
 .kinStep small:empty,.kinStep span:empty{display:none}
 .kinStep b,.kinStep span{font:480 clamp(19px,1.45vw,24px)/1.04 var(--serif);letter-spacing:-.02em}
 .kinStep span{font-size:17px}
@@ -608,6 +610,7 @@ figcaption:empty{display:none}
  .kinStep:before,.kinStep.side:before,.kinStep.pair:before,.kinStep:last-child:before{content:'›';top:50%;left:0;bottom:auto;transform:translate(-50%,-50%);width:auto;color:#9d8e7c;background:none;font:400 21px/1 var(--serif)}
  .kinStep.pair:before,.kinStep.side:before{content:'·'}
  .kinStep:first-child:before,.kinStep:after,.kinStep span{display:none}
+ .kinStep small em{display:inline}
  .kinStep small{font-size:clamp(10.5px,2.95vw,13px);line-height:1.1;white-space:nowrap}
  .kinStep b{font-size:clamp(15px,4.12vw,19px);white-space:nowrap;letter-spacing:-.035em}
  .kinStep[aria-current]{box-shadow:inset 0 -2px var(--red);background:linear-gradient(transparent,#963c2b0e)}
@@ -615,6 +618,11 @@ figcaption:empty{display:none}
  .kinStep.new{border-left:1px solid var(--rule)}
 }
 @media(max-height:500px){:root{--kinH:44px}.kinStep small{font-size:11px}.kinStep b{font-size:16px}}
+@media(max-width:420px){
+ #familyLine[data-route="mauds"] .kinStep:nth-child(2),#familyLine[data-route="mauds"] .kinStep:nth-child(3){flex:1.19}
+ #familyLine[data-route="mauds"] .kinStep:first-child,#familyLine[data-route="mauds"] .kinStep:last-child{flex:.86}
+ #familyLine[data-route="doris"] .kinStep:last-child{flex:1.16}
+}
 @media print{#familyLine{display:none!important}#story .spread{margin-right:0!important}}
 @media(max-width:360px){
  #book{overflow-x:clip}
@@ -2642,6 +2650,66 @@ function exchangeDial(p){
  dialStop(p)
 }
 
+// An imagined keepsake, using just the given names and flat number on the roll.
+function ballardRoll(p){
+ p.shade(482,658,385,34,180)
+ p.at(139,99,1,-.059,q=>{
+   q.poly([6,24,739,14,747,597,12,605],paper,2)
+   q.poly([14,17,739,6,741,588,3,598],'#f9efd9',1.5)
+   q.poly([3,4,729,1,733,579,1,590],white,1.8)
+   for(let i=0;i<9;i++)q.l(718+i,20,718+i,551,1,.13,stone)
+   q.l(40,40,40,540,1.2,.54,russet)
+   q.text(78,75,'GREENWICH',25,{track:3.2,align:'left',col:lightInk})
+   q.text(634,76,'1951',33,{col:russet,style:'italic'})
+   q.l(77,99,663,99,1.5,.85)
+   q.l(77,105,663,105,1,.67)
+   q.text(370,177,'Ballard House',59,{weight:530})
+   q.l(74,211,665,211,1.5,.78)
+   q.l(156,211,156,504,1.4,.65,stone)
+   q.l(579,210,579,504,1.4,.7,stone)
+   ;['William George','Maud Emily','George Edwin','Violet Lilian'].forEach((name,i)=>{
+     const y=267+71*i
+     q.text(110,y,147+i,27,{col:lightInk})
+     q.text(189+q.around(2),y,name,48,{align:'left',weight:490})
+     q.text(621,y,'61',40,{weight:470})
+     if(i<3)q.l(74,y+17,664,y+17,.9,.6,stone)
+   })
+   q.l(76,503,664,503,1.5,.75)
+   q.text(368,554,'2',27,{style:'italic',col:lightInk})
+   q.bez(185,490,266,485,375,491,448,487,3.7,.94,russet)
+   q.bez(224,492,277,490,401,491,439,486,1.5,.74,russet)
+ })
+ // A pressed dog violet. The leaves and petals are inked separately.
+ const purple='#6c537e',green='#55623e'
+ function leaf(x,y,s,a){
+   p.at(x,y,s,a,q=>{
+     const blade=[0,0,-24,-8,-47,-28,-56,-57,-52,-82,-32,-100,-7,-113,10,-143,21,-112,43,-91,53,-72,55,-54,49,-28,28,-11,10,-3,0,-17]
+     q.poly(blade,'#cbcb9d',1.5,green,.82,.86);q.hatch(blade,5,-.9,.9,.45,green)
+     q.bez(0,7,2,-37,4,-110,10,-137,2,.85,green)
+     for(let i=0;i<5;i++)for(let side of [-1,1]){
+       const y=-20-i*16,d=(4-i)*4+20
+       q.bez(3,y,5+side*d*.52,y-11,5+side*d,y-11,6+side*d,y-25,1,.67,green)
+     }
+   })
+ }
+ for(let [i,a] of [[0,0],[1,1]])p.bez(829+i*3,702,843,616,905,515,880+a*50,438+a*76,3.4,.81,green)
+ p.bez(832,682,847,645,868,576,889,583,2.7,.93,green)
+ leaf(843,654,.67,-.81);leaf(866,590,.68,.86)
+ function flower(x,y,s,a){
+   p.at(x,y,s,a,q=>{
+     for(let i of [2,3,1,4,0])q.at(0,1,i?.84:1,Math.PI+i*TAU/5,r=>{
+       let blade=[0,0,-22,-8,-32,-27,-30,-47,-21,-59,-8,-62,0,-57,12,-64,26,-57,33,-40,27,-20,12,-7]
+       r.poly(blade,i===2||i===3?'#a58eb9':'#bfadd0',2,purple,.88,.95)
+       r.hatch(blade,4,-1.19,1.1,.58,purple)
+       for(let j=-3;j<=3;j++)r.bez(1,0,j*2,-13,j*6,-23,j*7,-41+r.around(5),1.5,.8,purple)
+       r.bez(-4,-4,-8,-7,-6,-20,-8,-24,3.5,.77,white)
+     })
+     q.disk(0,0,6,6,'#d1a94b',1.8,bronze)
+   })
+ }
+ flower(924,522,.74,.32);flower(879,436,1,-.2)
+}
+
 /* Facts and credits for the illustrated edition. The private research file is built separately. */
 const ar=(db,id)=>'https://www.ancestry.co.uk/search/collections/'+db+'/records/'+id
 const ir=(year,part,id)=>'https://www.irishgenealogy.ie/files/civil/birth_returns/births_'+year+'/'+part+'/'+id+'.pdf'
@@ -2779,7 +2847,12 @@ const shelf={
  bell01:['John Sidney Bell and Mary Mansfield','St James, Plumstead · 21 October 1901','The London Archives, P97/JS/013, page 174, entry 347. John and Mary both signed. Arthur Bell, John Mansfield and Cecilia Mansfield signed as witnesses.',ar(1623,7212070),'Ancestry'],
  home11:['Four rooms at number 11','1911 census · 2 April','The National Archives, RG 14/2732, Lee, district 03, schedule 56. John gave Blackheath as the birthplace of all four children.',ar(2352,4227720),'Ancestry'],
  home21:['The Bells in Lee','1921 census · 19 June','The National Archives, Lewisham, Lee, district 10, schedule 450. Victor appears on line eight of the return signed by John Sidney Bell.',ar(63150,5738837),'Ancestry'],
- violet:['Great-aunt Violet','From the family','Dad remembers the name Violet. The family tree puts her alongside Maud and gives an approximate year of birth. Neither parent is named there. We’re still working out whether they shared one parent or both.'],
+ violet:['Great-aunt Violet','From the family','Dad remembered a Great-aunt Violet. The family tree put her down as Violet Monk, without naming her parents.'],
+ monkWed:['When the older Maud married William','Greenwich · October to December 1926','Maud E Cheeseman and William G Monk. Marriage index, volume 1d, page 1835. Both entries give the same reference.',ar(8753,62203875),'Ancestry'],
+ roll51:['All four at number 61','Greenwich · 1951','North-west ward, polling district B, page 2. Look towards the bottom of the first column. Entries 147 to 150 give all four sets of given names. The next flat starts with the Wards at 62.','https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_214074-00019?pid=37408090','Ancestry'],
+ roll54:['Back at Ballard House','Greenwich · 1954','Page 5, first column on the right-hand page. Look for Thames Street, then Ballard House. Entries 755 to 759 all have 61 against them. The address in the digital index is garbled.','https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_215135-00020?pid=123954981','Ancestry'],
+ youngerTwo:['The two younger children','Greenwich birth indexes','George and Violet both have their mother’s maiden name down as Brown. So does Maud Edith. Another Violet in Greenwich has a different middle initial and her mother’s maiden name was Neville.'],
+ violetWed:['Violet and Leonard','Greenwich · July to September 1953','Marriage index, volume 5c, page 1410. Their two first names appear together again the following year in the list of voters at number 61.',ar(8753,28210535),'Ancestry'],
  height21:['The Cheesemans in Greenwich','1921 census · 19 June','Greenwich West, district 04, schedule 151. The index gives conflicting initials for the head of the household. His signature at the bottom reads James A Cheeseman.',ar(63150,3159229),'Ancestry'],
  time:['The postponed census','The National Archives','The printers had put 24 April on the forms. The census went ahead on Sunday 19 June.','https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/'],
  reg39:['Ellen and Mary in Lee','1939 Register · Lewisham','The National Archives, RG 101/0381C, AOBF, schedule 104, entries 1–5. Ellen follows Richard on the last line of the household.',ar(61596,7875749),'Ancestry'],
@@ -3041,7 +3114,7 @@ const chapters=[
   copy:['In 1921 Pauline’s mum, Maud Cheeseman, was the baby. There were eight of them in four rooms at 42 Lamb Lane in Greenwich. She and her mum were both called Maud.',
   'Somebody got into a muddle filling in the census form. It says “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside ten-year-old James.',
   'You can still see it under the crossing out. Two more boys, Thomas and Harry, and it was back to “Daughter” again for baby Maud.',
-  'Dad’s quite sure there was a Great-aunt Violet. I went back and counted. Still only six. Then I looked at the year we had for Violet in the family tree. If it’s anywhere near right, she wouldn’t be born for another twelve years.'],
+  'Dad was quite sure there was a Great-aunt Violet. I went back and counted. Still six. I was looking for her about nine years too early.'],
   plate:'A slip of the pen on the Cheesemans’ census form',alt:'On a drawing of the Cheesemans’ census form, someone has crossed out Daughter beside James and written Son underneath.',
   note:'James signed the form. We can’t tell who made the correction. The older Maud was his wife. Their daughter Maud Edith was born on 15 March 1920.',refs:['height21','violet','lamb','maud20','ballard','medith']},
 
@@ -3095,10 +3168,10 @@ const chapters=[
  {id:'ballard',name:'The two Mauds at number 61',title:'Who else lived <i>at number 61?</i>',when:'Greenwich, September 1939',photos:['estate'],
   copy:['There’s washing out on the balcony in this photograph. The flats on the Meridian Estate were still quite new when Maud, Thomas and Harry were living there.',
   'Thomas was a newsagent. He did a paper round himself. Harry worked as a valet in a hotel.',
-  'Five people gave the address 61 Ballard House. The other two were William Monk and a woman called Maud. Could she be their mum?',
-  'She’s about the right age. The trouble is, the register has no column for how anyone was related. In Lamb Lane we had two Mauds in one house. We may still have them both.'],
+  'On the two lines above Thomas are William and Maud Monk. I nearly passed them by. I was looking for Cheesemans.',
+  'Late in 1926, when Pauline’s mum was six, a Maud E Cheeseman married William G Monk in Greenwich. It looks as though we’ve got both our Mauds under one roof again. Maud Emily was the mum. Maud Edith was her daughter.'],
   captions:['The Meridian Estate, Greenwich, in 2006. We don’t know which balcony was theirs.'],
-  note:'The older woman is Maud E Monk. Her birthday in the register would make her about a year younger than James Cheeseman’s wife in 1921. A marriage record might settle it. Thomas, Harry and the younger Maud were together at number 61.',refs:['monk','ballard','height21','meridianEstate','flatNumbers']},
+  note:'The 1939 Register gives both women the middle initial E. The voters’ list gives us Emily and the younger Maud’s death entry gives us Edith. The older Maud’s age is about a year out against the census. The register gives no relationships.',refs:['monk','ballard','monkWed','roll51','height21','medith','meridianEstate','flatNumbers']},
 
  {id:'phone',name:'Maud at nineteen',title:'Dialling <i>a nought</i>',when:'Greenwich, 1939',draw:'dialPhone',
   copy:['The slowest number to dial on an old telephone was a nought. You took your finger nearly all the way round to the stop. Then you had to wait for the dial to wind itself all the way back.',
@@ -3168,6 +3241,15 @@ const chapters=[
   captions:['Steve Daniels took this from the lawn in June 2012.'],
   note:'Only one voter appears at number 8. We don’t know who else lived there or whether this was Pauline’s mum. The two plans tell us which flats to look at. Neither shows the door to number 8.',refs:['houses','oldHughes','newHughes','twoWings','blocks','field','family']},
 
+ {id:'violet',name:'Great-aunt Violet',title:'There’s <i>Violet</i>',when:'Ballard House, 1951',draw:'ballardRoll',
+  copy:['I found her in the list of people who could vote. On the left-hand page, just above the Wards at number 62, there she was. Dad’s Great-aunt Violet.',
+  'I’d gone back to number 61 to see if Pauline’s granny was still there. She was. For once the list gives everyone their middle names. There’s William George, then Maud Emily, George Edwin and Violet Lilian.',
+  'Violet married Leonard in 1953. The following year there were five names against the flat. Leonard’s name had gone in just above hers.',
+  'It looks very much as though George was Maud Edith’s half-brother and Violet her half-sister. George was about seven years younger than Maud, and Violet about ten.'],
+  plate:'The four names at number 61, from the Greenwich voters’ list',
+  alt:'A sketch of a page headed Ballard House with the four entries for number 61. A pencil line runs beneath Violet Lilian.',
+  note:'The two voters’ lists put the family at the same address as Maud Edith in 1939. The marriage entries explain the changes of surname. All three birth entries give Brown as the mother’s maiden name. We’d need the birth certificates to be certain they shared a mother. The drawing uses first and middle names only.',refs:['roll51','violet','roll54','violetWed','monkWed','monk','ballard','maud20','youngerTwo']},
+
  {id:'eight',part:'David and Pauline',name:'The sixth child',title:'Sixth in <i>the family</i>',when:'Lee and Greenwich, 1921',draw:'doubleReturn',
   copy:['Victor Bell and Maud Cheeseman each had five older brothers and sisters at home. For the census one Sunday in June, their dads made a list of everyone at home. Each put himself first, his wife second and the children in order of age.',
   'Lay the two sheets side by side and there they are, level with one another on the eighth line. David’s dad had just turned six and Pauline’s mum was a year and three months old.'],
@@ -3200,7 +3282,7 @@ const people=[
  ['Richard Bell','Victor’s brother','Richard was nearly three when his brother Victor was born. He was living with his parents and his aunt Ellen in Lee in 1939.','sisters'],
  ['Doris Bell','Victor’s sister','The youngest Bell was three in 1921. She was still at home with her parents in 1939.','doris'],
  ['James A Cheeseman','Maud’s father','James was born in Peckham and worked for Greenwich Borough Council as a builder’s labourer. He signed his name at the foot of the census form.','hall'],
- ['Maud Brown','Maud’s mother','Maud and the six children at home in 1921 were all born in Greenwich. The youngest was named after her.','lamb'],
+ ['Maud Emily Brown','Maud Edith’s mother','At home in Lamb Lane she was Maud Cheeseman. We think she married William Monk when her daughter Maud Edith was six. The voters’ list at Ballard House gives her middle name as Emily.','ballard'],
  ['Rosie Cheeseman','Maud’s sister','Rosie was thirteen and the eldest of the six in Lamb Lane. She was still at school.','lamb'],
  ['Lena Cheeseman','Maud’s sister','Lena was twelve in the summer of 1921, a year younger than her sister Rosie.','lamb'],
  ['James Cheeseman','Maud’s brother','Somebody put ten-year-old James down as a daughter on the census form, then crossed it out and wrote “Son” underneath.','lamb'],
@@ -3217,7 +3299,9 @@ const people=[
  ['Lavinia Bell','Probably John Sidney’s sister','Lavinia was nineteen in 1871. Three years later the directory lists her with Emily as a draper at number 95.','iron'],
  ['Emily Bell','Probably John Sidney’s sister','Emily was fourteen at home in 1871. By 1874 she and Lavinia were selling cloth next door to their father.','iron'],
  ['Arthur Bell','Probably John Sidney’s brother','Arthur and Sidney were still at home in 1891. An Arthur Bell signed the register at John’s wedding ten years later. It may have been the same man.','iron'],
- ['Great-aunt Violet','Remembered by the family','Dad’s quite sure of the name Violet. The family tree has her down as Maud’s sister. We don’t yet know who her parents were.','lamb']
+ ['Violet Lilian','Probably Maud’s half-sister','Dad remembered a Great-aunt Violet. In 1951 she was living with Maud Emily, William and George at 61 Ballard House. She married Leonard two years later.','violet'],
+ ['William George Monk','Maud Emily’s second husband','William married Maud E Cheeseman in Greenwich in 1926. By 1939 they were sharing number 61 with Thomas, Harry and the younger Maud.','ballard'],
+ ['George Edwin','Probably Maud’s half-brother','He’s the George just above Violet on the voters’ list. They were both at number 61 in 1951 and again in 1954. This George was about ten years younger than Pauline’s dad, George Marshall.','violet']
 ]
 
 // A date, a destination and the line shared by the album and the printed book.
@@ -4583,8 +4667,8 @@ function fitTelephone(){
  return pause
 }
 
-// Each caption says how this person is related to the preceding name.
-// Siblings and spouses get a different connector from parents.
+// The outside margin always starts with David or Pauline. A dotted line
+// branches off to a sibling or partner. 'new' starts the other family.
 const familyLine=document.getElementById('familyLine')
 const kinRoutes={
  bell:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[10,'John’s dad']],
@@ -4593,32 +4677,70 @@ const kinRoutes={
  amy:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[30,'Mary’s sister','side']],
  ellen:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[11,'Mary’s sister','side']],
  lee:[[6,''],[3,'His mum'],[2,'His dad','pair']],
+ doris:[[6,''],[3,'His mum'],[2,'His dad','pair'],[17,'Victor’s sister','side']],
  cheese:[[7,''],[5,'Her mum'],[18,'Maud’s dad']],
+ mauds:[[7,''],[5,'Her mum'],[19,'Maud’s mum'],[36,'Daughter?','side']],
  home:[[7,''],[5,'Her mum'],[4,'Her dad','pair']],
  girls:[[7,''],[5,'Her mum'],[4,'Her dad','pair'],[29,'Her sister','side']],
  both:[[6,''],[7,'His wife','pair']],
  census:[[6,''],[2,'His dad'],[7,'', 'new'],[5,'Her mum']]
 }
 const kinChapters={
- bell:'workshop parade frontage ardgowan iron waterloo seven bus busphoto meadow',
- first:'plumstead avenue walk',mary:'hut forty windows',amy:'amy',ellen:'camp sisters',lee:'quaggy doris river',
- cheese:'lamb lane garden hall bellstreet twobells corner ballard phone works dial cake call',
- home:'greenwich hughes',girls:'portrait whatton',both:'letter',census:'eight'
+ bell:'parade frontage ardgowan iron waterloo seven bus busphoto',
+ first:'workshop plumstead avenue walk meadow',mary:'forty windows',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
+ cheese:'lane garden hall bellstreet twobells corner phone works call',mauds:'lamb ballard violet',
+ home:'greenwich hughes cake dial',girls:'portrait whatton',both:'letter',census:'eight'
 }
 const kinFor=Object.fromEntries(Object.entries(kinChapters).flatMap(([k,s])=>s.split(' ').map(ch=>[ch,k])))
-const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',18:'James',29:'Patricia',30:'Amy'}
+const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',17:'Doris',18:'James',19:'Maud Emily',29:'Patricia',30:'Amy',36:'Violet'}
 const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],greenwich:[4,5],hughes:[4,5],portrait:[7,29],whatton:[7,29],eight:[2,5],letter:[6,7]}
-function followFamily(id){
- if(familyLine.dataset.chapter===id)return
- const route=kinFor[id],current=kinTogether[id]||[familyFocus[id]]
+// Paragraph numbers are one-based. Leave the line in place as the emphasis
+// shifts. The initial chapter selection also works before fonts have loaded.
+const kinPassages={
+ workshop:[[2,0,1]],iron:[[2,0]],camp:[[2,11]],hut:[[4,1,11]],
+ quaggy:[[2,2],[4,3]],doris:[[2,3]],meadow:[[3,0,1]],
+ portrait:[[2,4,5],[3,5]],lamb:[[4,36]],ballard:[[3,19],[4,19,5]],
+ dial:[[4,7]],cake:[[4,7]],whatton:[[2,29],[5,5]],
+ hughes:[[3,7],[4,5]],violet:[[2,19],[3,36],[4,36,5]]
+}
+function linePerson(id){
+ const selected=familyLine.querySelectorAll('[aria-current]')
+ const active=selected.length===1?selected[0]:null
+ return familyLine.dataset.chapter===id&&active?Number(active.dataset.kin):familyFocus[id]??2
+}
+function followFamily(id,mark){
+ const route=kinFor[id],start=familyLine.dataset.chapter!==id
+ if(!route){familyLine.dataset.chapter=id;familyLine.hidden=true;return}
+ let current=kinTogether[id]||[familyFocus[id]]
+ const changes=kinPassages[id]
+ if(changes&&mark!==undefined){
+   const article=document.getElementById('chapter-'+id)
+   if(article.getBoundingClientRect().top<document.querySelector('header').getBoundingClientRect().bottom-2){
+     const paragraphs=article.querySelector('.copy').children
+     for(const [n,...ids] of changes){
+       if(paragraphs[n-1].getBoundingClientRect().top>mark)break
+       current=ids
+     }
+   }
+ }
+ const state=current.join(',')
+ if(!start&&familyLine.dataset.focus===state)return
+ familyLine.hidden=false
  familyLine.dataset.chapter=id
- familyLine.hidden=!route
- if(!route)return
+ familyLine.dataset.focus=state
  if(familyLine.dataset.route!==route){
+   const previous=document.activeElement?.dataset.kin
    familyLine.dataset.route=route
-   familyLine.innerHTML=kinRoutes[route].map(([i,label,kind='parent'])=>
-     '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(label?label+', ':'')+people[i][0]+'. Open family tree"><small>'+label+'</small><b>'+kinNames[i]+'</b><span>'+people[i][0].split(' ').slice(kinNames[i].split(' ').length).join(' ')+'</span></button>'
-   ).join('')
+   familyLine.innerHTML=kinRoutes[route].map(([i,label,kind='parent'])=>{
+     let name=kinNames[i],full=people[i][0]
+     if(i===5&&route==='mauds'){name='Maud Edith';full=name+' Cheeseman'}
+     if(route==='doris')name=i===3?'Doris P.':i===17?'Doris B.':name
+     const surname=full.startsWith(name)?full.slice(name.length).trim():full.split(' ').at(-1)
+     const caption=i===36?'<span>Likely daughter</span><em>Daughter?</em>':i===29?'<span>Pauline’s sister</span><em>Her sister</em>':label
+     const relation=i===29?'Pauline’s sister':i===17?'Victor’s sister':i===36?'Probably Maud Emily’s daughter':label
+     return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+name+'</b><span>'+surname+'</span></button>'
+   }).join('')
+   if(previous!==undefined)(familyLine.querySelector('[data-kin="'+previous+'"]')||familyLine.firstElementChild).focus({preventScroll:true})
  }
  for(const step of familyLine.children){
    if(current.includes(Number(step.dataset.kin)))step.setAttribute('aria-current','true')
@@ -4649,7 +4771,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -4664,7 +4786,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={ballardRoll,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -4854,6 +4976,8 @@ function storyPage(c,i){
  const tag=i?'h2':'h1'
  const heading='<'+tag+' id="title-'+c.id+'" tabindex="-1">'+c.title+'</'+tag+'>'
  const content=c.copy.map(p=>{
+   if(c.id==='lamb')p=p.replace('Great-aunt Violet','<a href="#violet" data-go="violet">Great-aunt Violet</a>')
+   if(c.id==='violet')p=p.replace('Pauline’s granny','<button class="mapLink" data-person="19" aria-haspopup="dialog">Pauline’s granny</button>').replace('George was about','<button class="mapLink" data-person="38" aria-haspopup="dialog">George</button> was about')
    if(c.id==='lane'){
      p=p.replace(/this map|Lamb Lane runs|Thames Street/g,w=>{
        const [s,k]=w==='this map'?[w,'all']:w==='Thames Street'?[w,'1']:['Lamb Lane','0']
@@ -4970,7 +5094,7 @@ function trackPosition(){
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)position=spreads.length-1
  page=position
  document.body.dataset.page=chapters[page].id
- followFamily(chapters[page].id)
+ followFamily(chapters[page].id,Math.min(mark,start+325))
 }
 let tracking=false
 function onScroll(){
@@ -5017,19 +5141,21 @@ const ironFamily=[33,34,32,35,0]
 const relationships=[
  {parents:[10,31],partner:1,children:[2],family:bellChildren,siblings:ironFamily.filter(i=>i!==0)}, {parents:[8,9],partner:0,children:[2],family:bellChildren,siblings:[30,11]},
  {parents:[0,1],partner:3,children:[6],siblings:bellChildren.filter(i=>i!==2)}, {household:[25,26],partner:2,children:[6]},
- {parents:[27,28],partner:5,children:[7,29]}, {parents:[18,19],partner:4,children:[7,29],siblings:cheeseChildren.filter(i=>i!==5),remembered:[36]},
+ {parents:[27,28],partner:5,children:[7,29]}, {parents:[18,19],partner:4,children:[7,29],siblings:cheeseChildren.filter(i=>i!==5),half:[38,36]},
  {parents:[2,3],partner:7}, {parents:[4,5],partner:6,siblings:[29]},
  {partner:9,children:[1],family:[30,1,11]},{partner:8,children:[1],family:[30,1,11]},
  {partner:31,children:[0],family:ironFamily}, {parents:[8,9],siblings:[30,1]},
  ...[12,13,14,15,16,17].map(id=>({parents:[0,1],siblings:bellChildren.filter(i=>i!==id)})),
- {partner:19,children:[5],family:cheeseChildren},{partner:18,children:[5],family:cheeseChildren},
+ {partner:19,children:[5],family:cheeseChildren},{partner:18,children:[5],family:cheeseChildren,later:[37],younger:[38,36]},
  ...[20,21,22,23,24].map(id=>({parents:[18,19],siblings:cheeseChildren.filter(i=>i!==id)})),
  {partner:26,household:[3]}, {partner:25,household:[3]},
  {partner:28,children:[4]}, {partner:27,children:[4]}, {parents:[4,5],siblings:[7]},
  {parents:[8,9],siblings:[1,11]},
  {partner:10,children:[0],family:ironFamily},
  ...[32,33,34,35].map(id=>({siblings:ironFamily.filter(i=>i!==id)})),
- {remembered:[5]}
+ {likely:[37,19],siblings:[38],half:[5]},
+ {partner:19,younger:[38,36]},
+ {likely:[37,19],siblings:[36],half:[5]}
 ]
 function treePanel(id){
  const [name,kin,bio,chapter]=people[id],kinship=relationships[id]
@@ -5040,15 +5166,18 @@ function treePanel(id){
  const desc=kinship.children?join(kinship.children.length,true)+group(kinship.children):''
  const home=kinship.household?'<h4>Living together in Lee in 1921</h4>'+group(kinship.household):''
  const pair=kinship.partner!==undefined?'<h4>Partner</h4>'+group([kinship.partner]):''
- const kinLinks=kinship.siblings?'<h4>'+(kinship.siblings.length===1?'Sister':[30,1,11].includes(id)?'Sisters':'Brothers and sisters')+'</h4>'+kinGrid(kinship.siblings):''
- const remembered=kinship.remembered?'<h4>From the family’s account</h4>'+group(kinship.remembered):''
+ const kinLinks=kinship.siblings?'<h4>'+(id===36?'Brother':kinship.siblings.length===1?'Sister':[30,1,11].includes(id)?'Sisters':'Brothers and sisters')+'</h4>'+kinGrid(kinship.siblings):''
+ const second=(kinship.likely?'<h4>Likely parents</h4>'+group(kinship.likely):'')+
+   (kinship.later?'<h4>Later marriage</h4>'+group(kinship.later):'')+
+   (kinship.younger?'<h4>Likely children of Maud Emily and William</h4>'+group(kinship.younger):'')+
+   (kinship.half?'<h4>'+(id===5?'Likely half-brother and half-sister':'Likely half-sister')+'</h4>'+group(kinship.half):'')
  const more=kinship.family?'<h4>'+(kinship.family===ironFamily?'Others in the story':'The other children')+'</h4>'+kinGrid(kinship.family.filter(i=>!kinship.children.includes(i))):''
  const view=kinship.family===bellChildren||bellChildren.includes(id)?show('children','The Bell children in 1911 and 1921','secondary','list'):kinship.family===cheeseChildren||cheeseChildren.includes(id)?show('compare','The two households in 1921','secondary','list'):''
  return '<div class="switches">'+[6,7].map(i=>'<button class="branch" data-person="'+i+'" aria-pressed="'+(id===i)+'">'+people[i][0]+'’s family</button>').join('')+'</div>'+
  '<small>Choose a name to follow that part of the family.</small>'+
  '<div class="people">'+route+group([id])+desc+'</div>'+
  '<div class="treeNote" aria-live="polite"><h3>'+name+'</h3><p>'+bio+'</p>'+go(chapter,chapters[indexOf(chapter)].name)+'</div>'+
- pair+home+kinLinks+remembered+more+view+show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
+ pair+home+kinLinks+second+more+view+show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
 }
 function comparisonPanel(){
  const [left,right]=sunday1921
@@ -5127,7 +5256,7 @@ function renderPanel(kind,source){
    '<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('years','Year by year','secondary','years')+show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
  }else if(kind==='tree'){
    title='Family tree'
-   if(source===undefined)focusPerson=familyFocus[c.id]??2
+   if(source===undefined)focusPerson=linePerson(c.id)
    else focusPerson=source
    html=treePanel(focusPerson)
  }else if(kind==='compare'){
