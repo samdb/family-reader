@@ -374,15 +374,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
  #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
  #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -461,6 +461,29 @@ figcaption:empty{display:none}
  .dialControls output{font-size:21px;min-width:4.8em}
 }
 @media print{.dialControls,.dialFace button,.telephone figcaption{display:none}}
+
+/* Events in the two families share a date line. */
+.findStories{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 26px}
+.families{display:flex;align-items:stretch;flex-wrap:wrap;gap:0 20px;margin:20px 0 6px;border-bottom:1px solid var(--rule)}
+.families button{min-height:46px;border-radius:0;font:570 calc(16px * var(--text))/1.26 var(--sans);padding:8px 1px}
+.families [aria-pressed=true]{box-shadow:inset 0 -3px var(--red);color:var(--red)}
+#annual{list-style:none;margin:0;padding:0}
+#annual button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;text-align:left;width:100%;padding:0;border-radius:0;--accent:var(--red)}
+#annual [data-family=p] button{--accent:#265f5a}
+#annual [data-family=both] button{--accent:#534128}
+#annual time{font:540 calc(23px * var(--text))/1.18 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--accent)}
+#annual span{position:relative;border-left:1px solid var(--rule);padding:16px 0 16px 19px;font:450 calc(21px * var(--text))/1.21 var(--serif);text-wrap:pretty}
+#annual span:before{content:'';position:absolute;left:-4.5px;top:calc(50% - 4px);width:8px;height:8px;background:var(--accent);border-radius:50%}
+#annual small{margin-bottom:4px;color:var(--accent);font-size:calc(14px * var(--text));font-weight:550}
+#annual button:hover span{color:var(--accent)}
+.photoLicence{display:block;margin-top:9px;color:var(--warm);font:440 14px/1.55 var(--sans);letter-spacing:0}
+.photoLicence a,.creditLine a{overflow-wrap:anywhere}
+@media(max-width:420px){
+ #annual button{gap:10px}
+ #annual span{padding-left:13px}
+ .families{gap:0 14px}
+ .findStories{gap:0 18px}
+}
 </style>
 </head>
 <body>
@@ -695,7 +718,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2497,6 +2520,18 @@ function leeWalk(image){
    '</svg></span>'
 }
 const shelf={
+ ardList:['One more line for John','Post Office London County Suburbs Directory · 1906, p. 391','In the right column look for Bell John Sidney. His entry starts in Blackheath and finishes in Catford.',dir(19262,'1760,'),'The two addresses'],
+ ardBefore:['John in 1905','Post Office directory · 1905, p. 385','Look in the left column, just below the wine and spirit merchant. Only the Blackheath address appears.',dir(15175,'1650,'),'The year before'],
+ ardAfter:['John in 1907','Post Office directory · 1907, p. 408','In the left column the next man after John Sidney is Joseph Bell, a greengrocer. John’s Catford address has gone.',dir(21636,'1650,'),'The year after'],
+ ardRepair:['Cycle Repairers','Post Office directory · 1906, p. 682','J. S. Bell of 206 Ardgowan Road, Catford, comes first in this list.',dir(10718,'1600,'),'Look under Cycle Repairers'],
+ ardStreet:['Mr Butcher’s sweet shop','Post Office directory · 1906, p. 14','Look down the second column for the shops on the east side. Keep going, past the second mention of Dowanhill Road, for John at 206.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:18885/full/1600,/0/default.jpg','See both sides of the road'],
+ ardDetail:['Five doors along','Ardgowan Road · east side','Number 147 is just below the turning for Dowanhill Road. Mr Bowers had the shop at 157.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:18885/pct:26,60,25,11/520,/0/default.jpg','Read the names'],
+ ardWest:['Which house was 206?','Ordnance Survey · National Library of Scotland','On this much later map I make it the second house after 202, at the end of a row. The map doesn’t give its number. Street View looks towards that row.','https://maps.nls.uk/openlayers/?m=1&id=173&zoom=19&lat=51.43920&lon=-0.00094','Find the row'],
+ crypt:['A Sunday evening in Greenwich','George Orwell · diary, 3 March 1941','Orwell went down into the crypt the evening before. People slept in wooden bunks. He was told there was room for 250 at a pinch.','https://orwelldiaries.wordpress.com/2011/03/03/3-3-41/','Read his account'],
+ glass:['Eileen on the telephone','George Orwell · diary, 20 March 1941','He wrote this the day after the raid. The bomb that interrupted the call fell in the park. Further down the same paragraph he describes the wardens getting people out of the crypt.','https://orwelldiaries.wordpress.com/2011/03/20/20-3-41/','Read the diary'],
+ ruin:['After the fire','St Alfege, 1941 · figure 1, p. 104','Look through the arch at the timbers on the floor. Alison Fisher and Matilde Martinetti included this photograph in their account of the church. If the file opens on the cover, go to PDF page 113.','https://www.nottingham.ac.uk/clas/documents/visioning-and-creative-and-cultural-county/resources/digi-comm-co-creation-amps-proceedings-series-44.2.pdf#page=113','See the photograph'],
+ restored:['The church in 1953','St Alfege · figure 3, p. 107','Some of the woodcarving survived. The whole church was in use again on 18 April 1953. The picture is on PDF page 116 of the same book.','https://www.nottingham.ac.uk/clas/documents/visioning-and-creative-and-cultural-county/resources/digi-comm-co-creation-amps-proceedings-series-44.2.pdf#page=116','See the photograph'],
+ incendiaries:['The night the roof fell in','Alison Fisher · University of Greenwich, chapter 4','Several incendiary bombs landed on the roof of St Alfege on 19 March 1941. The tower and the walls were left standing.','https://gala.gre.ac.uk/id/eprint/37539/1/37539-FISHER-Greenwich-Parish-Church-Memorialisation-and-Community-c-1700-to-the-Present-Day.pdf#page=196','Read about the fire'],
  kildareRooms:['Twenty-five windows','Census of Ireland · 2 April 1911','Take the top line across to George Mansfield’s name. On the right, column 14 gives the forty rooms his household occupied. The twenty-five in column 9 is the count of windows at the front.','https://nationalarchives.ie/collections/search-the-census/view-pdf/?doc=nai002586683','The house return'],
  kildareFamily:['The butler and the footman','Census of Ireland · Morristown Lower, County Kildare','George and Alice Mansfield’s daughter Mary was thirty-two and single. George signed at the bottom of the page. There were fifteen people in the house that night.','https://nationalarchives.ie/collections/search-the-census/view-pdf/?doc=nai002586687','The household'],
  countRooms:['Did the shop count?','The National Archives · RG 14','Look at the instructions at the foot of this example of an English census form. A kitchen counted. A shop didn’t. Ireland had its own forms.','https://cdn.nationalarchives.gov.uk/documents/rg-14.pdf#page=2','See the small print'],
@@ -2615,6 +2650,8 @@ const shelf={
 
 // Each picture has a caption, a description, the source and the rights for that particular picture.
 const albumPhotos={
+ ardgowan:['Ardgowan Road, Catford','Two white street signs on the red brick corner house. Further down the street pairs of front doors share a white arch.','© Chris Whippet, Geograph 4625710, 21 August 2015.','https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
+ alfege:['St Alfege Church, Greenwich','Looking along the aisle towards the altar, with a gallery on each side and gold decoration round the east window.','Photo by DAVID ILIFF, 25 February 2015.','https://commons.wikimedia.org/wiki/File%3ASt_Alfege_Church_2%2C_Greenwich%2C_London%2C_UK_-_Diliff.jpg','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],
  corner:['The Thames, Greenwich','A boarded-up pub with red paintwork. Cream stair towers with blue stripes rise behind it on either side.','Thames, Greenwich, SE10. © Ewan Munro, Flickr.','https://www.flickr.com/photos/55935853@N00/2587498017','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  meadowcourt:['Meadowcourt Road','The Quaggy between two buildings, looking west past rushes to a tree above a dark bend.','© Mike Quinn, Geograph 2404685, 1 September 2010.',commons('The_Quaggy_River_west_of_Meadowcourt_Road,_SE3_-_geograph.org.uk_-_2404685.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  brightfield:['Brightfield Road','Looking east along the shaded Quaggy between back gardens, with the gravel of the riverbed visible.','© Mike Quinn, Geograph 2404221, 1 September 2010.',commons('The_Quaggy_River_east_of_Brightfield_Road,_SE12_-_geograph.org.uk_-_2404221.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
@@ -2665,6 +2702,16 @@ const chapters=[
   earlier:[['oldParade','c. 1905'],['awnings','1910'],['postwar','1955']],
   visit:['See it on Street View',51.467548,.007507,139,14,99],
   note:'The council listed Cactus Pit at 10–12 in 2011. Fico Bianco gives the same address. The upper windows help us pick out number 11. We don’t know which rooms the family used. Google’s photographs may show an earlier tenant. The film starts with a crop of Ben Sutherland’s photograph and uses an AI-assisted reconstruction of the same view. The shopkeepers and their trades are listed in 1906. The lettering, colours, window displays and blind are guesses.',refs:['fico','shop12','frontage','roy06','home11','oldParade','awnings','postwar']},
+
+ {id:'ardgowan',name:'Mr Butcher’s sweet shop',title:'Mr Butcher’s <i>sweet shop</i>',when:'Ardgowan Road, Catford, 1906',photos:['ardgowan'],
+  copy:['If you wanted a couple of chops in Ardgowan Road, it was no good going to Mr Butcher. William Butcher sold sweets.',
+  'You had to go five doors further along, past George Cook the dairyman, to Arthur Bowers at 157.',
+  'I came across them looking for somewhere to get a bicycle mended. I’d noticed that in the 1906 directory John Bell’s name took up an extra line. Underneath 11 Royal Parade there was a second address.',
+  'Walk down the road in the photograph and on past the turn for Dowanhill Road. The sweet shop was on the left. A little way beyond it, on the right, was number 206.',
+  'Look under Cycle Repairers and there he is, top of the list. J. S. Bell, 206 Ardgowan Road.'],
+  captions:['The corner of Sandhurst Road in 2015. Look at the two street names on the wall.'],
+  visit:['Look along Ardgowan Road',51.4392,-.00068,268,8,88],
+  note:'In 1905 and 1907 John has just the one line in the directory. We don’t know how long he took in repairs in Catford, or whether he did the work there himself. The photograph is further up the road.',refs:['ardList','ardRepair','ardStreet','ardDetail','ardBefore','ardAfter','ardWest']},
 
  {id:'plumstead',name:'John and Mary’s wedding',title:'A Monday <i>wedding</i>',when:'Plumstead, 21 October 1901',photos:['woolwich','church'],
   copy:['John had his shop in Blackheath by the time he married Mary Mansfield. Both of them gave the same address, 13 The Avenue in Plumstead.',
@@ -2852,6 +2899,16 @@ const chapters=[
   plate:'The three big letters and the four figures you dialled',alt:'A British telephone dial. G is on 4, R on 7, E on 3 and O on the nought.',
   note:'The handbook gives GREenwich 4311–3. We’ve used the first number. James Cheeseman gave the Town Hall as his work address in 1921. By 1953 the housing office was in the old building. We don’t know if the family ever rang it.',refs:['housingNumber','bigLetters','dialLetters','dialSpeed','height21','hallNow']},
 
+ {id:'call',name:'A call to Greenwich',title:'A call <i>to Greenwich</i>',when:'Wednesday 19 March 1941',photos:['alfege'],
+  copy:['Four nights after Maud’s twenty-first birthday, a bomb fell in Greenwich Park. You could hear the windows go over the telephone.',
+  'George Orwell was on the line to his wife Eileen. She was in a house across the road from the park. He heard a little tinkle and asked what it was.',
+  '“Only the windows falling in.”',
+  'Down the hill, the roof of St Alfege was on fire. You can pick out the church on the old map, just across the recreation ground from Lamb Lane, where Maud grew up.',
+  'Orwell had been down in the crypt just over a fortnight earlier. They’d fitted wooden bunks between the vaults. On the night of the fire, even with water coming through from above, people stayed put until the wardens made them leave.'],
+  captions:['St Alfege in 2015. While the church was being rebuilt, the congregation met under the gallery on the right.'],
+  earlier:[['ruin','1941'],['restored','1953']],
+  note:'Eileen’s reply comes from George Orwell’s diary. He wrote about the phone call and the fire the next day. We don’t know where Maud or George Marshall spent that night, or which building they married in that spring.',refs:['glass','crypt','incendiaries','ruin','restored','ballard','medith','height21','wed41']},
+
  {id:'greenwich',name:'George and Maud’s wedding',title:'George <i>and Maud</i>',when:'Greenwich, spring 1941',draw:'meridian',
   copy:['Maud had just turned twenty-one when she married George Edward Marshall in Greenwich. George was twenty-four. Patricia came along the following year and Pauline the year after that.',
   'Before the war you could set your watch in Greenwich just by looking up the hill. When the big red ball on the Observatory roof dropped, it was one o’clock.',
@@ -2924,6 +2981,32 @@ const people=[
  ['Patricia','Pauline’s sister','Patricia is the older of George and Maud’s two girls in the family photograph. She’s the one in the flowered dress.','portrait'],
  ['Amy Mansfield','Mary’s older sister','Amy was born on 5 December 1873. Her dad registered her birth five days later. I’m still looking for her after that.','amy']
 ]
+
+// A date, a destination and the line shared by the album and the printed book.
+// A chapter can include a much earlier memory than its heading suggests.
+const chronology=[
+ [1873,'amy','d','Amy is born at the Curragh. Her dad, John Mansfield, is a corporal.'],
+ [1879,'camp','d','Mary is born at the same army camp. By now her dad is a sergeant.'],
+ [1899,'garden','p','George Arkell admires the dahlias in Lamb Lane.'],
+ [1901,'plumstead','d','John Bell and Mary Mansfield marry on a Monday in Plumstead.'],
+ [1906,'ardgowan','d','John has two addresses, one in Blackheath and one in Catford.'],
+ [1911,'workshop','d','It’s census night. John counts four rooms and leaves out the shop.'],
+ [1915,'waterloo','d','Victor arrives on the hundredth anniversary of Waterloo.'],
+ [1916,'doris','d','Doris, who will marry Victor, is born on the second of January.'],
+ [1916,'greenwich','p','George Edward Marshall’s birth is registered in Greenwich.'],
+ [1920,'lamb','p','The youngest of the six Cheeseman children has the same name as her mum, Maud.'],
+ [1921,'eight','both','Victor and Maud each take the eighth line on their family’s census form.'],
+ [1935,'doris','d','Victor marries Doris Pring. Both are nineteen.'],
+ [1939,'sisters','d','The sisters from the Curragh, Mary and Ellen, are under one roof in Lee.'],
+ [1939,'phone','p','Maud is working on telephones. She lives at 61 Ballard House.'],
+ [1941,'call','p','Four nights after Maud turns twenty-one, the roof of St Alfege catches fire.'],
+ [1941,'greenwich','p','In the spring George Marshall and Maud Cheeseman marry in Greenwich.'],
+ [1942,'whatton','p','Patricia’s name appears in the birth index for Loughborough.'],
+ [1943,'portrait','p','Pauline joins her big sister. Her birth is registered in Greenwich.'],
+ [1953,'dial','p','To ring the housing office in the old Town Hall you can dial GREenwich 4311.'],
+ [1964,'letter','both','David and Pauline marry in Lewisham.']
+]
+const yearLabels={d:'David’s family',p:'Pauline’s family',both:'Both families'}
 
 /* The river follows the course of the Thames at Greenwich (OpenStreetMap
    relation 2263653). Banks, streets and the sizes of the buildings are drawn
@@ -3405,6 +3488,7 @@ function fitTelephone(){
 const el=id=>document.getElementById(id)
 const atlasDialog=el("places")
 const symbols={
+ years:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 8h2m4 0h2',
  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2V5zm6-2v16m6-14v16',
  search:'M15.7 15.7 22 22M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M10 6.5v7M6.5 10h7',
  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
@@ -3423,7 +3507,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -3476,7 +3560,7 @@ function photoCredits(k){
  const [name,,credit,url,rights,licence]=albumPhotos[k]
  if(!url)return '<div class="creditLine">'+credit+'</div>'
  const link=(label,href)=>'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
- return '<div class="creditLine">'+link(name,url)+' · '+credit+' '+link(rights,licence)+'</div>'
+ return '<div class="creditLine">'+link(name,url)+' · '+credit+' '+link(k==='alfege'?rights+' · '+licence:rights,licence)+'</div>'
 }
 const mapNames={lee:'Lee',lane:'Greenwich'}
 const streetLabels={
@@ -3577,7 +3661,7 @@ function fitPicture(){
 }
 full.addEventListener('load',()=>{if(loupe.open)fitPicture()})
 
-const photoSize={amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
+const photoSize={ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
  parade:[1600,900],tilling:[1050,1581],village:[1501,894],woolwich:[1600,1026]}
 function otherViews(views){
  if(!views)return ''
@@ -3598,7 +3682,7 @@ function albumPicture(c){
    const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
    return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      (k==='lee'?leeWalk(picture):picture)+'</button>'+
-     '<figcaption>'+(c.captions?.[i]||title)+(i?'':otherViews(c.earlier))+'</figcaption></figure>'
+     '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier))+'</figcaption></figure>'
  }).join('')
 }
 const editions={workshop:'david',portrait:'pauline'}
@@ -3625,6 +3709,8 @@ function storyPage(c,i){
        return '<button class="mapLink" data-lane="'+k+'" aria-haspopup="dialog">'+s+'</button>'+w.slice(s.length)
      })
    }
+   if(c.id==='ardgowan')p=p.replace('Mr Butcher','<a href="'+shelf.ardDetail[3]+'" target="_blank" rel="noopener noreferrer">Mr Butcher</a>').replace('the 1906 directory','<a href="'+shelf.ardList[3]+'" target="_blank" rel="noopener noreferrer">the 1906 directory</a>').replace('Cycle Repairers','<a href="'+shelf.ardRepair[3]+'" target="_blank" rel="noopener noreferrer">Cycle Repairers</a>')
+   if(c.id==='call')p=p.replace('George Orwell','<a href="'+shelf.glass[3]+'" target="_blank" rel="noopener noreferrer">George Orwell</a>').replace('St Alfege','<button class="mapLink" data-lane="2" aria-haspopup="dialog">St Alfege</button>').replace('Lamb Lane','<button class="mapLink" data-lane="0" aria-haspopup="dialog">Lamb Lane</button>')
    if(c.id==='forty')p=p.replace('the house return','<a href="'+shelf.kildareRooms[3]+'" target="_blank" rel="noopener noreferrer">the house return</a>')
    if(c.id==='amy')p=p.replace('the fifth line','<a href="'+shelf.amyBirth[3]+'" target="_blank" rel="noopener noreferrer">the fifth line</a>')
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
@@ -3645,7 +3731,7 @@ function storyPage(c,i){
  const notes='<button class="reference" data-records="'+c.id+'" aria-label="Sources for '+c.name+'">Sources</button>'
  const after=!i?chapterLinks():
    c.id==='river'?'<div class="visitRow"><button class="visit" data-river aria-haspopup="dialog">'+icon('map',18)+'Follow the river on the old map</button>'+notes+'</div>':
-   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
+   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+'<div class="copy">'+content+'</div>'+after+'</div>'+
    '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
@@ -3780,7 +3866,7 @@ function treePanel(id){
  '<small>Choose a name to follow that part of the family.</small>'+
  '<div class="people">'+route+group([id])+desc+'</div>'+
  '<div class="treeNote" aria-live="polite"><h3>'+name+'</h3><p>'+bio+'</p>'+go(chapter,chapters[indexOf(chapter)].name)+'</div>'+
- pair+home+kinLinks+more+view+show('index','All the chapters','secondary','list')
+ pair+home+kinLinks+more+view+show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
 }
 function comparisonPanel(){
  const left=[0,1,...bellChildren],right=[18,19,...cheeseChildren]
@@ -3812,13 +3898,36 @@ function writePanel(){
  '<h4><label for="memory">A memory for the family</label></h4><textarea id="memory" spellcheck="true" maxlength="24000" placeholder="I remember …"></textarea>'+
  '<button class="solid" id="save" '+(draft.trim()?'':'disabled')+'>Save a copy</button><p class="muted" id="saveNote" aria-live="polite">Save your story before you close the album. It stays on this device.</p>'
 }
+let yearReturn=''
+function yearPanel(){
+ const buttons=[['all','Both families'],['d','David’s'],['p','Pauline’s']].map(([side,label])=>
+   '<button data-side="'+side+'" aria-pressed="'+(side==='all')+'" aria-controls="annual">'+label+'</button>').join('')
+ const events=chronology.map(([year,id,branch,story])=>
+   '<li data-family="'+branch+'"><button data-go="'+id+'"><time datetime="'+year+'">'+year+'</time><span><small>'+yearLabels[branch]+'</small>'+story+'</span>'+icon('arrow',16)+'</button></li>').join('')
+ return show('index','Chapters','secondary','back')+
+   '<div class="families" role="group" aria-label="Which family?">'+buttons+'</div><ol id="annual">'+events+'</ol>'
+}
+function openYears(change=true){
+ if(atlasDialog.open)atlasDialog.close()
+ if(loupe.open)loupe.close()
+ yearReturn=change?location.hash:''
+ if(change&&location.hash!=='#years')try{history.pushState(null,'','#years')}catch{}
+ renderPanel('years')
+}
+function leaveYears(){
+ if(location.hash==='#years')try{history.replaceState(null,'',yearReturn||location.pathname+location.search)}catch{}
+}
+drawer.addEventListener('close',()=>{if(!drawer.open&&panel==='years')leaveYears()})
 function renderPanel(kind,source){
+ if(panel==='years'&&kind!=='years')leaveYears()
  pauseDial()
  let html,title
  const c=chapters[page]
  if(kind==='index'){
    title='Chapters'
-   html=chapterLinks()+'<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+chapters.map((v,i)=>(v.part?'<h4>'+v.part+'</h4>':'')+'<button class="toc'+(page===i?' current':'')+'" data-go="'+v.id+'" '+(page===i?'aria-current="page"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+(v.film?' · Film':'')+'</small></span>'+icon('arrow',18)+'</button>').join('')+show('about','About the album')
+   html=chapterLinks()+'<div class="findStories"><button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('years','Year by year','secondary','years')+'</div>'+chapters.map((v,i)=>(v.part?'<h4>'+v.part+'</h4>':'')+'<button class="toc'+(page===i?' current':'')+'" data-go="'+v.id+'" '+(page===i?'aria-current="page"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span><strong>'+v.name+'</strong><small>'+v.when+(v.film?' · Film':'')+'</small></span>'+icon('arrow',18)+'</button>').join('')+show('about','About the album')
+ }else if(kind==='years'){
+   title='Year by year';html=yearPanel()
  }else if(kind==='evidence'){
    title='Sources';html=evidence(source||c)
  }else if(kind==='sources'){
@@ -3828,7 +3937,7 @@ function renderPanel(kind,source){
    title='About the album'
    html='<h3>For David and Pauline</h3><p>The drawing on the cover and the shopfronts in the film are our idea of how Royal Parade might have looked. The portrait of the Marshalls came from the family. We’ve dated the other photographs and postcards where we can.</p>'+
    '<a class="secondary" href="#film" data-film>'+icon('play')+'Watch the Royal Parade film</a><p>The family supplied the names of David’s and Pauline’s parents. The notes with each story say where the other details came from.</p>'+
-   '<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
+   '<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('years','Year by year','secondary','years')+show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
  }else if(kind==='tree'){
    title='Family tree'
    if(source===undefined)focusPerson=familyFocus[c.id]??2
@@ -3900,6 +4009,12 @@ document.addEventListener('click',e=>{
  if(b.id==='mapClose'){closeMap();return}
  if(d.go!==undefined){navigate(indexOf(d.go));return}
  if(d.records){renderPanel('evidence',chapters[indexOf(d.records)]);return}
+ if(d.panel==='years'){openYears();return}
+ if(d.side){
+   for(const button of detail.querySelectorAll('[data-side]'))button.setAttribute('aria-pressed',String(button===b))
+   for(const row of detail.querySelectorAll('[data-family]'))row.hidden=d.side!=='all'&&row.dataset.family!==d.side&&row.dataset.family!=='both'
+   return
+ }
  if(d.panel!==undefined){renderPanel(d.panel);return}
  if(d.person!==undefined){renderPanel('tree',Number(d.person));detail.querySelector('.person[aria-pressed=true]')?.focus({preventScroll:true});return}
  if(d.setting){
@@ -3940,6 +4055,7 @@ function addressChapter(){
  }
  if(hash==='map')return -2
  if(hash==='film')return -3
+ if(hash==='years')return -4
  if(!hash)return 0
  return indexOf(Object.keys(editions).find(k=>editions[k]===hash)||hash)
 }
@@ -3955,6 +4071,7 @@ window.addEventListener('popstate',()=>{
  const n=addressChapter()
  if(n===-2)openMap(false)
  else if(n===-3)toMovie(false)
+ else if(n===-4)openYears(false)
  else{if(atlasDialog.open)atlasDialog.close();navigate(n,false)}
 })
 async function openAlbum(){
@@ -3984,6 +4101,7 @@ async function openAlbum(){
  if(first>0)navigate(first,false)
  if(first===-2)openMap(false)
  if(first===-3)toMovie(false)
+ if(first===-4)openYears(false)
  trackPosition()
  document.body.dataset.ready='true'
 }

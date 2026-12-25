@@ -10,6 +10,9 @@ This is a public reading copy. The site has no analytics or sign-in. External ma
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.
 * [Pauline’s family](https://bellfamilyhistory.co.uk/#pauline) starts with George and Maud and their two girls.
+* [Year by year](https://bellfamilyhistory.co.uk/#years) follows the two families between 1873 and 1964.
+* [Mr Butcher’s sweet shop](https://bellfamilyhistory.co.uk/#ardgowan) takes us to Catford. The view of [Ardgowan Road](https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg) is © Chris Whippet, Geograph 4625710, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+* [A call to Greenwich](https://bellfamilyhistory.co.uk/#call) takes us to the night St Alfege caught fire. [Photograph of the church](https://commons.wikimedia.org/wiki/File%3ASt_Alfege_Church_2%2C_Greenwich%2C_London%2C_UK_-_Diliff.jpg) by DAVID ILIFF, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/.
 * [The map](https://bellfamilyhistory.co.uk/#map) leads to ten stories. The river and places are based on [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Houses and roads are sketched for illustration.
 * [Royal Parade](https://bellfamilyhistory.co.uk/#film) shows an imagined view of three shops in 1906. The film and its poster are based on [Ben Sutherland’s photograph of 13 May 2012](https://www.flickr.com/photos/bensutherland/7202237156/), © Ben Sutherland, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The photograph has been cropped. An AI-assisted reconstruction changes the shopfronts, window displays and vehicles. The names and trades come from [page 289 of the 1906 directory](https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:19160/full/max/0/default.jpg). We have yet to find a close view of the sign above John’s shop.
 
