@@ -228,6 +228,11 @@ figcaption:empty{display:none}
 .mount{display:inline-block;position:relative;background:#fffdf7;border-radius:1px;padding:clamp(7px,1vw,14px);line-height:0;
  box-shadow:0 1px 3px #3d2d1d41,1px 8px 21px #36210b21;transform:rotate(-1.45deg);cursor:zoom-in;max-width:100%}
 .mount img{display:block;width:auto;max-width:100%;height:auto;max-height:min(58svh,645px);object-fit:contain}
+/* Both axes resize to fit their mount. Give a lazy photo the same space
+   while it loads, so an earlier picture cannot move a chapter under the bar. */
+@supports (contain-intrinsic-size:1px 1px) and (aspect-ratio:1/1){
+ .mount img{contain:size}
+}
 .mount:before,.mount:after{content:"";position:absolute;width:clamp(22px,3.2vw,50px);aspect-ratio:1;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(140deg,#726457,#3d392f 45%,#261e1a 48%)}
 .mount:before{left:-3px;top:-3px}
 .mount:after{right:-3px;bottom:-3px;transform:rotate(180deg)}
@@ -5176,7 +5181,7 @@ function albumPicture(c){
  if(!c.photos)return pencilPlate(c)
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
-   const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
+   const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" style="contain-intrinsic-size:'+w+'px '+h+'px;aspect-ratio:'+w+'/'+h+'" decoding="async">'
    return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':k==='sandwich'?'recipe':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      (k==='lee'?leeWalk(picture):picture)+'</button>'+
      '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier,c.previousPhoto))+'</figcaption>'+(k==='royal'?'<div class="signs"><button data-royal="0" aria-haspopup="dialog">Find number 11</button></div>':k==='haddo'?'<div class="signs"><button data-sign="1" aria-haspopup="dialog">The gold bell</button><button data-sign="0" aria-haspopup="dialog">The blue plaque</button></div>':'')+'</figure>'
