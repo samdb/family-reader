@@ -6,6 +6,8 @@ Photographs and drawings accompany the stories of two London families. Select a 
 
 This is a public reading copy. The site has no analytics or sign-in. External maps and archives open only when selected. The album makes no copy of the text you type in the memory box. Save a copy to keep it on your own device.
 
+A family line follows the story down the right margin. On a phone it runs across the top. Names in red belong to the current chapter. Choose a name to see how that person fits into the family.
+
 ## Through the album
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.

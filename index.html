@@ -580,6 +580,47 @@ figcaption:empty{display:none}
  .sugarKeys b{font-size:15px;padding:0;min-width:42px}
  .sugarDrawing figcaption{min-height:6.3em}
 }
+
+/* A running family line in the outside margin. */
+#familyLine{position:fixed;z-index:8;display:flex;flex-direction:column;top:calc(50% + var(--bar)/2);transform:translateY(-50%);right:max(13px,calc(50vw - 760px));width:clamp(162px,13vw,202px);background:var(--paper)}
+.kinStep{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;min-width:0;min-height:clamp(75px,11svh,104px);padding:8px 4px 8px 26px;color:var(--warm);border-radius:0}
+.kinStep:before,.kinStep:after{position:absolute;content:"";left:8px;top:0;bottom:0;width:1px;background:#968777}
+.kinStep:first-child:before{top:50%}
+.kinStep:last-child:before{bottom:50%}
+.kinStep.side:before,.kinStep.pair:before{background:linear-gradient(#968777 48%,transparent 48%) 0 0/1px 6px}
+.kinStep.new:before,.kinStep:has(+.new):before{display:none}
+.kinStep:after{top:50%;bottom:auto;width:8px;height:8px;background:var(--paper);border:1px solid #817363;border-radius:50%;transform:translate(-50%,-50%)}
+.kinStep small{font:500 13px/1.3 var(--sans)}
+.kinStep small:empty,.kinStep span:empty{display:none}
+.kinStep b,.kinStep span{font:480 clamp(19px,1.45vw,24px)/1.04 var(--serif);letter-spacing:-.02em}
+.kinStep span{font-size:17px}
+.kinStep[aria-current],.kinStep:hover{color:var(--red)}
+.kinStep[aria-current] b{font-weight:645}
+.kinStep[aria-current]:after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--red)}
+@media(min-width:1100px) and (min-height:565px){
+ #story .spread:not(.cover){margin-right:clamp(146px,12.6vw,190px)}
+}
+@media(max-width:1099px),(max-height:564px){
+ :root{--kinH:55px}
+ html{scroll-padding-top:calc(var(--bar) + var(--kinH))}
+ #familyLine{inset:var(--bar) 0 auto 0;transform:none;width:100%;height:var(--kinH);border-bottom:1px solid var(--rule);flex-direction:row;align-items:stretch;justify-content:center;padding-inline:max(3px,env(safe-area-inset-left))}
+ .kinStep{flex:1 1 0;align-items:center;max-width:175px;min-height:0;padding:2px 2px 0;gap:2px;text-align:center}
+ .kinStep:before,.kinStep.side:before,.kinStep.pair:before,.kinStep:last-child:before{content:'›';top:50%;left:0;bottom:auto;transform:translate(-50%,-50%);width:auto;color:#9d8e7c;background:none;font:400 21px/1 var(--serif)}
+ .kinStep.pair:before,.kinStep.side:before{content:'·'}
+ .kinStep:first-child:before,.kinStep:after,.kinStep span{display:none}
+ .kinStep small{font-size:clamp(10.5px,2.95vw,13px);line-height:1.1;white-space:nowrap}
+ .kinStep b{font-size:clamp(15px,4.12vw,19px);white-space:nowrap;letter-spacing:-.035em}
+ .kinStep[aria-current]{box-shadow:inset 0 -2px var(--red);background:linear-gradient(transparent,#963c2b0e)}
+ .kinStep:has(+.new):before{display:block}
+ .kinStep.new{border-left:1px solid var(--rule)}
+}
+@media(max-height:500px){:root{--kinH:44px}.kinStep small{font-size:11px}.kinStep b{font-size:16px}}
+@media print{#familyLine{display:none!important}#story .spread{margin-right:0!important}}
+@media(max-width:360px){
+ #book{overflow-x:clip}
+ .kinStep:first-child{flex:.81}
+ #familyLine[data-route="bell"] .kinStep:nth-child(3),#familyLine[data-route="mary"] .kinStep:last-child{flex:1.18}
+}
 </style>
 </head>
 <body>
@@ -596,6 +637,7 @@ figcaption:empty{display:none}
  <button data-panel="type" aria-label="Reading options" title="Reading options" id="type">Aa</button>
  </nav>
 </header>
+<aside id="familyLine" aria-label="Family line for this story" hidden></aside>
 <main id="story"></main>
 <footer>
  <button id="top">Back to the beginning</button>
@@ -4541,6 +4583,49 @@ function fitTelephone(){
  return pause
 }
 
+// Each caption says how this person is related to the preceding name.
+// Siblings and spouses get a different connector from parents.
+const familyLine=document.getElementById('familyLine')
+const kinRoutes={
+ bell:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[10,'John’s dad']],
+ mary:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[8,'Mary’s dad']],
+ first:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[1,'Victor’s mum','pair']],
+ amy:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[30,'Mary’s sister','side']],
+ ellen:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[11,'Mary’s sister','side']],
+ lee:[[6,''],[3,'His mum'],[2,'His dad','pair']],
+ cheese:[[7,''],[5,'Her mum'],[18,'Maud’s dad']],
+ home:[[7,''],[5,'Her mum'],[4,'Her dad','pair']],
+ girls:[[7,''],[5,'Her mum'],[4,'Her dad','pair'],[29,'Her sister','side']],
+ both:[[6,''],[7,'His wife','pair']],
+ census:[[6,''],[2,'His dad'],[7,'', 'new'],[5,'Her mum']]
+}
+const kinChapters={
+ bell:'workshop parade frontage ardgowan iron waterloo seven bus busphoto meadow',
+ first:'plumstead avenue walk',mary:'hut forty windows',amy:'amy',ellen:'camp sisters',lee:'quaggy doris river',
+ cheese:'lamb lane garden hall bellstreet twobells corner ballard phone works dial cake call',
+ home:'greenwich hughes',girls:'portrait whatton',both:'letter',census:'eight'
+}
+const kinFor=Object.fromEntries(Object.entries(kinChapters).flatMap(([k,s])=>s.split(' ').map(ch=>[ch,k])))
+const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',18:'James',29:'Patricia',30:'Amy'}
+const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],greenwich:[4,5],hughes:[4,5],portrait:[7,29],whatton:[7,29],eight:[2,5],letter:[6,7]}
+function followFamily(id){
+ if(familyLine.dataset.chapter===id)return
+ const route=kinFor[id],current=kinTogether[id]||[familyFocus[id]]
+ familyLine.dataset.chapter=id
+ familyLine.hidden=!route
+ if(!route)return
+ if(familyLine.dataset.route!==route){
+   familyLine.dataset.route=route
+   familyLine.innerHTML=kinRoutes[route].map(([i,label,kind='parent'])=>
+     '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(label?label+', ':'')+people[i][0]+'. Open family tree"><small>'+label+'</small><b>'+kinNames[i]+'</b><span>'+people[i][0].split(' ').slice(kinNames[i].split(' ').length).join(' ')+'</span></button>'
+   ).join('')
+ }
+ for(const step of familyLine.children){
+   if(current.includes(Number(step.dataset.kin)))step.setAttribute('aria-current','true')
+   else step.removeAttribute('aria-current')
+ }
+}
+
 /* The reading room. All navigation stays inside this document. */
 const el=id=>document.getElementById(id)
 const atlasDialog=el("places")
@@ -4885,6 +4970,7 @@ function trackPosition(){
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)position=spreads.length-1
  page=position
  document.body.dataset.page=chapters[page].id
+ followFamily(chapters[page].id)
 }
 let tracking=false
 function onScroll(){
@@ -4911,6 +4997,7 @@ function navigate(n,change=true){
  el('title-'+c.id).focus({preventScroll:true})
  page=n
  document.body.dataset.page=c.id
+ followFamily(c.id)
  el('announce').textContent=c.name
 }
 function cite(k){
@@ -5118,6 +5205,7 @@ document.addEventListener('click',e=>{
    return
  }
  if(d.panel!==undefined){renderPanel(d.panel);return}
+ if(d.kin!==undefined){renderPanel('tree',Number(d.kin));return}
  if(d.person!==undefined){renderPanel('tree',Number(d.person));detail.querySelector('.person[aria-pressed=true]')?.focus({preventScroll:true});return}
  if(d.setting){
     const current=spreads[page],before=current.getBoundingClientRect().top
