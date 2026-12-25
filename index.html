@@ -596,6 +596,7 @@ figcaption:empty{display:none}
 .kinStep small:empty,.kinStep span:empty{display:none}
 .kinStep b,.kinStep span{font:480 clamp(19px,1.45vw,24px)/1.04 var(--serif);letter-spacing:-.02em}
 .kinStep span{font-size:17px}
+.kinStep b span{font:inherit;letter-spacing:inherit}
 .kinStep[aria-current],.kinStep:hover{color:var(--red)}
 .kinStep[aria-current] b{font-weight:645}
 .kinStep[aria-current]:after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--red)}
@@ -622,6 +623,14 @@ figcaption:empty{display:none}
  #familyLine[data-route="mauds"] .kinStep:nth-child(2),#familyLine[data-route="mauds"] .kinStep:nth-child(3){flex:1.19}
  #familyLine[data-route="mauds"] .kinStep:first-child,#familyLine[data-route="mauds"] .kinStep:last-child{flex:.86}
  #familyLine[data-route="doris"] .kinStep:last-child{flex:1.16}
+}
+@media(min-width:485px){
+ .kinStep b span,.kinStep small span{display:inline}
+ .kinStep small em{display:none}
+}
+@media(max-width:484px){
+ #familyLine[data-route="meadow"] .kinStep:nth-last-child(-n+2){flex:1.13}
+ #familyLine[data-route="parents"] .kinStep:last-child{flex:1.13}
 }
 @media print{#familyLine{display:none!important}#story .spread{margin-right:0!important}}
 @media(max-width:360px){
@@ -3096,20 +3105,21 @@ const albumPhotos={
 }
 const chapters=[
  {id:'cover',name:'The Bell family',title:'The Bell <i>family</i>',when:'',draw:'shop',
-  copy:['For David and Pauline'],
+  copy:['For my grandparents, David and Pauline'],
   plate:'How John and Mary Bell’s cycle shop in Blackheath might have looked',alt:'A bicycle leans against a shop window under a striped blind. The sign reads J S Bell, cycle maker.',
   note:'The Bells lived at 11 Royal Parade. The shop sign and the striped blind are the artist’s guess.',refs:['shop','street','booth']},
 
  {id:'workshop',part:'David’s family',name:'Four rooms at number 11',title:'Four rooms at <i>number 11</i>',when:'Blackheath, 1911',draw:'pedalScene',
-  copy:['If you were sending Walter Bell a birthday card in 1911, you could have addressed it care of the cycle shop. John worked at home and gave 11 Royal Parade as the address for the lot of them.',
-  'He and Mary had four rooms to bring up the children in. Walter was eight, Stanley six, Olive four and Harold three. All four had been born in Blackheath.',
-  'John and Mary were David’s grandparents. His dad, Victor, wouldn’t be along for another four years.'],
-  plate:'A bicycle of John’s day',alt:'A red bicycle with a lamp, mudguards and spoked wheels.',
+  copy:['If you were sending David’s uncle Walter Bell a birthday card in 1911, you could have addressed it care of his dad’s cycle shop.',
+  'The address was 11 Royal Parade, Blackheath. David’s grandparents, John Sidney and Mary Bell, lived there with their four children. John made bicycles at home and put down four rooms on the census form for the lot of them.',
+  'Walter was the eldest at eight. His brother Stanley was six, his sister Olive four and little Harold three. All four had been born in Blackheath.',
+  'David’s dad, Victor, wouldn’t be along for another four years.'],
+  plate:'A bicycle of the sort Walter’s dad might have sold',alt:'A red bicycle with a lamp, mudguards and spoked wheels.',
   note:'John said he employed people and worked at home. He counted four rooms on the census form. I don’t know how the family divided them up or what makes of bicycle John sold.',refs:['home11','shop','trade','birth','family']},
 
  {id:'parade',name:'Royal Parade',title:'The shop <i>next door</i>',when:'Blackheath, 1906',photos:['village'],
-  copy:['Lydia Jones sold ladies’ clothes at 10 Royal Parade. In the eighteen years between two of the directories the shop next door changed hands at least twice. In 1896 the man next door at number 11 was Frederick Cooley, a cheesemonger.',
-  'Five years later John Bell was making bicycles there. By 1906 Miss Louisa Francis was making hats at number 12 and John had competition five doors along at the Royal Victoria Cycle Company.',
+  copy:['You could buy cheese at number 11 before you could buy a bicycle. In 1896 Frederick Cooley was the cheesemonger. Next door at number 10, Lydia Jones sold ladies’ clothes.',
+  'By 1901 David’s grandad, John Sidney Bell, was making bicycles at number 11. Five years later Miss Louisa Francis was making hats at number 12 and John had competition five doors along at the Royal Victoria Cycle Company.',
   'I’d hoped to find an advert for John’s shop in the pink paper they delivered along the Parade. On page ten I got sidetracked by the Woolwich Grand Theatre.',
   'Julius Caesar on Saturday afternoon, Hamlet in the evening, and they’d mind your bicycle for nothing.',
   'In the 1914 directory Mrs Jones and Miss Francis were still there. Between them, at John’s old shop, was another cycle maker, Charles Cecil.'],
@@ -3117,9 +3127,9 @@ const chapters=[
   note:'The directories put Mrs Jones at number 10 in 1896, 1906 and 1914. Miss Francis appears at 12 in 1906 and 1914. I don’t have the date John moved.',refs:['cheese','shop','street','roy06','freePaper','theatre','roy14','cecil','shop12','oldParade']},
 
  {id:'frontage',name:'Finding the shop today',title:'Which windows <i>were theirs?</i>',when:'11 Royal Parade',photos:['royal'],previousPhoto:'parade',film:'parade',
-  copy:['Look above the silver car. The two tall windows over the white KÖY sign are the ones above John’s shop.',
-  'Fico Bianco now occupies all three shops. From this end of the Parade in 1906 the order was hats, bicycles, dresses.',
-  'I like the bus at the stop opposite. Ten years after John counted those four rooms for the census, he was driving a bus for a living.'],
+  copy:['Look above the silver car. The two tall windows over the white KÖY sign are above number 11, where David’s grandad John Sidney Bell sold bicycles.',
+  'Fico Bianco took over numbers 10, 11 and 12. From this end of the Parade in 1906 the order was hats, bicycles, dresses.',
+  'I like the bus at the stop opposite. In 1911 John was still making bicycles here. Ten years later he was driving a bus for a living.'],
   captions:['Royal Parade on 22 January 2021. Across the road is All Saints.'],
   earlier:[['oldParade','c. 1905'],['awnings','1910'],['postwar','1955']],
   visit:['Open Street View',51.467548,.007507,139,12,87],
@@ -3128,7 +3138,7 @@ const chapters=[
  {id:'ardgowan',name:'Mr Butcher’s sweet shop',title:'Mr Butcher’s <i>sweet shop</i>',when:'Ardgowan Road, Catford, 1906',photos:['ardgowan'],
   copy:['If you wanted a couple of chops in Ardgowan Road, it was no good going to Mr Butcher. William Butcher sold sweets.',
   'Five doors further along, past George Cook the dairyman, was Arthur Bowers, the butcher, at 157.',
-  'It was a bicycle repair I had in mind when I came across the three of them. In the 1906 directory John Bell’s name took up an extra line. Underneath 11 Royal Parade there was a second address.',
+  'I came across all three of them while I was looking for the Blackheath cycle maker, John Sidney Bell. In the 1906 directory his name took up an extra line. Underneath 11 Royal Parade there was a second address.',
   'Walk down the road in the photograph and past the turn for Dowanhill Road. The sweet shop was on the left. Beyond it, on the right, was number 206.',
   'Look under Cycle Repairers and there he is, top of the list. J. S. Bell, 206 Ardgowan Road.'],
   captions:['The corner of Sandhurst Road in 2015. Look at the two street names on the wall.'],
@@ -3136,71 +3146,72 @@ const chapters=[
   note:'In 1905 and 1907 John has just the one line in the directory. I don’t know how long he took in repairs in Catford, or whether he did the work there himself. The photograph is further up the road.',refs:['ardList','ardRepair','ardStreet','ardDetail','ardBefore','ardAfter','ardWest']},
 
  {id:'plumstead',name:'John and Mary’s wedding',title:'A Monday <i>wedding</i>',when:'Plumstead, 21 October 1901',photos:['woolwich','church'],
-  copy:['John had his shop in Blackheath by the time he married Mary Mansfield. Both of them gave the same address, 13 The Avenue in Plumstead.',
+  copy:['By the time David’s grandad John Sidney Bell married Mary Mansfield, he already had his cycle shop in Blackheath. Yet bride and groom both gave the same address in Plumstead, 13 The Avenue.',
   'There were two family names among the witnesses. Arthur Bell signed, and so did John and Cecilia Mansfield.',
   'They married on a Monday at St James’s in Burrage Road. John was twenty-nine and Mary was twenty-two.'],
   captions:['Looking towards Plumstead from Beresford Square in Woolwich, about 1900','St James’s in 2015. The church became a theatre and later a block of flats.'],
   note:'John Sidney Bell and Mary Mansfield both signed the register. Arthur Bell, John Mansfield and Cecilia Mansfield signed as witnesses. I can’t be sure how each of them was related to the couple.',refs:['bell01','signedBook','shop','avenue','grocery','church']},
 
  {id:'avenue',name:'The little turning',title:'The little <i>turning</i>',when:'Sandy Hill Road, Plumstead',photos:['bloomfield'],
-  copy:['The address John and Mary gave at their wedding was “13 The Avenue, Sandy Hill Road”. On the street sign the two names have run together. It’s Sandy Hill Avenue now.',
-  'The way in was between Robert Price’s grocery shop and a pub called the Avenue Arms. The old map shows two rows of cottages, with a footpath out at the bottom. On the post-war map a builder’s yard has taken the place of most of one row.',
-  'Just across the road I thought I’d found Mary’s school. There’s a reference to the girls’ register at Bloomfield Road beside her name in the family tree.',
+  copy:['Try finding “13 The Avenue, Sandy Hill Road” in Plumstead. That’s the address John Sidney Bell and Mary Mansfield gave when they married. On the street sign the two names have run together. It’s Sandy Hill Avenue now.',
+  'The way in was between Robert Price’s grocery shop and a pub called the Avenue Arms. On the old map there are two rows of cottages, with a footpath out at the bottom. On the post-war map a builder’s yard has taken the place of most of one row.',
+  'Just across the road I thought I’d found the school David’s granny went to. There’s a reference to the girls’ register at Bloomfield Road beside Mary’s name in the family tree.',
   'The three gables in the photograph belong to the infants’ school. Mary was twenty when they went up.'],
   captions:['The infants’ school on Sandy Hill Road in 2006. The older school stood behind it.'],
   visit:['Look down The Avenue',51.483908,.069687,246,2,99],
   note:'I can place the street but can’t pick out number 13. Bloomfield Road School opened in 1877. I haven’t established whether the Mary in the girls’ book was ours.',refs:['bell01','grocery','avenue','sandyFirst','sandyYard','sandyChange','sandyPub','sandySchool','sandyGirls','sandyGable']},
 
  {id:'walk',name:'Five hundred yards to church',title:'Five hundred yards <i>to church</i>',when:'Plumstead, October 1901',draw:'weddingWalk',
-  copy:['Come out of The Avenue, turn left and take the first right. The sign says Burrage Place now. In John and Mary’s day it said St James’ Place.',
+  copy:['Here’s one way David’s grandparents could have walked to their wedding. Come out of The Avenue, turn left and take the first right. The sign says Burrage Place now. In 1901 it said St James’ Place.',
   'Miss Purdue made hats at number 2. At number 6 lived Henry Norman, the clerk at St James’s. The shop on the corner of Bloomfield Road sold bread and doubled as a post office.',
-  'A few doors further on I spotted a name in the directory that John might have known. At number 59 William Green made bicycles too.',
-  'At the far end, turn left. There’s St James’s, across the road. Look up at the little turret. When Mary Mansfield became Mary Bell, there were two bells up there.'],
+  'A few doors further on I spotted someone in the directory who shared the bridegroom’s trade. William Green at number 59 made bicycles, just like John Sidney Bell.',
+  'At the far end, turn left. There’s St James’s, across the road. Look up at the little turret. When Mary Mansfield married John and became Mary Bell, there were two bells up there.'],
   alt:'A sketch of a walk north from The Avenue, east past the milliner and the post office, then north along Burrage Road to St James’s Church.',
   plate:'From the corner of The Avenue to St James’s',
   note:'One way they could have gone. It’s just over 500 yards from the turning to the church. I don’t know whether the two cycle makers knew each other. The bells dated from 1878. One went back to the Whitechapel foundry in 1968.',refs:['bell01','signedBook','sandyRoute','sandyGreen','sandyCross','sandySeats','church','sandyPath']},
 
  {id:'iron',name:'The two John Bells',title:'The two <i>John Bells</i>',when:'Canning Town',draw:'ironwork',
-  copy:['John Bell, the ironmonger in Canning Town, had eight children at home in 1871. The two eldest, Lavinia and Emily, turn up in the directory three years later at number 95, next door to their dad. In 1878 it calls them linen drapers.',
-  'The boy I think is our John came along the spring after that census. At home they put him down as Sidney.',
-  'At eighteen he was in the same line of work as Lavinia and Emily. Against his name, quite plainly, it says “Draper”.',
+  copy:['The marriage register for David’s grandad John Sidney Bell has two John Bells in it. One is the bridegroom, a cycle maker. The other is his father, John Bell, an ironmonger. I think I’ve found him in Canning Town.',
+  'In 1871 the ironmonger had eight children at home. Three years later his two eldest girls, Lavinia and Emily, turn up in the directory at number 95, next door to their dad. In 1878 it calls them linen drapers.',
+  'The 1891 census has a son called Sidney, aged eighteen. I think he was John Sidney, the cycle maker.',
+  'He was in the same line of work as his sisters then. Against his name, quite plainly, it says “Draper”.',
   'Ten years later he was making bicycles in Blackheath and sharing a house with his sister Catherine Holmes, a dressmaker.'],
   alt:'A padlock and key on an ironmonger’s counter.',plate:'At the ironmonger’s',
   note:'In 1881 the youngest boy at the shop is down as five. Our John would have been eight. Arthur’s age is out too. The later ages fit, as do the birthplace, the trade John gave for his father at his wedding and his own change of work. I think his mother was Eliza Ann, the ironmonger’s wife. The birth entry would help settle it.',refs:['dock91','brother','bell01','iron71','neighbours','linen','iron81','john72','reg39','home11','dock']},
 
  {id:'ninetyfour',name:'Two addresses for number 94',title:'Two roads, <i>one shop</i>',when:'Canning Town, 1874 and 1878',draw:'roadNames',
-  copy:['In 1874 the address for John Bell’s shop was 94 North Woolwich Road. Four years later it was 94 Victoria Dock Road.',
-  'He might have moved and chanced on the same number twice. But that would mean Lavinia and Emily had done it too. There they were at 95, right next door.',
+  copy:['In 1874 John Bell, the ironmonger I think was David’s great-grandad, had his shop at 94 North Woolwich Road. Four years later he was at 94 Victoria Dock Road.',
+  'He might have moved and chanced on the same number twice. But that would mean his daughters Lavinia and Emily had done it too. There they were at 95, right next door.',
   'So I looked up the baker. In 1874 Henry Shaw baked at number 96. In 1878 there was still a Shaw baking there, this time Mary. A few doors the other way William Sutton was still keeping the Essex Arms.',
   'It looks as though John got a new address without having to shift a single thing out of the shop.'],
   plate:'Number 94 in two editions of the directory',alt:'Two pencilled address slips, one for North Woolwich Road in 1874, one for Victoria Dock Road in 1878. Both have number 94.',
   note:'The shopkeepers, the house numbers and the order of the neighbours on the census forms point to the same stretch of road. I haven’t found an order giving the date the name changed. The slips are drawings.',refs:['neighbours','cTown74','linen','cTown78','iron71','iron81','dock91']},
 
  {id:'creditors',name:'John Bell and Co.',title:'Eightpence <i>three farthings</i>',when:'Victoria Dock Road, 1888',draw:'gazetteSheet',
-  copy:['In January 1888 John Bell, the ironmonger, filed for bankruptcy. He was trading as John Bell and Co. at 94 and 95 Victoria Dock Road. His business now took in both shops.',
+  copy:['In January 1888 the Canning Town ironmonger John Bell filed for bankruptcy. His business, John Bell and Co., took in two shops at 94 and 95 Victoria Dock Road. I think he was the father of John Sidney Bell, the Blackheath cycle maker.',
   'The court found he hadn’t kept proper books. He’d carried on trading after he knew he couldn’t pay his debts. He had to wait another three months for his discharge.',
   'In September the London Gazette printed what the people he owed could collect. For every pound, eightpence three farthings. In decimal money that’s less than 4p in the pound.',
-  'John Sidney was fifteen when the case began. Three years later, on census night, John Bell was still at number 94, still an ironmonger.'],
+  'John Sidney was fifteen when the case began. Three years later, on census night, the ironmonger was still at number 94.'],
   plate:'The first and only dividend, September 1888',alt:'A pencil drawing of the Gazette entry for John Bell and Co. The dividend column reads eight and three-quarter pence.',
   note:'The notices give the business, both shop numbers and the court’s reasons. They don’t name John’s children. I think the ironmonger is the man John Sidney named as his father at his wedding. The family connection to this address rests on the censuses, his birthplace and the trades.',refs:['dividend','receiving','discharge','oldPence','dock91','bell01','john72','iron81']},
 
  {id:'camp',name:'Mary and Ellen in Ireland',title:'Mary’s little sister <i>Ellen</i>',when:'The Curragh, County Kildare',photos:['camp','curragh'],
-  copy:['Mary Mansfield had come a good deal further. She was born in January 1879 at the Curragh, an army camp in Ireland where her dad was a sergeant in the Royal Engineers.',
-  'Her mum was Mary too, Mary Meadus before she married John Philip Mansfield. Little Mary was nineteen months old when her sister Ellen Louisa was born there.',
+  copy:['David’s granny Mary Mansfield was born in January 1879 at the Curragh, an army camp in County Kildare. Her dad, John Philip Mansfield, was a sergeant in the Royal Engineers.',
+  'Her mum was Mary too, Mary Meadus before she married. Little Mary was nineteen months old when her sister Ellen Louisa was born at the camp.',
   'Most of the camp was built of wood in those days. As many as four families could share one of the long huts.'],
   captions:['The Curragh about 1860. A sentry stands by his box on the right.','By the time Mary was twenty-one the camp had a new post office. The sheep had the run of the road.'],
   note:'Mary was born on 16 January 1879. Her father registered the birth six days later. Ellen arrived on 31 August 1880. A plan of the married quarters shows how a hut could be divided up. I don’t know which quarters the Mansfields had.',refs:['mary','ellen','bell01','hut','campMap','nlihuts','campPost']},
 
  {id:'hut',name:'The middle door',title:'The middle <i>door</i>',when:'Married quarters at the Curragh',draw:'fourQuarters',
-  copy:['With three doors at the front, I’d have put three families in this hut. Have a look at the plan.',
+  copy:['With three doors at the front, I’d have put three families in this hut. Have a look at the plan of the married quarters at the Curragh, the army camp in Ireland where David’s granny Mary Mansfield was born.',
   'Go in through the middle door and you’re in a passage. Straight ahead you can see the way out at the back. There are two doors on your left and two on your right.',
   'Behind each door was one room, about sixteen feet by ten. That was the whole of your house. Your fireplace backed on to the one next door.',
-  'If the Mansfields had a room like this they needed space for a cot for Ellen and somewhere for Mary, at nineteen months, to sleep as well.'],
+  'Mary was only nineteen months old when her little sister Ellen was born. If the Mansfields had a room like this, they needed space for a cot for Ellen and somewhere for Mary to sleep as well.'],
   plate:'A hut divided into four homes',alt:'A timber hut with three doors and two chimneys. The plan below shows four rooms, each with its own way out through a porch and another door into the shared passage.',
   note:'The army converted 114 huts between 1867 and 1869. Stephen Coy’s drawing, after the plan at The National Archives, gives each room as 4.8 metres by 3. I’ve drawn an example. I don’t know which quarters the Mansfield family had.',refs:['hut','mary','ellen','hutsCount','hutsExcluded']},
 
  {id:'amy',name:'Mary’s older sister Amy',title:'An older sister <i>called Amy</i>',when:'The Curragh, December 1873',photos:['amy'],
-  copy:['The first time I looked for the Mansfields at the Curragh I found Mary and Ellen. I missed their big sister altogether.',
+  copy:['The first time I looked through the births at the Curragh I found two daughters of a Royal Engineer. One was David’s granny, Mary Mansfield. The other was her little sister Ellen. I missed their big sister Amy altogether.',
   'Have a look at the fifth line in the register for December 1873. John P Mansfield’s name is there twice. Once because he was Amy’s father and again because he was the one who went to register her.',
   'It was the tenth of December. Amy was five days old. Between the two entries for John you can see her mum’s name, Mary Meadus.',
   'John was still a corporal then. Five years later, when he registered little Mary, he’d made sergeant.'],
@@ -3209,73 +3220,73 @@ const chapters=[
 
  {id:'forty',name:'The other Mary Mansfield',title:'The other <i>Mary Mansfield</i>',when:'Census night, 2 April 1911',draw:'twoMarys',
   copy:['It would have been very easy to give David’s granny a butler.',
-  'Two little girls called Mary Mansfield were born six months apart in the same bit of County Kildare. One was the sergeant’s daughter at the Curragh. The other lived at Morristown Lattin with her father George, a landowner.',
-  'John Bell put down four rooms for the six of them in Blackheath. He had to count the kitchen and leave out the shop.',
+  'Two little girls called Mary Mansfield were born six months apart in the same bit of County Kildare. Our Mary was the daughter of an army sergeant at the Curragh. The other lived at Morristown Lattin with her father George, a landowner.',
+  'On census night in 1911 our Mary’s husband, John Bell, put down four rooms for the two of them and their four children in Blackheath. He had to count the kitchen and leave out the shop.',
   'That same night the other Mary was at home with her parents, the butler, the footman and ten more people. Against George’s name on the house return the number of rooms runs to two figures.',
   'He put down forty, with twenty-five windows at the front of the house alone.'],
   plate:'Rooms occupied on census night, 2 April 1911',alt:'Two slips of paper side by side. Four rooms in Blackheath and forty at Morristown Lattin.',
   note:'Our Mary married John Bell in 1901. Mary Alice Philomena Mansfield married Thomas Esmonde in 1913. Somebody kept a lock of her hair. It’s still listed among the family papers in Dublin.',refs:['kildareRooms','kildareFamily','home11','countRooms','kildareMary','mary','bell01','kildareWed','kildarePapers']},
 
  {id:'waterloo',name:'Victor’s middle name',title:'Where did <i>Wellesley</i> come from?',when:'Lewisham, Friday 18 June 1915',draw:'calendar',
-  copy:['David’s dad was Victor Wellesley Mansfield Bell. I knew where the Mansfield came from. It was his mum’s maiden name. Wellesley had me stumped until I wrote down his birthday.',
+  copy:['David’s dad was Victor Wellesley Mansfield Bell. I knew where the Mansfield came from. His mum was Mary Mansfield before she married. Wellesley had me stumped until I wrote down his birthday.',
   'Victor was born on 18 June 1915. A hundred years to the day before that, the Duke of Wellington and his allies won the Battle of Waterloo.',
   'The Duke’s name was Arthur Wellesley. Arthur was the middle name of Victor’s big brother Richard. Put the boys’ middle names together and there’s the Duke.',
-  'I’ve never found a word from John or Mary to say whether they had Waterloo in mind.'],
+  'I’ve never found a word from the boys’ parents, John and Mary Bell, to say whether they had Waterloo in mind.'],
   plate:'The eighteenth of June, a hundred years apart',alt:'Two calendar leaves for Sunday 18 June 1815 and Friday 18 June 1915.',
   note:'The family gives us the full names of both brothers. The birth index gives Victor W M Bell. The 1939 Register gives his exact birthday.',refs:['birth','wool39','waterloo','wellesley','home21','reg39','family']},
 
  {id:'seven',name:'Victor turns six',title:'Six years <i>and a day</i>',when:'Lee, Sunday 19 June 1921',draw:'ledger',
   visit:['See Aislibie Road',51.457606,.006023,74,7,90],
-  copy:['There’s a date printed at the top of the Bells’ census form. It says Sunday 24 April 1921. If you go by that, John’s got his son’s age wrong.',
-  'Victor was still five in April. The census had to be put off until 19 June, the day after his sixth birthday.',
-  'By then there were seven children at 13 Aislibie Road. The youngest was a girl of three called Doris.'],
+  copy:['If you go by the date at the top of the 1921 census form, John Bell got his son’s age wrong. He put down six for Victor, David’s dad.',
+  'The printed date is Sunday 24 April. Victor was still five in April. But the census had to be put off until 19 June, the day after his sixth birthday.',
+  'Victor’s parents, John and Mary Bell, had seven children at home at 13 Aislibie Road. Only one was younger than Victor, his little sister Doris. She was three.'],
   plate:'John, Mary and their seven children in Lee',alt:'A drawing of the list of names with a pencil circle round Victor’s age.',
   note:'I read the faint address as 13 Aislibie Road. The street name is much clearer on the form for number 11. The drawing uses the ages John gave. He put Mary down as 39, though she’d turned 42 that January.',refs:['home21','aislibie','time','birth','wool39','mary','family']},
 
  {id:'bus',name:'John at the wheel',title:'John at <i>the wheel</i>',when:'Catford, 1921',draw:'street',
-  copy:['For years John had worked at home. Now, at forty-nine, he drove a London bus for Tilling. His working day began over at the garage on Bromley Road in Catford.',
-  'Walter, the eight-year-old in the cycle shop, was earning a living as an electrical engineer. At sixteen Stanley worked as a stockbroker’s clerk. Olive, only a year younger, was still at school full time.'],
+  copy:['For years John Sidney Bell had made bicycles at home. Now, at forty-nine, David’s grandad drove a London bus for Tilling. His working day began over at the garage on Bromley Road in Catford.',
+  'His eldest son Walter, eight when the family lived at the cycle shop, was earning a living as an electrical engineer. Walter’s brother Stanley was a stockbroker’s clerk at sixteen. Their sister Olive, only a year younger, was still at school full time.'],
   plate:'An open-top London bus of the 1920s',alt:'A red double-decker passes a row of terraced houses.',
   note:'John named his employer and the road where the garage stood. I don’t know which routes he drove.',refs:['home11','home21','garage']},
 
  {id:'busphoto',name:'The driver’s seat',title:'When it <i>rained</i>',when:'Catford, June 1922',photos:['tilling'],
   copy:['There was room for forty-eight people on a bus like this one. Only twenty-two of them could sit downstairs. If it came on to rain, the other twenty-six had to make the best of it on top.',
   'The driver had a bit of roof over his head, for all the good that did him driving into the rain without a windscreen.',
-  'Tilling sent this bus to the garage where John worked. I wonder if he ever had a turn at the wheel of number 935.'],
+  'Tilling sent this bus to the garage in Catford where David’s grandad drove for them. I wonder if John Sidney Bell ever had a turn at the wheel of number 935.'],
   note:'Tilling took delivery of number 935 at Catford in June 1922. John worked there in June 1921. Restorers rebuilt the body in the 1970s. The route board in the photograph belongs to the display.',refs:['home21','garage','busphoto']},
 
  {id:'quaggy',name:'Doris at five',title:'Over the <i>Quaggy</i>',when:'Lee, June 1921',photos:['lee'],
   visit:['See the bridge on Street View',51.456035,.006326,124,1,90],
-  copy:['This old map of Lee shows both the streets where I think David’s parents grew up.',
-  'Victor lived at number 13 in Aislibie Road, over on the left. Run a finger down to Lampmead Road, then turn left. Follow Brightfield Road over the Quaggy and round the bend.',
+  copy:['How far did David’s parents live from each other as children? I think I can show you on this old map of Lee.',
+  'His dad, Victor Bell, lived at number 13 in Aislibie Road, over on the left. Run a finger down to Lampmead Road, then turn left. Follow Brightfield Road over the Quaggy and round the bend.',
   'When this map was new there were laundries all along here. I counted seven in the directory. Mrs Martin took in washing at 46 and Mrs Last at 73.',
-  'In 1921 George and Agnes Pring lived at number 51 with a girl of five called Doris. She was already at school. I think she was the Doris who married Victor.'],
+  'In 1921 George and Agnes Pring lived at number 51 with a girl of five called Doris. George put her down as his daughter. She was already at school. I think she was Doris Pring, David’s mum.'],
   captions:['Lee in 1898–99. I’ve marked a walk between the two streets.'],
   note:'On his census form George listed Doris as his daughter and Agnes as his wife. It doesn’t tell us who was named on Doris’s birth certificate. The girl’s age is within a month of the birthday David’s mum gave in 1939. Eighteen years later, George and Agnes shared a house with Victor and Doris Bell. I don’t know when the two children met.',refs:['pring21','pringRoll','home21','aislibie','pring39','wool39','oldLee','wed35','leeLaundry','leeWomen']},
 
  {id:'doris',name:'Two Doris Bells',title:'Two <i>Doris Bells</i>',when:'Lewisham, 1935',draw:'wedding',
-  copy:['Doris Bell was seventeen when her big brother Victor got married. From then on, a letter addressed simply to Doris Bell might have been meant for her or for her new sister-in-law.',
+  copy:['David’s aunt Doris Bell was seventeen when her big brother Victor got married. From then on, a letter addressed simply to Doris Bell might have been meant for her or for her new sister-in-law.',
   'The bride was Doris Pring, David’s mum. She’d turned nineteen on the second of January. Victor was nineteen too, though only until June.'],
   plate:'Victor Bell and Doris Pring',alt:'A pencil drawing of a wedding card with two rings, leaves and roses.',
   note:'Victor W Bell and Doris M A Pring married in the first three months of 1935. Their birthdays come from the page they share in the 1939 Register. Victor’s younger sister was born on 13 October 1917.',refs:['wed35','pring','wool39','reg39','family']},
 
  {id:'meadow',name:'Meadowcourt Road',title:'At home in <i>Lee</i>',when:'September 1939',draw:'nightStreet',
   visit:['See Meadowcourt Road',51.45812,.01232,167,7,90],
-  copy:['By the time war broke out, Victor and Doris had two little girls. All four lived at 35 Meadowcourt Road, over on the right of the map. Victor drove an electric truck for a living.',
-  'Just above Victor’s name in the register is Agnes Pring. One line further up there’s George. All six of them gave the same address.',
-  'Back at number 13, Richard and the younger Doris were still at home with John and Mary. At sixty-seven John had given up the buses and was working as a wireman for the RAF.'],
+  copy:['By the time war broke out, David’s parents, Victor and Doris Bell, had two little girls. All four lived at 35 Meadowcourt Road, over on the right of the map. Victor drove an electric truck for a living.',
+  'Just above Victor’s name in the register is Agnes Pring. One line further up there’s her husband George. Pring was Doris’s maiden name. All six of them gave the same address.',
+  'Victor’s brother Richard and his sister, another Doris, were still at 13 Aislibie Road with their parents, John and Mary Bell. At sixty-seven John had given up the buses and was working as a wireman for the RAF.'],
   plate:'A London street in the blackout',alt:'A row of houses with dark windows under a moonlit sky.',
   note:'The register lists the Prings and the Bells as two households at number 35. It gives Victor’s job without naming his employer. I have no photograph of the house. The drawing shows a typical street.',refs:['wool39','pring39','pring21','reg39','family']},
 
  {id:'sisters',name:'Mary and Ellen in Lee',title:'Aunt <i>Ellen</i>',when:'Lee, 1939',draw:'hills',
-  copy:['Mary’s sister Ellen was living with them too. Some sixty years after their births in the army camp in Ireland, the sisters were under the same roof in Lee.',
-  'To the little girls in Meadowcourt Road, the two sisters from the Curragh were now their grandmother and their great-aunt.',
+  copy:['In 1939 David’s granny Mary Bell shared her home in Aislibie Road with her younger sister Ellen Mansfield. Nearly sixty years earlier the two girls had been born at the same army camp in Ireland.',
+  'Mary’s son Victor lived in Meadowcourt Road with his wife Doris and their two little girls. To the girls, the two sisters from the Curragh were now their grandmother and their great-aunt.',
   'Ellen had turned fifty-nine on the last day of August, three days before Britain went to war.'],
   alt:'A pencil sketch of a lane in County Kildare, with a stone wall and a red door.',plate:'County Kildare, where both sisters were born',
   note:'Ellen gave exactly the birthday her father recorded in Ireland. For Mary the London register says 16 January 1878. I’ve used 1879, the year her father gave when she was six days old.',refs:['mary','ellen','reg39','bell01']},
 
  {id:'windows',name:'Opposite number 13',title:'The gap <i>across the road</i>',when:'Aislibie Road, Lee',draw:'streetCard',
-  copy:['On a map of Lee made after the war there’s a gap opposite the Bells’ front door. You get as far as number 12 and the next house is number 24.',
+  copy:['On a map of Lee made after the war there’s a gap opposite 13 Aislibie Road, where David’s grandparents John and Mary Bell lived. You get as far as number 12 and the next house is number 24.',
   'The council kept a card for Aislibie Road during the war. Look down the left-hand side for number 13. Someone has written a W and two Ds beside it.',
   'The W meant broken windows. On two other occasions the council recorded slight damage. That’s what the Ds stand for.',
   'Across the road at numbers 14, 16, 18, 20 and 22 there’s a red B. On 8 March 1941 all five houses were so badly damaged they had to come down.'],
@@ -3283,7 +3294,7 @@ const chapters=[
   note:'The 1939 Register gives the number, 13, and a ditto for the street. I’ve read it as Aislibie Road. The card doesn’t say who was there when the windows went, or when it happened. The date in March is for the houses across the road. The drawing follows the post-war map.',refs:['warCard','warKey','aisMap','reg39','aislibie','aisNumbers','ais96','ais01']},
 
  {id:'river',name:'The two bridges',title:'A leaf in <i>the Quaggy</i>',when:'Lee, 1 September 2010',photos:['meadowcourt','brightfield'],
-  copy:['Mike Quinn took both of these photographs on the same day. In one he was looking down the river from Meadowcourt Road, by the bend where Victor and Doris lived. In the other he was looking back up it from Brightfield Road.',
+  copy:['Mike Quinn took both these photographs of the River Quaggy on the same day. In one he was looking downstream from Meadowcourt Road, by the bend where David’s parents, Victor and Doris Bell, lived. In the other he was looking back up it from Brightfield Road.',
   'I tried tracing the journey of a leaf from one stretch of water to the other.',
   'It would float under the main road at Lee Green, past the pub garden and along the backs of the houses. Even with all the bends it’s only a little over five hundred yards.'],
   captions:['Meadowcourt Road, looking downstream.','Brightfield Road, looking upstream.'],
@@ -3291,60 +3302,60 @@ const chapters=[
 
  {id:'portrait',part:'Pauline’s family',name:'Pauline and Patricia',title:'The girl in the <i>white dress</i>',when:'The Marshalls',photos:['marshall'],
   copy:['The little girl on the right is Pauline. Her big sister Patricia has managed to get a foot into Pauline’s half of the photograph.',
-  'I take the two behind them to be their mum and dad, Maud and George Marshall. I love the way Patricia has tucked her chin in and is looking up from under her fringe.',
-  'For a photograph of Maud’s family at home in 1921 the photographer would have had to fit in six children.'],
-  captions:['George and Maud Marshall with Patricia on the left and Pauline on the right.'],
-  note:'I recognise Pauline on the right. The caption names both girls. That’s how I’ve identified Patricia. I’ve taken the adults in this family portrait to be George and Maud. I don’t know the date or the studio.',refs:['marshallPhoto','family','wed41','height21']},
+  'Behind the girls is their dad, George Marshall. I think the woman beside him is their mum, Maud. I love the way Patricia has tucked her chin in and is looking up from under her fringe.',
+  'Maud was the baby of the Cheeseman family. For a photograph of them at home in 1921 the photographer would have had to fit in six children.'],
+  captions:['Patricia on the left and Pauline on the right, with their dad George and, I think, their mum Maud.'],
+  note:'The family identified George and Pauline. The caption names both girls. I’ve taken the woman in the portrait to be their mum, Maud Marshall. I don’t know the date or the studio.',refs:['marshallPhoto','family','wed41','height21']},
 
  {id:'watergate',name:'Seven in Watergate Street',title:'Someone crossed out <i>six</i>',when:'Deptford, Sunday 2 April 1911',draw:'sixRooms',
-  copy:['The night John Bell counted four rooms at 11 Royal Parade, another father answered the same question in Deptford.',
-  'James Alexander Cheeseman worked on the docks. He and Maud Emily Caroline Brown had been married nearly four years. Their youngest, James Frederick, had been baptised on Christmas Day at St Paul’s, the church where they’d married.',
-  'There were two girls, Rose Louise and Lena Maud, and two boarders, Fredrick Brown and Caroline Brooks. Seven people altogether at 118 Watergate Street.',
+  copy:['The night David’s grandad John Bell counted four rooms at the cycle shop in Blackheath, Pauline’s grandad was answering the same question in Deptford.',
+  'James Alexander Cheeseman worked on the docks. Nearly four years earlier he’d married Maud Emily Caroline Brown at St Paul’s. They’d been back to the church on Christmas Day to have their youngest, James Frederick, baptised.',
+  'They had two girls, Rose Louise and Lena Maud, and two boarders, Fredrick Brown and Caroline Brooks. Seven people altogether at 118 Watergate Street.',
   'Down at the foot of the form I can still read “Six rooms”. A red line goes through the words. Above them somebody has written a 2.'],
-  plate:'The bottom of the form James signed',alt:'An illustration of the answer Six rooms, crossed through in red with the figure two above it.',
+  plate:'The census form signed by Pauline’s grandad, James Cheeseman',alt:'An illustration of the answer Six rooms, crossed through in red with the figure two above it.',
   note:'I can’t tell who changed the answer or why. The form gives three children born alive and three still living. Brown was also Maud’s maiden name. There’s no relationship given for the boarder beyond that one word.',refs:['dept11','home11','wedding07','rose08','lena09','james10']},
 
  {id:'charles',name:'Charles William',title:'A brother called <i>Charles</i>',when:'42 Lamb Lane, Greenwich',draw:'lambRegister',
-  copy:['One of Maud’s older brothers was missing from my list. I found him at the top of a page in the baptism book at St Peter’s, Greenwich.',
-  'Charles William Cheeseman was a fortnight old on 20 May 1914. He came between Thomas William and Harry. In the space for his address the vicar wrote 42 Lamb Lane.',
-  'It’s the same address for Harry two years later, though by then their dad was a soldier. And there it is again in March 1920 beside the name of Pauline’s mum. The vicar put her names the other way round, Edith Maud.',
+  copy:['I thought I’d accounted for all the brothers and sisters of Pauline’s mum, Maud Cheeseman. Then I found another brother at the top of a page in the baptism book at St Peter’s, Greenwich.',
+  'Charles William Cheeseman was a fortnight old on 20 May 1914. He came between his brothers Thomas William and Harry. In the space for his address the vicar wrote 42 Lamb Lane.',
+  'It’s the same address for Harry two years later, though by then their dad was a soldier. And there it is again in March 1920 beside Maud’s name. The vicar put her names the other way round, Edith Maud.',
   'Charles would have turned seven in May 1921. In the same quarter a death was registered in Greenwich for a Charles W Cheeseman, aged seven. I think it was him.'],
   plate:'Three baptisms at St Peter’s',alt:'Three entries drawn together, Charles William in 1914, Harry in 1916 and Edith Maud in 1920. Each gives 42 Lamb Lane.',
   note:'The address and parents place Charles in the family. The death is less certain. The registration covers April, May and June, including census day. I don’t know whether he died before the census. The drawing brings three separate pages together.',refs:['charles14','charlesBirth','harry16','baby20','tom13','tom80','ballard','charlesDeath','height21']},
 
  {id:'lamb',name:'Pauline’s mum in Lamb Lane',title:'The baby in <i>Lamb Lane</i>',when:'Greenwich, 1921',draw:'correction',
-  copy:['On 19 June 1921 James listed eight people in four rooms at 42 Lamb Lane. The baby, Pauline’s mum, was down as Maud, just like her mother.',
-  'Somebody got into a muddle filling in the census form. It says “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside ten-year-old James.',
+  copy:['When Pauline’s grandad James Cheeseman filled in the census form for 42 Lamb Lane in June 1921, there were eight of them in four rooms. The baby, Pauline’s mum, was down as Maud, just like her mother.',
+  'Somebody got into a muddle over the children. It says “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside their ten-year-old brother James.',
   'You can still see it under the crossing out. Two more boys, Thomas and Harry, and it was back to “Daughter” again for baby Maud.',
-  'Dad was quite sure there was a Great-aunt Violet. I’d been looking for her about nine years too early.'],
+  'My dad was quite sure he had a Great-aunt Violet. I’d been looking for her about nine years too early.'],
   plate:'A slip of the pen on the Cheesemans’ census form',alt:'On a drawing of the Cheesemans’ census form, someone has crossed out Daughter beside James and written Son underneath.',
   note:'James signed the form. I can’t tell who made the correction. The 1920 baptism at 42 Lamb Lane names both parents. It gives the child’s names as Edith Maud and the same birthday, 15 March, as the 1939 Register. Her birth index says Maud E, mother’s maiden name Brown. I haven’t seen the birth certificate.',refs:['height21','baby20','wedding07','violet','lamb','maud20','ballard','medith']},
 
  {id:'lane',name:'Finding Lamb Lane',title:'The wrong name <i>on the corner</i>',when:'Greenwich',photos:['lane'],
-  copy:['Look for Bardsley Lane on a street sign today. It’s the old Lamb Lane. Mr Bardsley was the vicar.',
+  copy:['The street where Pauline’s mum, Maud, grew up has changed its name. Go looking for 42 Lamb Lane in Greenwich today and the sign on the corner says Bardsley Lane. Mr Bardsley was the vicar.',
   'It’s easier to find on this map. Put a finger on the green patch marked Recreation Ground, just above St Alfege’s Church. Lamb Lane runs along the top of it.',
-  'Maud’s neighbours included the local weights and measures office at number 22. Next door at number 20 was the coroner’s court.',
-  'Across the main road is Thames Street. Three of the children were living over there in 1939.'],
+  'Down the road from the Cheesemans was the local weights and measures office at number 22. Next door at number 20 was the coroner’s court.',
+  'Across the main road is Thames Street. In 1939 Maud and her brothers Thomas and Harry were living over there.'],
   captions:['Greenwich before Maud was born. Tap the map to find Lamb Lane and Thames Street.'],
   visit:['Walk along Bardsley Lane',51.481083,-.011761,273,3,95],
   note:'The map dates from 1898–99. It shows the street without the house numbers. Barbara Ludlow’s walk explains the change of name and has pictures of the lane. The two public buildings opened after this map was made.',refs:['map92','lamb','height21','ballard','meridianEstate']},
 
  {id:'garden',name:'The keeper’s garden',title:'The keeper’s <i>garden</i>',when:'Lamb Lane, 2 August 1899',draw:'flowers',
-  copy:['There’s one thing I’d have missed altogether on that map. At the Lamb Lane gate into the old churchyard there were two cottages with greenhouses.',
+  copy:['Two little cottages stood by the gate into the old churchyard in Lamb Lane. You’d hardly know from the map that they had gardens, let alone greenhouses.',
   'They went with the job of looking after the recreation ground. The keeper lived elsewhere and let the cottages out. He kept the gardens for himself.',
-  'George Arkell came past with his notebook one August day, about twenty years before Maud was born. He thought the gardens were “quite a picture”. He even made a list of the flowers.',
+  'George Arkell came past with his notebook one August day, about twenty years before Pauline’s mum Maud came to live in Lamb Lane. He thought the gardens were “quite a picture”. He even made a list of the flowers.',
   'There were masses of nasturtiums, sweet william, calceolarias and dahlias.'],
-  plate:'Nasturtiums and a dahlia from George’s list',alt:'A pencil study of orange nasturtiums, their round leaves and a dark red dahlia.',
+  plate:'Nasturtiums and a dahlia from George Arkell’s notebook',alt:'A pencil study of orange nasturtiums, their round leaves and a dark red dahlia.',
   note:'The description begins at the foot of page 179 and runs on to page 181. I can place the gate, but I don’t know how much of the garden was still there when Maud was small.',refs:['lambGarden','lambCottages','augustWalk','map92','height21','laneWorks','laneCleared']},
 
  {id:'hall',name:'The old Town Hall',title:'The old <i>Town Hall</i>',when:'Greenwich High Road',photos:['hall'],
   visit:['Stand outside the old Town Hall',51.476895,-.016152,347,12,92],
-  copy:['Seven of the eight people at number 42 were born in Greenwich. The odd one out was Maud’s dad, James Alexander Cheeseman, a Peckham boy.',
+  copy:['Seven of the eight Cheesemans at 42 Lamb Lane were born in Greenwich. The odd one out was Pauline’s grandad James Alexander Cheeseman, a Peckham boy.',
   'He worked for the council as a builder’s labourer and gave the Town Hall as his place of work. The tall clock tower was still eighteen years away. In James’s day the clock sat under a dome.'],
   note:'The old Town Hall is now West Greenwich House at 141 Greenwich High Road. James gave the council’s address. His work could have taken him to building sites anywhere in the borough.',refs:['height21','oldHall','hallNow','lamb']},
 
  {id:'bellstreet',name:'Bell Cottage',title:'Bell <i>Cottage</i>',when:'Greenwich, 1934',draw:'oldLane',
-  copy:['There’s a 42 on the council’s list of houses to come down, right underneath Lamb Lane. For a moment I thought I’d found Maud’s house.',
+  copy:['There’s a 42 on the council’s list of houses to come down, right underneath Lamb Lane. For a moment I thought I’d found the Cheesemans’ house, the one where Pauline’s mum grew up.',
   'Go back to the start of the line, though, and you’re in Haddo Street.',
   'Further down the page there’s a row of numbers for Bell Street. They run from 1 to 20 and then, almost as an afterthought, “and Bell Cottage”.',
   'By the end of 1938 there were five blocks of flats here. Some of the old names turn up again on the new map. Clive Place has gone, but there’s Clive House, round the corner from Bell House.'],
@@ -3354,7 +3365,7 @@ const chapters=[
  {id:'twobells',name:'Two Bells in one photograph',title:'The two <i>Bells</i>',when:'Haddo Street, Greenwich',photos:['haddo'],
   copy:['Two Bells in the same photograph and we’re still on Pauline’s side of the family. There’s a gold one above the yellow sign for Paul’s Café. At the very edge of the picture a blue plaque says Bell House.',
   'In 1896 the two men on the corners of Bell Street were both called George. George Abbey made barrows at 26 Haddo Street. Across the turning, George Green sold beer at 28.',
-  'The Bell was rebuilt a few doors down at number 18, where Mrs Ross used to take in washing. The pub gave way to a fish and chip shop and then to the café in Chris Whippet’s photograph.'],
+  'George Green’s pub was the Bell. It was rebuilt a few doors down at number 18, where Mrs Ross used to take in washing. The pub gave way to a fish and chip shop and then to the café in Chris Whippet’s photograph.'],
   captions:['Haddo Street on a Saturday afternoon in October 2015.'],
   visit:['Stand outside the old Bell',51.480608,-.013941,122,6,86],
   note:'The 1896 directory calls Julia Ross a laundress. By 1938 the rebuilt pub had her old street number. The 1934 clearance list includes 18. It skips straight from 30 to 26. That gap is where the old Bell fits.',refs:['oldBell','nextGreen','laneWorks','rebuiltBell','fishShop','newYard']},
@@ -3362,22 +3373,22 @@ const chapters=[
  {id:'corner',name:'Behind the pub',title:'Look past <i>the pub</i>',when:'Thames Street, Greenwich',photos:['corner'],
   visit:['See the corner on Street View',51.482358,-.014673,137,8,92],
   copy:['The white sign under the pub window on the right says Norway Street. Look up either side of the pub and you can see the flats behind it. That’s Ballard House.',
-  'In 1939 Pauline’s mum, Maud, was living at number 61. For a while I thought I’d got the number wrong. A list from the council only went up to 46.',
+  'In 1939 Pauline’s mum, Maud Cheeseman, was living at number 61. For a while I thought I’d got the number wrong. A list from the council only went up to 46.',
   'Then I found Ballard House on an old map. I had to turn it upside down to read the tiny figures at the top. They say “1 to 68”.'],
   captions:['The Thames on the corner of Norway Street. It used to be the Rose and Crown.'],
   note:'The old Ordnance Survey map was made after the war. The next three flats in the register were 62, 63 and 64. The council’s 2025 list was for building work. I don’t know why the numbers differ.',refs:['roseCorner','ballardPlan','ballardStreets','ballard','monk','flatNumbers','meridianEstate']},
 
  {id:'ballard',name:'The two Mauds at number 61',title:'Who else lived <i>at number 61?</i>',when:'Greenwich, September 1939',photos:['estate'],
-  copy:['There’s washing out on the balcony in this photograph. The flats on the Meridian Estate were still quite new when Maud, Thomas and Harry were living there.',
+  copy:['There’s washing out on the balcony in this photograph. The flats on the Meridian Estate were still quite new when three of the Cheesemans lived at 61 Ballard House. They were Maud, Pauline’s mum, and her brothers Thomas and Harry.',
   'Thomas was a newsagent and did a paper round himself. Harry worked as a valet in a hotel.',
-  'I nearly passed over the two names above Thomas. They were William and Maud Monk.',
-  'When Pauline’s mum was six, a Maud E Cheeseman married William G Monk in Greenwich. That was in 1926. I think the two Mauds were living together again, Maud Emily the mother and Maud Edith her daughter.'],
+  'I nearly passed over the two names above Thomas in the 1939 Register. They were William and Maud Monk.',
+  'In 1926, when Pauline’s mum was six, a Maud E Cheeseman married William G Monk in Greenwich. I think there were two Mauds at number 61, Maud Emily the mother and Maud Edith her daughter.'],
   captions:['The Meridian Estate, Greenwich, in 2006. I don’t know which balcony was theirs.'],
   note:'The 1939 Register gives both women the middle initial E. The 1907 wedding names the bride Maud Emily Caroline Brown. The voters’ list gives the older woman as Maud Emily Monk. The younger woman’s death entry says Maud Edith. The older Maud’s age is about a year out against the census. The register gives no relationships.',refs:['monk','ballard','wedding07','monkWed','roll51','height21','medith','meridianEstate','flatNumbers']},
 
  {id:'phone',name:'Maud at nineteen',title:'Dialling <i>a nought</i>',when:'Greenwich, 1939',draw:'dialPhone',
   copy:['The slowest number to dial on an old telephone was a nought. You took your finger nearly all the way round to the stop. Then you had to wait for the dial to wind itself all the way back.',
-  'A spring inside the telephone pulled it back. At nineteen Maud had a job setting the tension on telephone mechanisms. I wonder if she worked on those springs.',
+  'A spring inside the telephone pulled it back. At nineteen Pauline’s mum, Maud, had a job setting the tension on telephone mechanisms. I wonder if she worked on those springs.',
   'Someone came back to that line in the register later and wrote her married name, Marshall, in blue ink above Cheeseman.'],
   alt:'A black telephone with a round dial. The dial turns to the stop and winds back.',plate:'A telephone of the 1930s',
   note:'Beside Maud’s name the clerk wrote “Mechanism Tension” and “Telephone”. The last word looks like Siemens. I don’t know which part she worked on. The drawings in the Siemens booklet show how a dial spring worked.',refs:['ballard','dial','dial29','medith','probate']},
@@ -3385,12 +3396,12 @@ const chapters=[
  {id:'works',name:'A telephone from Woolwich',title:'“Listen <i>before calling”</i>',when:'Woolwich, 1929',photos:['neophone'],
   copy:['There were instructions on the paper circle in the middle of the dial. “Listen before calling. Pull dial round to stop & let go.”',
   'Siemens Brothers made these telephones at Woolwich. In a photograph of the works in 1931 you can see women putting telephones together.',
-  'Maud was eleven when the photograph was taken. Eight years later, at the end of the line about her job, there’s a word I think says Siemens.'],
+  'Pauline’s mum was eleven when the photograph was taken. Eight years later Maud Cheeseman was working on telephone mechanisms herself. Beside her job in the 1939 Register there’s a word I think says Siemens.'],
   captions:['The Science Museum’s Siemens Neophone. The line at the bottom was for your own number.'],
   note:'The 1939 Register gives Maud’s work on telephone mechanisms. The handwriting is difficult to read and I can’t be sure who employed her. The telephone in the museum dates from ten years earlier.',refs:['ballard','dial29','siemens','works']},
 
  {id:'dial',name:'GREenwich 4311',title:'<i>GRE</i>enwich 4311',when:'Greenwich High Road, 1953',draw:'exchangeDial',
-  copy:['The handbook the council gave its tenants in 1953 has a phone number for the housing office at the old Town Hall. James Cheeseman, Maud’s dad, had given that building as his place of work back in 1921.',
+  copy:['In 1921 Pauline’s grandad James Cheeseman gave the old Town Hall as his work address. Thirty-two years later I found the phone number for the housing office there in a handbook the council gave its tenants.',
   'The number was GREenwich 4311.',
   'You put your finger in the G, pulled it round to the stop and let go. After the R and the E you’d dialled 473. Then came the 4311.',
   'M and N had the six to themselves. The O was all the way round with the nought.'],
@@ -3398,35 +3409,35 @@ const chapters=[
   note:'The handbook gives GREenwich 4311–3. I’ve used the first number. James Cheeseman gave the Town Hall as his work address in 1921. By 1953 the housing office was in the old building. I don’t know if the family ever rang it.',refs:['housingNumber','bigLetters','dialLetters','dialSpeed','height21','hallNow']},
 
  {id:'cake',name:'Maud turns twenty-one',title:'Four eggs <i>on the scales</i>',when:'Saturday 15 March 1941',draw:'kitchenScales',photos:['sandwich'],
-  copy:['Maud turned twenty-one on 15 March 1941, with sugar on the ration.',
+  copy:['Pauline’s mum, Maud Cheeseman, turned twenty-one on 15 March 1941, with sugar on the ration.',
   'For Mrs Beeton’s Victoria sandwich you could leave the weights in the drawer. Put four eggs in one pan and tip sugar into the other until the two come level.',
   'If the eggs weighed two ounces apiece, there went a week’s sugar for one person. You’d still have to find half a pound of butter.',
-  'In 1950 the Ministry of Food brought out a red book of recipes. They’d got the cake down to two eggs and four ounces of sugar, with the jam still in the middle.'],
+  'In 1950 the Ministry of Food brought out a little red book of recipes. They’d got the cake down to two eggs and four ounces of sugar, with the jam still in the middle.'],
   alt:'A pair of kitchen scales with four eggs in the left pan and four ounces of sugar in the right.',plate:'The four eggs in this drawing weigh two ounces each.',
   captions:['Mrs Beeton’s recipe, printed in 1861.'],
   note:'The date is Maud’s twenty-first birthday. The ration comes from a reply in Parliament eighteen days earlier. I’ve put two published recipes side by side. I don’t know whether Maud had a birthday cake or which recipes she used.',refs:['ballard','medith','ration','beeton','fingers','cakes']},
 
  {id:'call',name:'A call to Greenwich',title:'A call <i>to Greenwich</i>',when:'Wednesday 19 March 1941',photos:['alfege'],
-  copy:['Four nights after Maud’s twenty-first birthday, a bomb fell in Greenwich Park. You could hear the windows go over the telephone.',
+  copy:['When a bomb fell in Greenwich Park on 19 March 1941, you could hear the windows go over the telephone.',
   'George Orwell was on the line to his wife Eileen. She was in a house across the road from the park. He heard a tinkle and asked what it was.',
   '“Only the windows falling in.”',
-  'Down the hill, the roof of St Alfege was on fire. You can pick out the church on the old map, just across the recreation ground from Lamb Lane, where Maud grew up.',
+  'Down the hill, the roof of St Alfege was on fire. You can pick out the church on the old map, just across the recreation ground from Lamb Lane. Pauline’s mum, Maud, grew up there. She’d turned twenty-one four days earlier.',
   'Orwell had been down in the crypt a fortnight or so earlier. They’d fitted wooden bunks between the vaults. On the night of the fire, even with water coming through from above, people stayed put until the wardens made them leave.'],
   captions:['St Alfege in 2015. While the church was being rebuilt, the congregation met under the gallery on the right.'],
   earlier:[['ruin','1941'],['restored','1953']],
   note:'Eileen’s reply comes from George Orwell’s diary. He wrote about the phone call and the fire the next day. I don’t know where Maud or George Marshall spent that night, or which building they married in that spring.',refs:['glass','crypt','incendiaries','ruin','restored','ballard','medith','height21','wed41']},
 
  {id:'greenwich',name:'George and Maud’s wedding',title:'George <i>and Maud</i>',when:'Greenwich, spring 1941',draw:'meridian',
-  copy:['Maud had just turned twenty-one when she married George Edward Marshall in Greenwich. George was twenty-four. Patricia came along the following year and Pauline the year after that.',
+  copy:['George Edward Marshall was twenty-four when he married Maud Cheeseman in Greenwich. Maud was twenty-one. A year later they had a little girl, Patricia. Her sister Pauline came along the year after that.',
   'Before the war you could set your watch in Greenwich just by looking up the hill. When the big red ball on the Observatory roof dropped, it was one o’clock.',
   'It stayed put all through the war. By the time they got it going again, George and Maud had been married ten years.'],
   alt:'The red Greenwich Time Ball at rest on the roof of Flamsteed House.',plate:'The Royal Observatory at Greenwich',
   note:'George and Maud married between April and June 1941. The Observatory stopped the signal when war broke out. It started again on 3 May 1951 for the Festival of Britain, at noon for a while.',refs:['wed41','maud','gmBirth','gmParents','ballard','medith','signals','wartime','festival','family']},
 
  {id:'whatton',name:'Why Loughborough?',title:'A long way <i>from Greenwich</i>',when:'The Marshall sisters, 1942–43',photos:['whatton'],
-  copy:['Patricia and Pauline have their feet tangled up together in that photograph. In the birth index the two girls are a hundred miles apart.',
-  'Patricia’s birth was registered in Loughborough, Pauline’s in Greenwich. What makes me think I’ve found the right Patricia is the name Cheeseman in the column for her mother’s maiden name.',
-  'Mrs Braisted, a London mother, described going to Leicestershire to have her baby during the war. She’d been to a clinic in Woolwich, then travelled up by train with a party of expectant mothers. In the village hall, over tea, she met the people she’d be staying with.',
+  copy:['In the family portrait Pauline and her big sister Patricia have their feet tangled up together. In the birth index the two girls are a hundred miles apart.',
+  'Patricia’s birth was registered in Loughborough, Pauline’s in Greenwich. What makes me think I’ve found the right Patricia is the name Cheeseman in the column for her mother’s maiden name. Their mum was Maud Cheeseman.',
+  'One London mother, Mrs Braisted, described going to Leicestershire to have her baby during the war. She’d been to a clinic in Woolwich, then travelled up by train with a party of expectant mothers. In the village hall, over tea, she met the people she’d be staying with.',
   'When she went into labour, the Women’s Voluntary Service took her to Whatton House. It was a maternity hospital in the Loughborough district.',
   'The birth index gives the whole district. I can’t tell from it where Maud had Patricia.'],
   captions:['Whatton House in 2007. It took in mothers from London during the war.'],
@@ -3434,9 +3445,9 @@ const chapters=[
 
  {id:'hughes',name:'A flat in Deptford',title:'Number 8, <i>Hughes House</i>',when:'Deptford, 1945',photos:['hughes'],
   visit:['Look from Benbow Street',51.48330,-.023495,33,10,94],
-  copy:['The index to the 1945 voters’ list puts a Maud E Marshall at 8 Grove Street.',
+  copy:['I wondered where Pauline and her big sister Patricia lived at the end of the war. Looking for their mum in the index to the 1945 voters’ list, I found a Maud E Marshall at 8 Grove Street.',
   'On the page itself, Grove Street finishes several lines above her name. In between there’s a new heading, Hughes House.',
-  'I can’t be sure this was Pauline’s mum. I looked for George on the line below hers, but the list goes straight on to number 9.',
+  'I looked for her husband George on the line below, but the list goes straight on to number 9. I can’t be sure this was Pauline’s mum.',
   'The flats with the red washing are in the newer wing. Numbers 1 to 20 are round the corner in Benbow Street, so number 8 is out of the picture.'],
   draw:'hughesPlan',plate:'Number 8 was somewhere in the little L.',
   alt:'A sketch of Hughes House. Steve looked across the lawn towards flats 21 to 44. The older L-shaped block, marked 1 to 20, turns the corner into Benbow Street.',
@@ -3444,22 +3455,23 @@ const chapters=[
   note:'Only one voter appears at number 8. I don’t know who else lived there or whether this was Pauline’s mum. The two plans tell us which flats to look at. Neither shows the door to number 8.',refs:['houses','oldHughes','newHughes','twoWings','blocks','field','family']},
 
  {id:'violet',name:'Great-aunt Violet',title:'There’s <i>Violet</i>',when:'Ballard House, 1951',draw:'ballardRoll',
-  copy:['Dad remembered a Great-aunt Violet. In the 1951 list of people who could vote, I found her on the left-hand page, above the Wards at number 62.',
-  'At number 61, four people called Monk are listed in full. The second name is Maud Emily, very likely Pauline’s granny. Above her is William George and below her, George Edwin and Violet Lilian.',
+  copy:['My dad remembered a Great-aunt Violet. I think I’ve found her in the flat where Pauline’s mum, Maud Edith, lived before she married. Look just above the Wards at number 62 on the 1951 voters’ list.',
+  'At 61 Ballard House there are four people called Monk. The second is Maud Emily, very likely Pauline’s granny. Above her is William George and below her, George Edwin and Violet Lilian.',
   'Violet married Leonard in 1953. The following year there were five names against the flat, with Leonard’s just above hers.',
-  'It looks very much as though George was Maud Edith’s half-brother and Violet her half-sister. George was about seven years younger than Maud, and Violet about ten.'],
+  'I think George Edwin and Violet were younger children of Maud Emily. That would make them Maud Edith’s half-brother and half-sister. George was about seven years younger than Maud Edith, and Violet about ten.'],
   plate:'The four names at number 61, from the Greenwich voters’ list',
   alt:'A sketch of a page headed Ballard House with the four entries for number 61. A pencil line runs beneath Violet Lilian.',
   note:'The two voters’ lists put the family at the same address as Maud Edith in 1939. The marriage entries explain the changes of surname. All three birth entries give Brown as the mother’s maiden name. I’d need the birth certificates to be certain they shared a mother. The drawing uses first and middle names only.',refs:['roll51','violet','roll54','violetWed','monkWed','monk','ballard','maud20','youngerTwo']},
 
  {id:'eight',part:'David and Pauline',name:'The sixth child',title:'Sixth in <i>the family</i>',when:'Lee and Greenwich, 1921',draw:'doubleReturn',
-  copy:['On a Sunday in June the two fathers made a list of everyone at home. Each put himself first, his wife second and the children in order of age. Both Victor Bell and Maud Cheeseman had five older brothers and sisters in the house.',
-  'Lay the two sheets side by side and there they are, level with one another on the eighth line. David’s dad had turned six the day before. Pauline’s mum was a year and three months old.'],
+  copy:['In Lee on 19 June 1921, John Sidney Bell put himself first on the census form, his wife second and the children in order of age. In Greenwich, James Cheeseman did exactly the same.',
+  'Lay the two sheets side by side. On the eighth line in Lee is David’s dad, Victor Bell. Level with him in Greenwich is Pauline’s mum, Maud Cheeseman. Both had five older brothers and sisters at home. Victor had turned six the day before. Maud was a year and three months old.'],
   plate:'Victor in Lee and Maud in Greenwich',alt:'Two drawings of census forms side by side. On the eighth line are Victor Bell and Maud Cheeseman.',
   note:'John Sidney Bell signed for his family in Lee and James A Cheeseman for his in Greenwich. The drawings give just the first names, in the order each father used.',refs:['home21','height21','time','wool39','ballard','family']},
 
  {id:'letter',name:'David and Pauline',title:'David <i>and Pauline</i>',when:'Lewisham, 1964',draw:'letter',
-  copy:['In the spring of 1964, forty-three years after that Sunday in June, David and Pauline got married in Lewisham.'],
+  copy:['In 1921 Victor Bell was six and living in Lee. Across in Greenwich, Maud Cheeseman was still a baby.',
+  'Forty-three years later, in the spring of 1964, Victor’s son David married Maud’s daughter Pauline in Lewisham.'],
   alt:'An open envelope, a pencil and a card addressed to David and Pauline.',plate:'For David and Pauline',
   note:'The family gave us the names of David’s and Pauline’s parents. The wedding appears in the Lewisham marriage index for the spring of 1964.',refs:['family','wed35','wed41']}
 ]
@@ -3476,7 +3488,7 @@ const people=[
  ['Mary Meadus','Mary’s mother','I’ve found three daughters of Mary and John at the Curragh. Amy was born in 1873, Mary in 1879 and Ellen Louisa in 1880.','camp'],
  ['John Bell','John Sidney’s father','John was an ironmonger. I think I’ve found him at number 94, two doors from the Essex Arms, with his wife Eliza Ann and their sons Arthur and Sidney.','iron'],
  ['Ellen Louisa Mansfield','Mary’s younger sister','Ellen was born at the Curragh on 31 August 1880. She and Mary were at the same address again in 1939.','sisters'],
- ['Walter Bell','Victor’s brother','Walter Sidney John was the eldest of the seven. He was earning his living as an electrical engineer by eighteen.','bus'],
+ ['Walter Bell','Victor’s brother','David’s uncle Walter Sidney John Bell was the eldest of John and Mary’s seven children. He was earning his living as an electrical engineer by eighteen.','bus'],
  ['Stanley Bell','Victor’s brother','Stanley Charles was six when the Bells lived at the cycle shop. At sixteen he worked as a stockbroker’s clerk.','bus'],
  ['Olive Bell','Victor’s sister','Olive Mary was the only girl among the four children in Royal Parade. At fifteen she was still at school.','workshop'],
  ['Harold Bell','Victor’s brother','Harold Edward was the youngest child at the cycle shop in 1911. Then came Richard, Victor and Doris.','seven'],
@@ -3500,7 +3512,7 @@ const people=[
  ['Lavinia Bell','Probably John Sidney’s sister','Lavinia was nineteen in 1871. Three years later the directory lists her with Emily at number 95. By 1878 it calls them linen drapers.','iron'],
  ['Emily Bell','Probably John Sidney’s sister','Emily was fourteen at home in 1871. In 1874 the directory puts her next door to her father with Lavinia. The 1878 listing gives their trade. They sold linen.','iron'],
  ['Arthur Bell','Probably John Sidney’s brother','Arthur and Sidney were still at home in 1891. An Arthur Bell signed the register at John’s wedding ten years later. It may have been the same man.','iron'],
- ['Violet Lilian','Probably Maud’s half-sister','Dad remembered a Great-aunt Violet. In 1951 she was living with Maud Emily, William and George at 61 Ballard House. She married Leonard two years later.','violet'],
+ ['Violet Lilian','Probably Maud’s half-sister','My dad remembered a Great-aunt Violet. I think she was Violet Lilian Monk, who lived at 61 Ballard House with Maud Emily, William and George in 1951. Violet married Leonard two years later.','violet'],
  ['William George Monk','Probably Maud Emily’s second husband','William married Maud E Cheeseman in Greenwich in 1926. By 1939 they were sharing number 61 with Thomas, Harry and the younger Maud.','ballard'],
  ['George Edwin','Probably Maud’s half-brother','He’s the George just above Violet on the voters’ list. They were both at number 61 in 1951 and again in 1954. This George was about ten years younger than Pauline’s dad, George Marshall.','violet'],
  ['Charles William Cheeseman','Maud’s brother','Charles was born on 6 May 1914. He and two of his younger siblings, Harry and Maud, were baptised at St Peter’s, all from 42 Lamb Lane. A Greenwich death entry for a boy of seven in 1921 probably belongs to him.','charles']
@@ -3509,17 +3521,17 @@ const people=[
 // A date, a destination and the line shared by the album and the printed book.
 // A chapter can include a much earlier memory than its heading suggests.
 const chronology=[
- [1873,'amy','d','Amy is born at the Curragh. Her dad, John Mansfield, is a corporal.'],
- [1879,'camp','d','Mary is born at the same army camp. By now her dad is a sergeant.'],
- [1888,'creditors','d','John Bell and Co. goes bankrupt in Canning Town.'],
+ [1873,'amy','d','Amy Mansfield, elder sister of David’s granny Mary, is born at the Curragh.'],
+ [1879,'camp','d','Mary Mansfield is born at the Curragh. Her dad John is a sergeant.'],
+ [1888,'creditors','d','John Bell the ironmonger goes bankrupt in Canning Town.'],
  [1899,'garden','p','George Arkell admires the dahlias in Lamb Lane.'],
- [1901,'plumstead','d','John Bell and Mary Mansfield marry on a Monday in Plumstead.'],
- [1906,'ardgowan','d','John has two addresses, one in Blackheath and one in Catford.'],
- [1911,'workshop','d','It’s census night. John counts four rooms and leaves out the shop.'],
- [1911,'watergate','p','In Deptford James counts seven people, the youngest only three months old.'],
- [1915,'waterloo','d','Victor arrives on the hundredth anniversary of Waterloo.'],
- [1916,'doris','d','Doris, who will marry Victor, is born on the second of January.'],
- [1916,'greenwich','p','George Edward Marshall’s birth is registered in Greenwich.'],
+ [1901,'plumstead','d','David’s grandparents, John Sidney Bell and Mary Mansfield, marry in Plumstead.'],
+ [1906,'ardgowan','d','John Sidney Bell lists cycle repairs in Catford as well as his Blackheath shop.'],
+ [1911,'workshop','d','John Bell counts four rooms for six people at the cycle shop.'],
+ [1911,'watergate','p','In Deptford Pauline’s grandad James Cheeseman counts seven people.'],
+ [1915,'waterloo','d','David’s dad Victor Bell arrives on the centenary of Waterloo.'],
+ [1916,'doris','d','David’s mum Doris Pring is born on the second of January.'],
+ [1916,'greenwich','p','The birth of Pauline’s dad, George Edward Marshall, is registered in Greenwich.'],
  [1920,'charles','p','Pauline’s mum is baptised Edith Maud. Later she’s known as Maud Edith.'],
  [1921,'eight','both','Victor and Maud each take the eighth line on their family’s census form.'],
  [1935,'doris','d','Victor marries Doris Pring. Both are nineteen.'],
@@ -3527,8 +3539,8 @@ const chronology=[
  [1939,'phone','p','Maud is working on telephones. She lives at 61 Ballard House.'],
  [1941,'call','p','Four nights after Maud turns twenty-one, the roof of St Alfege catches fire.'],
  [1941,'greenwich','p','In the spring George Marshall and Maud Cheeseman marry in Greenwich.'],
- [1942,'whatton','p','Patricia’s name appears in the birth index for Loughborough.'],
- [1943,'portrait','p','Pauline joins her big sister. Her birth is registered in Greenwich.'],
+ [1942,'whatton','p','The birth index for Loughborough lists a Patricia, probably Pauline’s sister.'],
+ [1943,'portrait','p','Pauline joins her big sister Patricia. Her birth is registered in Greenwich.'],
  [1953,'dial','p','To ring the housing office in the old Town Hall you can dial GREenwich 4311.'],
  [1964,'letter','both','David and Pauline marry in Lewisham.']
 ]
@@ -4878,12 +4890,15 @@ const kinRoutes={
  bell:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[10,'John’s dad']],
  mary:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[8,'Mary’s dad']],
  first:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[1,'Victor’s mum','pair']],
+ walter:[[6,''],[2,'His dad'],[12,'Victor’s brother','side'],[0,'Their dad'],[1,'Their mum','pair']],
+ meadow:[[6,''],[2,'His dad'],[3,'His mum','pair'],[0,'Victor’s dad'],[1,'Victor’s mum','pair']],
  amy:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[30,'Mary’s sister','side']],
  ellen:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[11,'Mary’s sister','side']],
  lee:[[6,''],[3,'His mum'],[2,'His dad','pair']],
  doris:[[6,''],[3,'His mum'],[2,'His dad','pair'],[17,'Victor’s sister','side']],
- brother:[[7,''],[5,'Her mum'],[18,'Maud’s dad'],[39,'His son','side']],
+ brother:[[7,''],[5,'Her mum'],[18,'Maud’s dad'],[39,'Maud’s brother','side']],
  cheese:[[7,''],[5,'Her mum'],[18,'Maud’s dad']],
+ parents:[[7,''],[5,'Her mum'],[18,'Maud’s dad'],[19,'Maud’s mum','pair']],
  mauds:[[7,''],[5,'Her mum'],[19,'Maud’s mum'],[36,'Daughter?','side']],
  home:[[7,''],[5,'Her mum'],[4,'Her dad','pair']],
  girls:[[7,''],[5,'Her mum'],[4,'Her dad','pair'],[29,'Her sister','side']],
@@ -4891,21 +4906,21 @@ const kinRoutes={
  census:[[6,''],[2,'His dad'],[7,'', 'new'],[5,'Her mum']]
 }
 const kinChapters={
- bell:'parade frontage ardgowan iron ninetyfour creditors waterloo seven bus busphoto',
- first:'workshop plumstead avenue walk meadow',mary:'forty windows',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
- brother:'charles',cheese:'watergate lane garden hall bellstreet twobells corner phone works call',mauds:'lamb ballard violet',
- home:'greenwich hughes cake dial',girls:'portrait whatton',both:'letter',census:'eight'
+ bell:'iron ninetyfour creditors',walter:'workshop bus',meadow:'meadow',
+ first:'parade frontage ardgowan plumstead avenue walk waterloo seven busphoto windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
+ brother:'charles',parents:'watergate',cheese:'lane garden hall bellstreet twobells corner phone works call dial',mauds:'lamb ballard violet',
+ home:'greenwich hughes cake',girls:'portrait whatton',both:'letter',census:'eight'
 }
 const kinFor=Object.fromEntries(Object.entries(kinChapters).flatMap(([k,s])=>s.split(' ').map(ch=>[ch,k])))
-const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',17:'Doris',18:'James',19:'Maud Emily',29:'Patricia',30:'Amy',36:'Violet',39:'Charles'}
-const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],greenwich:[4,5],hughes:[4,5],portrait:[7,29],whatton:[7,29],eight:[2,5],letter:[6,7]}
+const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',12:'Walter',17:'Doris',18:'James',19:'Maud Emily',29:'Patricia',30:'Amy',36:'Violet',39:'Charles'}
+const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],meadow:[2,3],greenwich:[4,5],hughes:[4,5],portrait:[7,29],whatton:[7,29],eight:[2,5],letter:[6,7]}
 // Paragraph numbers are one-based. Leave the line in place as the emphasis
 // shifts. The initial chapter selection also works before fonts have loaded.
 const kinPassages={
- creditors:[[4,0]],charles:[[3,5],[4,39]],workshop:[[2,0,1]],iron:[[2,0]],camp:[[2,11]],hut:[[4,1,11]],
+ creditors:[[4,0]],charles:[[3,5],[4,39]],workshop:[[2,0,1],[3,12],[4,2]],bus:[[2,12]],iron:[[3,0]],camp:[[2,11]],hut:[[4,1,11]],
  quaggy:[[2,2],[4,3]],doris:[[2,3]],meadow:[[3,0,1]],
  portrait:[[2,4,5],[3,5]],lamb:[[4,36]],ballard:[[3,19],[4,19,5]],
- dial:[[4,7]],cake:[[4,7]],whatton:[[2,29],[5,5]],
+ watergate:[[2,18,19]],whatton:[[2,29],[5,5]],
  hughes:[[3,7],[4,5]],violet:[[2,19],[3,36],[4,36,5]]
 }
 function linePerson(id){
@@ -4938,12 +4953,14 @@ function followFamily(id,mark){
    familyLine.dataset.route=route
    familyLine.innerHTML=kinRoutes[route].map(([i,label,kind='parent'])=>{
      let name=kinNames[i],full=people[i][0]
-     if(i===5&&route==='mauds'){name='Maud Edith';full=name+' Cheeseman'}
+     if(i===5&&(route==='mauds'||route==='parents')){name='Maud Edith';full=name+' Cheeseman'}
      if(route==='doris')name=i===3?'Doris P.':i===17?'Doris B.':name
      const surname=full.startsWith(name)?full.slice(name.length).trim():full.split(' ').at(-1)
-     const caption=i===36?'<span>Likely daughter</span><em>Daughter?</em>':i===29?'<span>Pauline’s sister</span><em>Her sister</em>':label
-     const relation=i===29?'Pauline’s sister':i===17?'Victor’s sister':i===36?'Probably Maud Emily’s daughter':label
-     return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+name+'</b><span>'+surname+'</span></button>'
+     const display=i===0&&kinRoutes[route].length>4?'John<span> Sidney</span>':name
+     const short={12:'His brother',29:'Her sister',36:'Daughter?',39:'His son'}[i]
+     const relation=i===29?'Pauline’s sister':i===36?'Probably Maud Emily’s daughter':label
+     const caption=short?'<span>'+(i===36?'Likely daughter':relation)+'</span><em>'+short+'</em>':label
+     return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+display+'</b><span>'+surname+'</span></button>'
    }).join('')
    if(previous!==undefined)(familyLine.querySelector('[data-kin="'+previous+'"]')||familyLine.firstElementChild).focus({preventScroll:true})
  }
@@ -4976,7 +4993,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,39,24,5]
-const familyFocus={creditors:10,ninetyfour:10,watergate:18,charles:39,violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={creditors:10,ninetyfour:10,watergate:18,charles:39,violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:18,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:12,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -5402,13 +5419,13 @@ function dividendFor(pounds){
 }
 function cheesemanPanel(){
  const child=(n,name,year)=>'<li><button data-person="'+n+'"><span>'+name+'</span><small>'+year+'</small>'+icon('arrow',16)+'</button></li>'
- return '<h3>James Alexander Cheeseman and Maud Emily Caroline Brown</h3><p>They married in Deptford in 1907. I can place seven children with them. Six were at home on census night in 1921.</p>'+
+ return '<h3>James Alexander Cheeseman and Maud Emily Caroline Brown</h3><p>Pauline’s grandparents married in Deptford in 1907. I can place seven children with them. Six were at home on census night in 1921.</p>'+
  '<ol class="birthOrder">'+[
    [20,'Rose Louise (Rosie)','1907'],[21,'Lena Maud','1909'],[22,'James Frederick','1910'],[23,'Thomas William','1912'],
    [39,'Charles William','1914'],[24,'Harry','1916'],[5,'Maud Edith','1920']
  ].map(row=>child(...row)).join('')+'</ol>'+
  '<small>Thomas’s birth was registered early in 1913. His birthday in two later records falls in November 1912. Charles is the one missing from the 1921 form. At her baptism Maud Edith was entered as Edith Maud.</small>'+
- '<h3>William George Monk and Maud Emily</h3><p>I think Maud’s mother married William in 1926. These two younger Monks are very likely Maud’s half-brother and half-sister.</p>'+
+ '<h3>William George Monk and Maud Emily</h3><p>I think Maud Emily married William in 1926. These two younger Monks were probably Maud Edith’s half-brother and half-sister.</p>'+
  '<ol class="birthOrder">'+child(38,'George Edwin','c. 1927')+child(36,'Violet Lilian','c. 1930')+'</ol>'+
  '<small>The birth indexes give Brown for the mother’s maiden name. All four Monks appear at the same address on the 1951 voters’ list. The list doesn’t give relationships.</small>'+
  '<button class="secondary" data-records="charles">The Lamb Lane baptisms</button><button class="secondary" data-records="violet">The two younger Monks</button>'+show('compare','The two households in 1921','secondary','list')
@@ -5429,7 +5446,7 @@ function comparisonPanel(){
    const age=months?years+(years===1?' yr ':' yrs ')+months+(months===1?' mth':' mths'):censusAge(row)
    return '<td><button data-person="'+n+'" aria-label="'+people[n][0]+', '+censusAge(row)+', '+people[n][1]+'"><span>'+censusName(n)+'<span class="age">'+age+'</span></span>'+icon('arrow',14)+'</button></td>'
  }
- return '<h3>Sunday 19 June 1921</h3><p>Each father signed at the foot of his own sheet. The numbers show the order in which the names appear.</p>'+
+ return '<h3>Sunday 19 June 1921</h3><p>David’s dad, Victor Bell, and Pauline’s mum, Maud Cheeseman, both appear on line eight. Their fathers signed at the foot of each sheet.</p>'+
  '<table class="clues compare"><caption>Lee and Greenwich</caption><thead><tr><th scope="col">Line</th><th scope="col">Bell</th><th scope="col">Cheeseman</th></tr></thead><tbody>'+
  left.map((n,i)=>'<tr'+(i===7?' class="chosen"':'')+'><th scope="row">'+(i+1)+'</th>'+cell(n)+cell(right[i])+'</tr>').join('')+
  '</tbody></table><small>Choose a name to find out more. James’s wife and daughter were both called Maud. I’ve kept the ages as written. Mary was 42. The later birthdays for Thomas and Harry would make them 8 years 7 months and 4 years 7 months.</small>'+
@@ -5437,7 +5454,7 @@ function comparisonPanel(){
 }
 function householdPanel(){
  const years=[[8,18],[6,16],[4,15],[3,13],[null,8],[null,6],[null,3]]
- return '<h3>From four children to seven</h3><p>Walter was eight when his family lived at the cycle shop. Ten years later he was the eldest of seven.</p>'+
+ return '<h3>From four children to seven</h3><p>David’s uncle Walter was eight when the Bells lived at the cycle shop in Blackheath. Ten years later he was the eldest of seven.</p>'+
  '<table class="clues"><caption>Ages in whole years</caption><thead><tr><th>Child</th><th>1911</th><th>1921</th></tr></thead><tbody>'+
  bellChildren.map((n,i)=>'<tr'+(n===2?' class="chosen"':'')+'><th scope="row"><button data-person="'+n+'">'+people[n][0].split(' ')[0]+icon('arrow',15)+'</button></th><td>'+(years[i][0]??'–')+'</td><td>'+years[i][1]+'</td></tr>').join('')+
  '</tbody></table><small>Olive was four in April 1911. By the time of the next census, in June 1921, she’d already had her fifteenth birthday.</small>'+
@@ -5447,7 +5464,7 @@ function householdPanel(){
 function sizeChoice(){
  const pair=(name,one,two,state)=>'<div class="paraRow">'+[one,two].map((value,i)=>'<button data-setting="'+name+'" data-val="'+i+'" aria-pressed="'+(Boolean(i)===state)+'">'+value+'</button>').join('')+'</div>'
  return '<h3>Text size</h3>'+pair('size','Regular','Large',large)+
- '<p>If you were sending Walter Bell a birthday card in 1911, you could have addressed it care of the cycle shop.</p><h4>Pencil drawings</h4>'+
+ '<p>'+chapters[indexOf('workshop')].copy[0]+'</p><h4>Pencil drawings</h4>'+
  pair('motion','Still','Animated',motion)+'<p class="muted">Choose Still to stop the drawings moving.</p>'+
  '<button class="solid" data-close>Back to the album</button>'
 }
