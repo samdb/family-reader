@@ -10,6 +10,8 @@ This is a public reading copy. The site has no analytics or sign-in. External ma
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.
 * [Pauline’s family](https://bellfamilyhistory.co.uk/#pauline) starts with George and Maud and their two girls.
+* [Bell Cottage](https://bellfamilyhistory.co.uk/#bellstreet) compares two hand-drawn plans of Greenwich. Select Bell, Lamb, Clive, Sexton or Bardsley to find the name on both.
+* [The two Bells](https://bellfamilyhistory.co.uk/#twobells) can be seen in one [photograph of Haddo Street](https://commons.wikimedia.org/wiki/File:Haddo_Street,_Greenwich_-_geograph.org.uk_-_4703965.jpg) by Chris Whippet. © Chris Whippet, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 * [The little turning](https://bellfamilyhistory.co.uk/#avenue) looks for number 13. The [photograph of Bloomfield Road School](https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg) is © Chris Martyn, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 * [Five hundred yards to church](https://bellfamilyhistory.co.uk/#walk) follows a possible route to St James’s in Plumstead. Choose a number on the sketch to see that part of the walk today. Street layout © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 * [The sixth child](https://bellfamilyhistory.co.uk/#eight) brings the two families together. Choose **Compare the two lists** to see the names and ages on the census forms.

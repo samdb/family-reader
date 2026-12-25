@@ -379,15 +379,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
  #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
  #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -507,6 +507,25 @@ figcaption:empty{display:none}
 @media(max-width:480px){.walkViews{gap:0 14px}.walkName{font-size:calc(14.5px * var(--text));gap:6px}.walkName svg{width:12px}}
 @media(max-width:355px){.walkViews{grid-template-columns:1fr;text-align:left}.walkName{font-size:calc(16px * var(--text))}}
 @media print{.walkTrail,.walkViews,#walkPlay,.walkPin{display:none!important}}
+
+/* Two pencil sheets share the same orientation, including on a small screen. */
+#chapter-bellstreet .lanePlans{width:100%;max-width:490px}
+.laneBoard{display:block;width:100%;position:relative;line-height:0;cursor:zoom-in}
+.laneBoard canvas{mask-image:none}
+.laneBoard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.laneBoard path{stroke-width:1.6px;vector-effect:non-scaling-stroke;fill:none;stroke:#993f26;opacity:.91;stroke-dasharray:100;stroke-linecap:round}
+.lanePanel h3,.matchNames span{color:var(--warm);font:600 calc(14px * var(--text))/1.35 var(--sans);letter-spacing:.075em;text-transform:uppercase}
+.lanePanel h3{margin:0 0 7px}
+.matchNames{margin:5px auto 19px;padding:13px 0 9px;border-block:1px solid var(--rule)}
+.matchNames div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
+.matchNames button{padding:0 10px;min-height:44px;color:var(--red);font:550 calc(16px * var(--text))/1.2 var(--sans);text-decoration:underline;text-decoration-color:#a98575;text-underline-offset:5px}
+.matchNames button[aria-pressed=true]{text-decoration-thickness:2.5px;text-decoration-color:currentColor;font-weight:735}
+.matchNames .matching{display:block;font:italic 450 calc(20px * var(--text))/1.32 var(--serif);letter-spacing:normal;text-transform:none;color:var(--ink)}
+#chapter-twobells h2 i,#chapter-bellstreet h2 i{color:#26574e}
+.signs{display:flex;justify-content:center;flex-wrap:wrap;column-gap:19px;margin-top:4px}
+.signs button{color:var(--red);min-height:44px;font-size:calc(16px * var(--text));text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ad8c7c}
+@media(max-width:440px){.matchNames button{font-size:calc(15px * var(--text));padding-inline:6px}.matchNames div{gap:0}.lanePlans figcaption{max-width:29ch}}
+@media print{.matchNames,.laneBoard svg,.signs{display:none!important}}
 </style>
 </head>
 <body>
@@ -741,7 +760,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","haddo":"media/haddo.jpg?v=38d49ad152"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2543,6 +2562,17 @@ function leeWalk(image){
    '</svg></span>'
 }
 const shelf={
+ oldBell:['The barrow maker and the beer seller','Kelly’s London Suburban Directory · 1896, southern part, p. 210','Read the east side of Haddo Street. Julia Ross was a laundress at 18. George Abbey made barrows at 26. Bell Street came between him and George Green at 28.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:137411/pct:11,61.8,21.4,19.3/670,/0/default.jpg','Read the short column'],
+ nextGreen:['Another Mr Green','Post Office London Directory · 1911, commercial section','By 1911 the name against 28 Haddo Street was John Edward Green. He sold beer too.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:25719/pct:0,31,34,3/845,/0/default.jpg','See number 28'],
+ rebuiltBell:['The Bell moves along the street','Kevan Wilding · The Bell, Greenwich','The pub history gives the old address as 28 Haddo Street and the new one as 18 by 1938. There’s a photograph taken in February 2011.','https://pubwiki.co.uk/LondonPubs/Greenwich/Bell.shtml','Read the pub history'],
+ fishShop:['From pints to fish and chips','CAMRA · South East London branch','The branch records a fish and chip shop and then Paul’s Café in the old pub at 18 Haddo Street.','https://camra.org.uk/pubs/bell-greenwich-158891','See the entry for the Bell'],
+ oldYard:['The streets off Lamb Lane','Ordnance Survey · National Library of Scotland, 1890s','At the top is Lamb Lane. The short street down to Bell Street still has its old name, York Street. Look below Sexton’s Buildings for Mary Ann Place.','https://maps.nls.uk/openlayers/?m=1&id=188&zoom=19&lat=51.480910&lon=-0.013389','See the streets'],
+ oldClive:['The little turnings','Ordnance Survey · National Library of Scotland, 1890s','Bell Street runs across the bottom of this piece of the sheet. Clive Place is just below it, on the left.','https://mapseries-tilesets.s3.amazonaws.com/london_1890s/18/131062/87200.png','See the detail'],
+ oldYork:['From Bell Street to Lamb Lane','Post Office London Directory · 1914, street section, p. 19','By 1914 the little turning called York Street on the older plan was Bardsley Street. George Wells had a chandler’s shop at 7. James Williams had another at 10.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:136878/pct:9,22.7,19,6.4/564,/0/default.jpg','Look up Bardsley Street'],
+ newYard:['Five blocks of flats','Ordnance Survey · National Library of Scotland, after the war','Bardsley House stands opposite the Beehive. Read clockwise from there for Sexton’s, Clive, Bell and Lamb Houses. The Bell pub is just below Bell House in Haddo Street.','https://maps.nls.uk/openlayers/?m=1&id=173&zoom=19&lat=51.48084&lon=-0.013515','See the later map'],
+ clivePlan:['A closer look at the flats','Ordnance Survey · National Library of Scotland, after the war','The map shows the buildings on three sides of the courtyard. The surveyor wrote Sexton’s House. The council gives it as Sexton House.','https://mapseries-tilesets.s3.amazonaws.com/london_1940s/18/131062/87200.png','See the detail'],
+ estateNames:['All five names together','Royal Borough of Greenwich · Lamb Lane Estate, HW13','In the list of housing estates, look for HW13. The council still uses the old name of the lane.','https://greenwich.moderngov.co.uk/documents/s3640/Appendix%20D.pdf#page=7','Read the council list'],
+ bardsleyPhoto:['Bardsley House in 1975','London Picture Archive · View of Creek Road','A gap in the row of buildings along Creek Road gave the photographer a clear view of Bardsley House behind.','https://www.londonpicturearchive.org.uk/view-item?i=64241','See Bardsley House'],
  sandyFirst:['The cottages in the 1890s','Ordnance Survey · National Library of Scotland','Here’s The Avenue before John and Mary married. You can see the two rows of cottages, their back yards and the little passage out at the end.','https://mapseries-tilesets.s3.amazonaws.com/london_1890s/18/131122/87197.png','See The Avenue'],
  sandyYard:['The same turning after the war','Ordnance Survey · National Library of Scotland','Now it says Sandy Hill Avenue. Look for the builder’s yard on the south side. The map doesn’t tell us why the cottages went.','https://mapseries-tilesets.s3.amazonaws.com/london_1940s/18/131122/87197.png','Compare the two rows'],
  sandyPub:['The Avenue Arms','CAMRA · 108 Sandy Hill Road','The pub on the corner closed by 1999. By 2000 the building had been converted into a home.','https://camra.org.uk/pubs/avenue-arms-woolwich-159131','Find the corner'],
@@ -2686,6 +2716,7 @@ const shelf={
 
 // Each picture has a caption, a description, the source and the rights for that particular picture.
 const albumPhotos={
+ haddo:['Haddo Street, Greenwich','The gold bell over the café. A narrow sliver of the building on the far left carries a small blue sign marked Bell House.','© Chris Whippet, Geograph 4703965, 17 October 2015.','https://commons.wikimedia.org/wiki/File:Haddo_Street,_Greenwich_-_geograph.org.uk_-_4703965.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  bloomfield:['Bloomfield Road School','Three brick gables and tall classroom windows above a black iron fence on a sloping street.','© Chris Martyn, Geograph 3968371, 30 June 2006.','https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  ardgowan:['Ardgowan Road, Catford','Two white street signs on the red brick corner house. Further down the street pairs of front doors share a white arch.','© Chris Whippet, Geograph 4625710, 21 August 2015.','https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  alfege:['St Alfege Church, Greenwich','Looking along the aisle towards the altar, with a gallery on each side and gold decoration round the east window.','Photo by DAVID ILIFF, 25 February 2015.','https://commons.wikimedia.org/wiki/File%3ASt_Alfege_Church_2%2C_Greenwich%2C_London%2C_UK_-_Diliff.jpg','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],
@@ -2888,8 +2919,8 @@ const chapters=[
 
  {id:'lamb',name:'Pauline’s mum in Lamb Lane',title:'The baby in <i>Lamb Lane</i>',when:'Greenwich, 1921',draw:'correction',
   copy:['Pauline’s mum, Maud Cheeseman, was the baby of the family. There were eight of them in four rooms at 42 Lamb Lane in Greenwich. She and her mum were both called Maud.',
-  'Her dad, James, got himself in a muddle filling in the census form. He wrote “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside his ten-year-old son James.',
-  'You can still see it under the crossing out. By the time he’d got past Thomas and Harry and come to baby Maud, he needed “Daughter” again.'],
+  'Somebody got into a muddle filling in the census form. It says “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside ten-year-old James.',
+  'You can still see it under the crossing out. Two more boys, Thomas and Harry, and it was back to “Daughter” again for baby Maud.'],
   plate:'A slip of the pen on the Cheesemans’ census form',alt:'On a drawing of the Cheesemans’ census form, someone has crossed out Daughter beside James and written Son underneath.',
   note:'James signed the form. We can’t tell who made the correction. The older Maud was his wife. Their daughter Maud Edith was born on 15 March 1920.',refs:['height21','lamb','maud20','ballard','medith']},
 
@@ -2915,6 +2946,22 @@ const chapters=[
   copy:['Of the eight people living at number 42, seven were born in Greenwich. James was the odd one out, a Peckham boy.',
   'James worked for the council as a builder’s labourer. He gave the Town Hall as his place of work. The tall clock tower that most of us know was still eighteen years away. In James’s day the clock sat just under a dome.'],
   note:'The old Town Hall is now West Greenwich House at 141 Greenwich High Road. James gave the council’s address. His work could have taken him to building sites anywhere in the borough.',refs:['height21','oldHall','hallNow','lamb']},
+
+ {id:'bellstreet',name:'Bell Cottage',title:'Bell <i>Cottage</i>',when:'Greenwich, 1934',draw:'oldLane',
+  copy:['I was looking for Maud’s house on the council’s list of houses to come down. There was Lamb Lane and, just underneath, a very tempting 42.',
+  'Go back to the start of the line, though, and you’re in Haddo Street.',
+  'A little further down the page there’s a row of numbers for Bell Street. They run from 1 to 20 and then, almost as an afterthought, “and Bell Cottage”.',
+  'By the end of 1938 there were five blocks of flats here. You can pick out the old names on the new map. Clive Place has gone, but there’s Clive House, just round the corner from Bell House.'],
+  plate:'The streets by Lamb Lane',alt:'Sketch of Lamb Lane with Haddo Street to the left. The Bell stood on the corner of Bell Street, opposite the barrow maker.',
+  note:'The sketches follow two Ordnance Survey maps. I’ve used the names on the council’s 1934 list for the first drawing. Bardsley Street was once York Street. Bardsley Lane is a different road. We haven’t found which door was Bell Cottage. There’s no evidence the Bell family lived here.',refs:['height21','laneWorks','laneCleared','oldYard','oldClive','oldYork','newYard','clivePlan','estateNames','bardsleyPhoto']},
+
+ {id:'twobells',name:'Two Bells in one photograph',title:'The two <i>Bells</i>',when:'Haddo Street, Greenwich',photos:['haddo'],
+  copy:['Two Bells in the same photograph and we’re still on Pauline’s side of the family. There’s a gold one above the yellow sign for Paul’s Café. At the very edge of the picture a little blue plaque says Bell House.',
+  'In 1896 you could buy a barrow on one corner of Bell Street and a pint on the other. George Abbey made the barrows at number 26 Haddo Street. George Green sold the beer at 28.',
+  'The Bell was rebuilt a few doors down at number 18, where Mrs Ross used to take in washing. After the pub closed you could buy fish and chips there. By the time Chris Whippet took this photograph you could sit outside and have your breakfast.'],
+  captions:['Haddo Street on a Saturday afternoon in October 2015.'],
+  visit:['Stand outside the old Bell',51.480608,-.013941,122,6,86],
+  note:'The 1896 directory calls Julia Ross a laundress. By 1938 the rebuilt pub had her old street number. The 1934 clearance list includes 18. It skips straight from 30 to 26. That gap is where the old Bell fits.',refs:['oldBell','nextGreen','laneWorks','rebuiltBell','fishShop','newYard']},
 
  {id:'corner',name:'Behind the pub',title:'Look past <i>the pub</i>',when:'Thames Street, Greenwich',photos:['corner'],
   visit:['See the corner on Street View',51.482358,-.014673,137,8,92],
@@ -3635,6 +3682,195 @@ function prepareWalk(){
  return ()=>{stop();still=-1;if(!motion)play.textContent='Find the first stop'}
 }
 
+/* Looking south from the rear of the old Bridge Street shops, north at the
+   top. The two plans use the same bends in Haddo Street and Lamb Lane.
+   The shape of each terrace and the symbol for the Bell are illustrative.
+   The old map says York Street. The letterpress list from 1934 says Bardsley. */
+const greenKeys=[
+ ['Bell',['Bell Street',542,521,-.198,43],['Bell House',377,508,1.36,40]],
+ ['Lamb',['Lamb Lane',659,178,.137,45],['Lamb House',271,275,1.36,37]],
+ ['Clive',['Clive Place',528,677,-.05,41],['Clive House',568,640,.09,43]],
+ ['Sexton',['Sexton’s',673,266,-.14,40],['Sexton’s House',753,460,-1.47,37]],
+ ['Bardsley',['Bardsley Street',478,349,1.36,38],['Bardsley House',570,248,.137,41]]
+]
+const planNames=['The streets in 1934','After the flats went up']
+const planText=[
+ 'A sketch of Lamb Lane. Bell Street and Clive Place run beside the recreation ground. Bardsley Street leads back to the lane. The pub is on the north corner of Bell Street and Haddo Street.',
+ 'In the second sketch the blocks of flats are named Lamb, Bardsley, Sexton’s, Clive and Bell. The pub is now further down Haddo Street.'
+]
+function labelLane(p,v,col=ink){
+ const [name,x,y,rot,size]=v
+ p.at(x,y,1,rot,q=>q.text(0,size*.32,name,size,{weight:540,col,alpha:1}))
+}
+function shortTerrace(p,x,y,rotation,n,s=.93){
+ // Rows of roofs seen from above. The white seam separates the two pitches.
+ p.at(x,y,s,rotation,q=>{
+    const total=34*n
+    q.fill([3,-55,total+7,-57,total+9,5,3,9],ink,.16)
+    for(let j=0;j<n;j++){
+      const a=j*34,h=j%5===1||j%5===3?59:55
+      const tile=j%4===0?stone:blue
+      q.rect(a,-h,34,h,tile,1.9,graphite,.85,.52)
+      q.box(a,-h,34,h/2,blue,.18,4,-.7,.61,1.25)
+      q.l(a,-h/2,a+34,-h/2,3.3,.96,white)
+      q.l(a+1,-1,a+33,-1,3.4,.78,wood)
+      q.l(a+1,-4,a+33,-4,1.7,.79,white)
+      if(j%2===0){
+        q.rect(a+3,-h*.56-4,11,9,brick,1.5)
+        q.l(a+4,-h*.56-4,a+14,-h*.56-4,1.5,.95,white)
+      }
+    }
+ })
+}
+function innBell(p,x,y,s=1){
+ p.at(x,y,s,-.09,q=>{
+    q.disk(0,1,50,50,paper,2.9,clay)
+    q.arc(1,0,44,44,1.35,.75,wood)
+    q.arc(0,-26,5.5,7,4,.99,ink)
+    q.disk(0,20,6,8,wood,2.4)
+    q.poly([-28,18,-24,12,-18,5,-16,-7,-13,-17,-7,-23,0,-25,8,-22,13,-18,16,-7,17,5,22,12,28,18],'#d2a040',2.7)
+    q.bez(-11,3,-11,-14,-6,-18,-3,-19,4,.93,white)
+    q.bez(-28,17,-26,24,26,24,28,17,2.6)
+    q.bez(-22,10,-8,13,9,13,23,10,2.6)
+    q.tone([9,-18,15,-9,18,5,21,11,7,11],bronze,.58,3,-1.16,.66,1.5)
+ })
+}
+function estateBlock(p,x,y,length,angle){
+ p.at(x,y,1,angle,q=>{
+    const outline=[-length/2,-47,length/2-26,-47,length/2-26,-52,length/2,-52,length/2,46,-length/2,46]
+    q.at(8,6,1,.005,r=>r.fill(outline,wood,.31))
+    q.poly(outline,'#f4e2c8',2.6,graphite)
+    q.tone([-length/2,24,length/2,24,length/2,46,-length/2,46],brick,.44,4,-1.13,.49,1.16)
+    q.tone([-length/2,-46,length/2,-46,length/2,-30,-length/2,-30],brick,.31,4,.86,.41,1.2)
+    q.l(-length/2,-29,length/2,-29,2,.76,wood)
+    q.l(-length/2,24,length/2,24,2,.76,wood)
+    for(let t=-length/2+9;t<length/2-14;t+=23){
+      q.rect(t,29,11,10,blue,1.3,graphite,.95,.82)
+      q.l(t+5,29,t+5,40,1.4,1,white)
+    }
+    for(let t=-length/2+7;t<length/2-40;t+=69)q.rect(t,-57,31,22,stone,1.65)
+ })
+}
+function laneSheet(p,flats){
+ const line=(v,w=49)=>{
+    p.line(v,w+4,.59,wood);p.line(v,w,1,white)
+ }
+ const angles={haddo:1.36,bell:-.198,top:.137}
+ const verge=[826,219,958,235,969,699,882,708,803,602,819,460]
+ p.poly(verge,'#dbe0c0',1.6,moss,.35,.81)
+ p.hatch(verge,8,-1.13,1.42,.29,moss)
+ p.bez(849,241,826,510,961,414,860,623,10,.87,white)
+ p.bez(852,242,831,498,965,409,865,624,1.6,.59,moss)
+ atlasTrees(p,[[845,357,.88],[914,376,1.23],[858,451,.95],[936,470,1],[870,656,1.25],[910,689,1],[858,698,.84]])
+ p.text(898,519,'Recreation',29,{style:'italic',col:moss})
+ p.text(898,551,'ground',31,{style:'italic',col:moss})
+ line([38,136,353,139,487,152,956,217],59)
+ line([142,139,264,724],68)
+ atlasCompass(p,70,84,50)
+ littleRow(p,166,91,.61,7,.014)
+ littleRow(p,368,94,.64,6,.096)
+ littleRow(p,554,112,.63,7,.139)
+ littleRow(p,761,138,.63,6,.14)
+ shortTerrace(p,57,221,angles.haddo,6,.81)
+ shortTerrace(p,96,397,angles.haddo,6,.76)
+ shortTerrace(p,144,601,angles.haddo,4,.81)
+ if(!flats){
+   line([229,583,806,465],64)
+   line([437,153,514,529],59)
+   line([386,556,402,627],33)
+   // Narrow courts behind the houses in Bardsley Street.
+   shortTerrace(p,222,241,.01,5,.91)
+   shortTerrace(p,252,289,.02,4,.80)
+   shortTerrace(p,287,321,1.36,3,.97)
+   shortTerrace(p,353,268,1.36,5,.91)
+   shortTerrace(p,511,212,1.36,7,.96)
+   shortTerrace(p,579,448,-.19,6,.93)
+   shortTerrace(p,777,240,1.54,5,.59)
+   shortTerrace(p,279,653,-.19,3,.82)
+   shortTerrace(p,435,631,-.19,8,1.05)
+   shortTerrace(p,314,731,-.19,3,.78)
+   p.text(675,302,'Buildings',35,{rot:-.14})
+   p.text(689,355,'Mary Ann Pl.',29,{rot:-.174,style:'italic'})
+   p.line([415,662,391,665,389,613],2.4,.84,wood)
+   innBell(p,308,483)
+ }else{
+   line([205,404,365,373,462,343,705,379,808,305],20)
+   line([276,594,425,545,652,569,673,398],23)
+   p.rect(445,383,173,151,'#cbd2b0',1.6,moss,.46,.72)
+   p.box(446,383,172,151,moss,.05,7,-.55,.27,1.38,moss)
+   estateBlock(p,271,275,223,1.36)
+   estateBlock(p,570,248,368,.137)
+   estateBlock(p,377,508,229,1.36)
+   estateBlock(p,568,640,270,.09)
+   estateBlock(p,753,460,283,-1.47)
+   atlasTrees(p,[[480,454,.78],[571,493,.96],[534,474,.75]])
+   innBell(p,359,678,1)
+ }
+ labelLane(p,[flats?'Bardsley Lane':'Lamb Lane',659,178,.137,45])
+ labelLane(p,['Haddo Street',188,368,angles.haddo,44])
+ for(const [key,early,late] of greenKeys){
+   if(!flats&&key==='Lamb')continue
+   labelLane(p,flats?late:early,key==='Bell'?clay:ink)
+ }
+}
+function oldLane(p){laneSheet(p,false)}
+function newLane(p){laneSheet(p,true)}
+
+function laneFigure(){
+ const board=(i,key)=>'<div class="lanePanel"><h3>'+planNames[i]+'</h3><button class="laneBoard" data-plan="'+i+'" type="button" aria-haspopup="dialog" aria-label="Enlarge the map. '+planText[i]+'">'+
+   '<canvas width="1000" height="770" data-draw="'+key+'" role="img" aria-label="'+planText[i]+'"></canvas>'+
+   '<svg viewBox="0 0 1000 770" aria-hidden="true"><g><path pathLength="100" /></g></svg></button></div>'
+ const buttons=greenKeys.map(([name],i)=>'<button type="button" aria-pressed="'+(i===0)+'" data-pair="'+i+'">'+name+'</button>').join('')
+ return '<figure class="pencil lanePlans">'+board(0,'oldLane')+
+   '<div class="matchNames"><span>Find a name on both maps</span><div role="group" aria-label="Find a name on both maps">'+buttons+'</div>'+
+   '<span class="matching" aria-live="polite"></span></div>'+board(1,'newLane')+
+   '<figcaption>The bell marks the pub. Tap either map to enlarge it.</figcaption></figure>'
+}
+function findOldName(n,animate=false){
+ const figure=document.querySelector('.lanePlans')
+ for(const b of figure.querySelectorAll('[data-pair]'))b.setAttribute('aria-pressed',String(Number(b.dataset.pair)===n))
+ const labels=greenKeys[n].slice(1)
+ figure.querySelector('.matching').textContent=labels[0][0]+(n===3?' Buildings':'')+' and '+labels[1][0]
+ figure.querySelectorAll('svg g').forEach((g,i)=>{
+   const [name,x,y,a,size]=labels[i],path=g.firstElementChild
+   const ctx=figure.querySelector('canvas').getContext('2d')
+   ctx.save()
+   ctx.font='540 '+size+'px Newsreader, Georgia, serif'
+   const radius=ctx.measureText(name).width/2+22
+   ctx.restore()
+   const height=n===3&&i===0?57:35
+   g.setAttribute('transform','translate('+x+' '+(y+(n===3&&i===0?18:0))+') rotate('+(a*180/Math.PI)+') scale('+(radius/140)+' '+(height/35)+')')
+   path.setAttribute('d','M 96 -25 C 1 -47 -146 -34 -142 2 C -137 47 108 42 138 7 C 157 -18 103 -37 17 -35')
+   for(const anim of path.getAnimations?.()||[])anim.cancel()
+   if(animate&&motion&&path.animate)path.animate([{strokeDashoffset:'100'},{strokeDashoffset:'0'}],{duration:620,easing:'ease-out',delay:i*215,fill:'backwards'})
+ })
+}
+function planZoom(i){
+ const canvas=document.querySelectorAll('.laneBoard canvas')[i]
+ drawPicture(canvas,false);finish(canvas)
+ pauseDial()
+ endTrip()
+ el('riverCourse')?.remove()
+ selectedStreet=null
+ streetView=greenKeys.map(([name,...labels])=>{
+   const [,x,y]=labels[i]
+   return [name,x/CW,y/CH]
+ })
+ streets.setAttribute('aria-label','Find a name on this map')
+ streets.innerHTML=streetButtons()
+ streets.hidden=false
+ el('magnify').setAttribute('aria-label',planNames[i])
+ el('closePicture').setAttribute('aria-label','Close map')
+ full.src=canvas.toDataURL()
+ full.alt=planText[i]
+ el('photoTitle').textContent=planNames[i]
+ const [,source,,url]=i?shelf.newYard:shelf.oldYard
+ el('credit').innerHTML='<div class="creditLine">Pencil sketch after the <a href="'+url+'" target="_blank" rel="noopener noreferrer">'+source+'</a></div>'
+ loupe.showModal()
+ fitPicture()
+ el('closePicture').focus({preventScroll:true})
+}
+
 /* A local model of a Post Office dial. There is no telephone link or network activity. */
 function dialMarkup(c){
  const buttons=phoneHoles.map(({x,y,digit,letters},i)=>
@@ -3802,7 +4038,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -3817,7 +4053,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -3859,6 +4095,7 @@ function photoCredits(k){
 }
 const mapNames={lee:'Lee',lane:'Greenwich'}
 const streetLabels={
+ haddo:[['Bell House',.016,.412],['The pub sign',.254,.397]],
  lane:[['Lamb Lane',.418,.532],['Thames Street',.463,.206],['St Alfege’s Church',.641,.757]],
  lee:[
  ['Aislibie Road',.128,.428],
@@ -3913,7 +4150,7 @@ function zoom(inwards,x=.5,y=.5,street=null){
  const base=Math.min(w,h*ratio)
  // Frame the entire printed street name, including in landscape.
  const streetScale=streetView===crossingLabels?Math.min(3.8*w,6*h):streetView===streetLabels.lane?Math.min(4.05*w,7.7*h):street==='0'?4.9*h:street==='1'?Math.min(3.66*w,7.1*h):Math.min(5.2*w,10*h)
- const target=street!==null?Math.max(w,Math.min(Math.max(1380,w*1.76),streetScale)):inwards?Math.max(base*2.85,streets.hidden?0:1520):base
+ const target=street!==null?streetView===streetLabels.haddo?Math.max(w,street==='0'?4460:Math.max(2470,w*2.2)):Math.max(w,Math.min(Math.max(1380,w*1.76),streetScale)):inwards?Math.max(base*2.85,streets.hidden?0:1520):base
  for(const button of streets.children)button.setAttribute('aria-pressed',String(button.dataset.street===street))
  full.style.width=target+'px';full.style.height=(target/ratio)+'px'
  stage.classList.toggle('magnified',inwards)
@@ -3938,7 +4175,8 @@ function enlarge(k,street=null,river=false){
  const map=mapNames[k]
  streetView=river?crossingLabels:streetLabels[k]||[]
  streets.innerHTML=streetButtons()
- streets.hidden=!map
+ streets.setAttribute('aria-label',map?'Find a street on the map':'Find a sign in the photograph')
+ streets.hidden=!streetView.length
  el('magnify').setAttribute('aria-label',map?'Map of '+map:'Photograph')
  el('closePicture').setAttribute('aria-label',map?'Close map':'Close photograph')
  full.src=photographs[k]
@@ -3956,7 +4194,7 @@ function fitPicture(){
 }
 full.addEventListener('load',()=>{if(loupe.open)fitPicture()})
 
-const photoSize={bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
+const photoSize={haddo:[3264,2448],bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
  parade:[1600,900],tilling:[1050,1581],village:[1501,894],woolwich:[1600,1026]}
 function otherViews(views){
  if(!views)return ''
@@ -3967,6 +4205,7 @@ function otherViews(views){
  return '<span class="archives"><span>Earlier photographs</span>'+links.join('')+'</span>'
 }
 function pencilPlate(c){
+ if(c.id==='bellstreet')return laneFigure()
  if(c.id==='walk')return routeFigure(c)
  if(c.id==='dial')return dialMarkup(c)
  return '<figure class="pencil"><canvas width="1000" height="770" data-draw="'+c.draw+'" role="img" aria-label="'+c.alt+'"></canvas><figcaption>'+c.plate+'</figcaption></figure>'
@@ -3978,7 +4217,7 @@ function albumPicture(c){
    const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
    return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      (k==='lee'?leeWalk(picture):picture)+'</button>'+
-     '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier))+'</figcaption></figure>'
+     '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier))+'</figcaption>'+(k==='haddo'?'<div class="signs"><button data-sign="1" aria-haspopup="dialog">The gold bell</button><button data-sign="0" aria-haspopup="dialog">The blue plaque</button></div>':'')+'</figure>'
  }).join('')
 }
 const editions={workshop:'david',portrait:'pauline'}
@@ -4013,6 +4252,8 @@ function storyPage(c,i){
    if(c.id==='amy')p=p.replace('the fifth line','<a href="'+shelf.amyBirth[3]+'" target="_blank" rel="noopener noreferrer">the fifth line</a>')
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='quaggy')p=p.replace('the directory','<a href="'+shelf.leeWomen[3]+'" target="_blank" rel="noopener noreferrer">the directory</a>')
+   if(c.id==='bellstreet')p=p.replace('the council’s list','<a href="'+shelf.laneWorks[3]+'" target="_blank" rel="noopener noreferrer">the council’s list</a>')
+   if(c.id==='twobells')p=p.replace('a gold one','<button class="mapLink" data-sign="1" aria-haspopup="dialog">a gold one</button>').replace('a little blue plaque','<button class="mapLink" data-sign="0" aria-haspopup="dialog">a little blue plaque</button>').replace('George Abbey','<a href="'+shelf.oldBell[3]+'" target="_blank" rel="noopener noreferrer">George Abbey</a>')
    if(c.id==='garden')p=p.replace('his notebook','<a href="'+shelf.lambGarden[3]+'" target="_blank" rel="noopener noreferrer">his notebook</a>')
    if(c.id==='hughes')p=p.replace('the old map','<a href="'+shelf.oldHughes[3]+'" target="_blank" rel="noopener noreferrer">the old map</a>')
    if(c.id==='corner')p=p.replace('an old map','<a href="'+shelf.ballardPlan[3]+'" target="_blank" rel="noopener noreferrer">an old map</a>')
@@ -4040,6 +4281,7 @@ const spreads=Array.from(document.querySelectorAll('.spread'))
 const pictures=Array.from(document.querySelectorAll('[data-draw]'))
 for(const img of document.querySelectorAll('[data-src]'))img.src=photographs[img.dataset.src]
 const active=new Map()
+document.fonts.ready.then(()=>findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair)))
 const pauseDial=fitTelephone()
 const adjustWalk=prepareWalk()
 adjustWalk()
@@ -4076,6 +4318,7 @@ function setMotion(value){
  motion=value
  adjustWalk()
  if(!motion){
+   findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair))
    pauseDial()
    if(trip)floatLeaf(false)
    for(const canvas of active.keys())finish(canvas)
@@ -4338,6 +4581,9 @@ document.addEventListener('click',e=>{
  if(b.id==='shut'||d.close!==undefined){drawer.close();return}
  if(b.id==='closePicture'){loupe.close();return}
  if(b.id==='zoom'){zoom(b.getAttribute('aria-pressed')==='false');return}
+ if(d.plan!==undefined){planZoom(Number(d.plan));return}
+ if(d.pair!==undefined){findOldName(Number(d.pair),true);return}
+ if(d.sign!==undefined){enlarge('haddo',d.sign);return}
  if(d.street!==undefined){selectedStreet=d.street;const [,x,y]=streetView[d.street];zoom(true,x,y,d.street);return}
  if(d.river!==undefined){enlarge('lee',null,true);return}
  if(d.lane){enlarge('lane',d.lane==='all'?null:d.lane);return}
@@ -4387,7 +4633,7 @@ async function openAlbum(){
     const observer=new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries){
         if(isIntersecting){
-          const readable=!['weddingWalk','exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
+          const readable=!['oldLane','newLane','weddingWalk','exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
           drawPicture(target,motion&&readable)
         }else if(active.has(target))finish(target)
         if(target.dataset.finished)observer.unobserve(target)
