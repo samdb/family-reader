@@ -124,6 +124,11 @@ h2{font-size:clamp(44px,4.4vw,77px);line-height:1.03;margin:11px 0 4px}
 .imageTools .locate{color:var(--rust);font-weight:600}
 .more{display:flex;align-items:start;gap:2px 20px;flex-wrap:wrap;margin-top:18px}
 .more:empty{display:none}
+.hotelViews{margin:28px 0 0;border-top:1px solid var(--rule);padding-top:22px}
+.hotelViews h3{font:530 24px/1.2 var(--serif);margin-bottom:8px}
+.hotelViews a{border-bottom:1px dotted var(--rule);display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--rust);font:540 16px/1.4 var(--sans)}
+.hotelViews a:hover{text-decoration:underline}
+.hotelViews small{display:block;font:450 14px/1.45 var(--sans);color:var(--warm);margin:12px 0}
 .go{font:550 15px/1.4 var(--sans);padding:10px 0;display:inline-block}
 details{margin-top:15px;border-top:1px solid var(--rule)}
 summary{display:flex;align-items:center;justify-content:space-between;min-height:53px;list-style:none;gap:20px;font-weight:535}
@@ -389,7 +394,7 @@ dialog::backdrop{background:#201c16a8}
 @media print{
  :root,html.large{--pad:0;--chapter:14pt;--mast:0;--rail:0}
  body,html{background:white;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #paper,#mast,#line,#progress,button:not(.whom),.more,.next,details,footer,.skip,dialog,.plate figcaption,.imageTools,.frontart figcaption,.trades,[data-i]{display:none!important}
+ #paper,#mast,#line,#progress,button:not(.whom),.more,.next,.hotelViews,details,footer,.skip,dialog,.plate figcaption,.imageTools,.frontart figcaption,.trades,[data-i]{display:none!important}
  .photo button[data-show]{width:100%;box-shadow:none;padding:2mm;display:block!important}
  #home,.cover{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:252mm;padding:0;text-align:center;break-after:page}
  .front,.routes{margin:0 auto;align-self:center}
@@ -420,7 +425,7 @@ dialog::backdrop{background:#201c16a8}
  .photo.colls{width:72mm}
  .photo.market{width:68mm}
  .photo.menin{width:74mm}
- #cash-book .plate{width:80mm}
+ #cash-book .plate,#sea-view .plate{width:80mm}
  .photo.bank{width:53mm}
  .photo figcaption{font-size:11pt;line-height:1.15;margin-top:3mm;max-width:none}
  .photo>button{transform:none!important}
@@ -474,7 +479,7 @@ dialog::backdrop{background:#201c16a8}
   <div id="reading"><article id="three-minutes" data-route="john" data-number="01" aria-labelledby="three-minutes-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>01 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>01 / 24</span></div>
             <p class="label date">About 1997 · Rwanda to Burundi</p>
             <h2 tabindex="-1" id="three-minutes-title">Three minutes to pack</h2>
             <button data-person="john" class="whom">John Logan Riches<span>Mum’s dad</span> <i data-i="tree"></i></button>
@@ -495,7 +500,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-ceiling" data-route="john" data-number="02" aria-labelledby="the-ceiling-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>02 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>02 / 24</span></div>
             <p class="label date">Burundi, about 2016</p>
             <h2 tabindex="-1" id="the-ceiling-title">The hole in the ceiling</h2>
             <button data-person="john" class="whom">John Logan Riches<span>Mum’s dad</span> <i data-i="tree"></i></button>
@@ -519,7 +524,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="bentham-road" data-route="john" data-number="03" aria-labelledby="bentham-road-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>03 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>03 / 24</span></div>
             <p class="label date">1913–1937 · East London</p>
             <h2 tabindex="-1" id="bentham-road-title">Number 100, Bentham Road</h2>
             <button data-person="alex" class="whom">Alexander Francis Riches<span>John’s dad</span> <i data-i="tree"></i></button>
@@ -540,7 +545,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-school" data-route="john" data-number="04" aria-labelledby="the-school-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>04 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>04 / 24</span></div>
             <p class="label date">1911 and after · Norfolk</p>
             <h2 tabindex="-1" id="the-school-title">Back to Harleston</h2>
             <button data-person="winnie" class="whom">Winifred Lillian Nuthall<span>John’s mum</span> <i data-i="tree"></i></button>
@@ -564,7 +569,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-dairy" data-route="john" data-number="05" aria-labelledby="the-dairy-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>05 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>05 / 24</span></div>
             <p class="label date">1861–1881 · Great Yarmouth</p>
             <h2 tabindex="-1" id="the-dairy-title">The other Henry</h2>
             <button data-person="nevil" class="whom">Nevil Nuthall<span>Henry’s likely dad</span> <i data-i="tree"></i></button>
@@ -588,7 +593,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="carriage" data-route="john" data-number="06" aria-labelledby="carriage-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>06 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>06 / 24</span></div>
             <p class="label date">April 1881 · Near Carlton Colville</p>
             <h2 tabindex="-1" id="carriage-title">The girl who fell out of a train</h2>
             <button data-person="helena" class="whom">Helena Adine Nuthall<span>Harry’s sister</span> <i data-i="tree"></i></button>
@@ -609,7 +614,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-cart" data-route="john" data-number="07" aria-labelledby="the-cart-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>07 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>07 / 24</span></div>
             <p class="label date">1903–1907 · Harleston and Homersfield</p>
             <h2 tabindex="-1" id="the-cart-title">The price of a bridge toll</h2>
             <button data-person="henry" class="whom">Henry Chapman Nuthall<span>Harry’s dad</span> <i data-i="tree"></i></button>
@@ -630,7 +635,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="butter-dish" data-route="john" data-number="08" aria-labelledby="butter-dish-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>08 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>08 / 24</span></div>
             <p class="label date">1894 · Harleston</p>
             <h2 tabindex="-1" id="butter-dish-title">A butter dish and a table lamp</h2>
             <button data-person="harry" class="whom">Harry Sidney Nuthall<span>Winifred’s dad</span> <i data-i="tree"></i></button>
@@ -651,7 +656,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="two-shillings" data-route="john" data-number="09" aria-labelledby="two-shillings-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>09 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>09 / 24</span></div>
             <p class="label date">1898–1901 · Harleston</p>
             <h2 tabindex="-1" id="two-shillings-title">Two shillings and threepence</h2>
             <button data-person="victor" class="whom">Herbert Victor Nuthall<span>Harry’s brother</span> <i data-i="tree"></i></button>
@@ -675,7 +680,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="cash-book" data-route="john" data-number="10" aria-labelledby="cash-book-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>10 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>10 / 24</span></div>
             <p class="label date">1907–1908 · London Road, Harleston</p>
             <h2 tabindex="-1" id="cash-book-title">One creditor came</h2>
             <button data-person="harry" class="whom">Harry Sidney Nuthall<span>Winifred’s dad</span> <i data-i="tree"></i></button>
@@ -699,7 +704,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="osaka" data-route="john" data-number="11" aria-labelledby="osaka-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>11 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>11 / 24</span></div>
             <p class="label date">1900–1918 · Harleston Common</p>
             <h2 tabindex="-1" id="osaka-title">Twice in the same pond</h2>
             <button data-person="edwin" class="whom">Edwin Walter Nuthall<span>Harry’s brother</span> <i data-i="tree"></i></button>
@@ -723,7 +728,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="john-logan" data-route="john" data-number="12" aria-labelledby="john-logan-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>12 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>12 / 24</span></div>
             <p class="label date">1837–1868 · Aylsham and Newport</p>
             <h2 tabindex="-1" id="john-logan-title">The other John Logan</h2>
             <button data-person="logan" class="whom">John Logan Colls<span>Ada’s likely dad</span> <i data-i="tree"></i></button>
@@ -744,7 +749,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="khartoum" data-route="john" data-number="13" aria-labelledby="khartoum-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>13 / 23</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>13 / 24</span></div>
             <p class="label date">Good Friday, 1914 · Khartoum</p>
             <h2 tabindex="-1" id="khartoum-title">Tennis at 105 degrees</h2>
             <button data-person="stanley" class="whom">Stanley Colls<span>Ada’s possible cousin</span> <i data-i="tree"></i></button>
@@ -768,7 +773,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="two-dates" data-route="gillian" data-number="14" aria-labelledby="two-dates-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>14 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>14 / 24</span></div>
             <p class="label date">Winter 1943 · Lewisham</p>
             <h2 tabindex="-1" id="two-dates-title">One wedding, two dates</h2>
             <button data-person="gillian" class="whom">Gillian<span>Mum’s mum</span> <i data-i="tree"></i></button>
@@ -789,7 +794,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="thirteen-days" data-route="gillian" data-number="15" aria-labelledby="thirteen-days-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>15 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>15 / 24</span></div>
             <p class="label date">19 June 1921 · Peckham and Brockley</p>
             <h2 tabindex="-1" id="thirteen-days-title">Thirteen days to go</h2>
             <button data-person="lil" class="whom">Lilian Hyson<span>Douglas’s mum</span> <i data-i="tree"></i></button>
@@ -808,12 +813,33 @@ dialog::backdrop{background:#201c16a8}
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/36405531" target="_blank" rel="noopener noreferrer">Douglas’s birth index <i data-i="out"></i></a> · Family notes and photographs<p class="reason">The family gives the exact wedding date. The civil index confirms the couple and the quarter. We know Mary Ann signed the census return. The two addresses in the oil trade are different. We don’t know how Lilian and Leonard met.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The family gives the exact wedding date. The civil index confirms the couple and the quarter. We know Mary Ann signed the census return. The two addresses in the oil trade are different. We don’t know how Lilian and Leonard met.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2635, schedule 372. Mary Ann Hyson signed for seven people. The address index gives 42 Lower Park Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2949, schedule 258. William signed for five people in four rooms. The address index gives 39 Holdenby Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a></b><p>Lilian Hyson and Leonard E Bartlett, July to September 1921, volume 1d, page 1976. The day and the register office come from the family.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/36405531" target="_blank" rel="noopener noreferrer">Douglas’s birth index <i data-i="out"></i></a></b><p>Camberwell, January to March 1922, volume 1d, page 1496. His mother’s maiden name was Hyson. This is the quarter of registration.</p><small>Ancestry · A subscription may be needed</small></li><li><b>Family notes and photographs</b><p>Names, family relationships and captions passed down in the family. Only the details relevant to this chapter are given here.</p></li></ul></details>
             <nav class="next" aria-label="Chapter 15"><a href="#two-dates" aria-label="Previous, One wedding, two dates"><i data-i="left"></i></a>
-            <a href="#two-weddings"><span>Saturday in Walworth, Sunday in Camberwell</span> <i data-i="arrow"></i></a></nav>
+            <a href="#sea-view"><span>One of the best bedrooms</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="two-weddings" data-route="gillian" data-number="16" aria-labelledby="two-weddings-title">
+        </div></article><article id="sea-view" data-route="gillian" data-number="16" aria-labelledby="sea-view-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>16 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>16 / 24</span></div>
+            <p class="label date">About 1921 · Cliftonville, Margate</p>
+            <h2 tabindex="-1" id="sea-view-title">One of the best bedrooms</h2>
+            <button data-person="lil" class="whom">Lilian Hyson<span>Douglas’s mum</span> <i data-i="tree"></i></button>
+            <p class="printLine">Mum <span aria-hidden="true">›</span> Gillian <span aria-hidden="true">›</span> Douglas <span aria-hidden="true">›</span> Lilian</p>
+          </div>
+          <div class="imageblock"><figure class="plate">
+        <canvas data-plate="jugs" role="img" aria-label="Two white china jugs in their basins on a dark washstand. Beyond the sash window are the clifftop lawns and the sea."></canvas>
+        <figcaption><button type="button" data-replay aria-label="Draw again, One of the best bedrooms"><i data-i="replay"></i> Draw again</button></figcaption></figure></div>
+          <div class="copy">
+            <div class="prose"><p>Someone has been in to make the beds. Both eiderdowns are folded back at the foot, the curtains are tied and a white towel hangs at either end of the washstand. There are two china jugs, each standing in its own basin.</p><p>It’s a photograph of a bedroom at the Kingscliffe Hotel in Margate, where Gillian’s granny Lilian worked as a chambermaid.</p><p>The caption says it was <em>one of the best bedrooms</em>. It had its own fireplace and a seat running all the way round the bay window. You could sit there and watch the ships go by.</p><p>The hotel took up three houses in a row. For the staff photograph the cooks and waiters have all come out into the yard in their whites and dinner jackets. A large dog has planted itself right at the front.</p><p>That was in 1912, years before Lilian’s time. In 1921, the year she got married, five men in bow ties posed with a violin, a piano and a great bass drum. The Kingscliffe had its own orchestra.</p></div>
+            <nav class="hotelViews" aria-label="Photographs from the Kingscliffe"><h3>Inside the Kingscliffe</h3><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20%20lewis%20ave%20%20margate%201915.jpg" target="_blank" rel="noopener noreferrer">The hotel in 1915 <i data-i="out"></i></a><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/One%20of%20the%20best%20bedrooms%20%20Kingscliffe%20Hotel%20%20Lewis%20Ave%20%20Margate.jpg" target="_blank" rel="noopener noreferrer">The bedroom <i data-i="out"></i></a><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/john%20henry%20brunton%20with%20kingscliffe%20hotel%20staff%201912.jpg" target="_blank" rel="noopener noreferrer">The staff in 1912 <i data-i="out"></i></a><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/van%20biene%20orchestra%20resident%20at%20kingscliffe%201921.jpg" target="_blank" rel="noopener noreferrer">The orchestra in 1921 <i data-i="out"></i></a><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20lounge%20%20margate%201922.jpg" target="_blank" rel="noopener noreferrer">The lounge in 1922 <i data-i="out"></i></a><small>Photographs from Lyn Offord’s collection at Margate Local History</small></nav>
+            <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=79%20Eastern%20Esplanade%2C%20Cliftonville%2C%20Margate%2C%20Kent%20CT9%202JP%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
+            <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20%20lewis%20ave%20%20margate%201915.jpg" target="_blank" rel="noopener noreferrer">The hotel in 1915 <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/One%20of%20the%20best%20bedrooms%20%20Kingscliffe%20Hotel%20%20Lewis%20Ave%20%20Margate.jpg" target="_blank" rel="noopener noreferrer">The bedroom <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/john%20henry%20brunton%20with%20kingscliffe%20hotel%20staff%201912.jpg" target="_blank" rel="noopener noreferrer">The staff in 1912 <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/van%20biene%20orchestra%20resident%20at%20kingscliffe%201921.jpg" target="_blank" rel="noopener noreferrer">The orchestra in 1921 <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20lounge%20%20margate%201922.jpg" target="_blank" rel="noopener noreferrer">The lounge in 1922 <i data-i="out"></i></a> · <a class="" href="https://margatelocalhistory.co.uk/Pictures/Newly%20Added%20Pictures%204.html#:~:text=Some%20photographs%20of%20Kingscliffe" target="_blank" rel="noopener noreferrer">All the hotel pictures <i data-i="out"></i></a> · <a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:62219/full/1650,/0/default.jpg" target="_blank" rel="noopener noreferrer">Three houses in Lewis Avenue <i data-i="out"></i></a> · <a class="" href="https://www.janetandrichardsgenealogy.co.uk/IOT%20Kellys%201929%20Margate%20commercial%20-%20K.html" target="_blank" rel="noopener noreferrer">The address on the seafront <i data-i="out"></i></a><p class="reason">The 1921 census spells the hotel Kingscliff. The sign and the directories add an e. The photograph of the bedroom has no date. We don’t know which rooms Lilian looked after, or whether she ever heard the men play.</p></div>
+            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The 1921 census spells the hotel Kingscliff. The sign and the directories add an e. The photograph of the bedroom has no date. We don’t know which rooms Lilian looked after, or whether she ever heard the men play.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2635, schedule 372. Mary Ann Hyson signed for seven people. The address index gives 42 Lower Park Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20%20lewis%20ave%20%20margate%201915.jpg" target="_blank" rel="noopener noreferrer">The hotel in 1915 <i data-i="out"></i></a></b><p>Lyn Offord, Margate Local History. Look between the bay windows for the name of the hotel.</p></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/One%20of%20the%20best%20bedrooms%20%20Kingscliffe%20Hotel%20%20Lewis%20Ave%20%20Margate.jpg" target="_blank" rel="noopener noreferrer">The bedroom <i data-i="out"></i></a></b><p>Lyn Offord, Margate Local History. The caption calls this one of the best bedrooms. The picture is undated.</p></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/john%20henry%20brunton%20with%20kingscliffe%20hotel%20staff%201912.jpg" target="_blank" rel="noopener noreferrer">The staff in 1912 <i data-i="out"></i></a></b><p>Lyn Offord, Margate Local History. John Henry Brunton with the hotel staff, years before Lilian worked here.</p></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/van%20biene%20orchestra%20resident%20at%20kingscliffe%201921.jpg" target="_blank" rel="noopener noreferrer">The orchestra in 1921 <i data-i="out"></i></a></b><p>Lyn Offord, Margate Local History. The caption identifies the players as the Van Biene orchestra, resident at the Kingscliffe.</p></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Photos/Others/Lyn%20Offord/kingscliffe%20hotel%20lounge%20%20margate%201922.jpg" target="_blank" rel="noopener noreferrer">The lounge in 1922 <i data-i="out"></i></a></b><p>Lyn Offord, Margate Local History. The fireplace and the chairs in front of it.</p></li><li><b><a class="" href="https://margatelocalhistory.co.uk/Pictures/Newly%20Added%20Pictures%204.html#:~:text=Some%20photographs%20of%20Kingscliffe" target="_blank" rel="noopener noreferrer">All the hotel pictures <i data-i="out"></i></a></b><p>Margate Local History, newly added pictures, fourth page. Search for Kingscliffe. The photographs open on the archive’s own site.</p></li><li><b><a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:62219/full/1650,/0/default.jpg" target="_blank" rel="noopener noreferrer">Three houses in Lewis Avenue <i data-i="out"></i></a></b><p>Kelly’s Directory of Kent, 1913, page 475, foot of the first column. The Kingscliffe occupied numbers 37, 39 and 41 in Cliftonville.</p></li><li><b><a class="" href="https://www.janetandrichardsgenealogy.co.uk/IOT%20Kellys%201929%20Margate%20commercial%20-%20K.html" target="_blank" rel="noopener noreferrer">The address on the seafront <i data-i="out"></i></a></b><p>Kelly’s Isle of Thanet directory for 1929, Margate, commercial listings under K. The Kingscliffe appears at 79 Eastern Esplanade.</p></li></ul></details>
+            <nav class="next" aria-label="Chapter 16"><a href="#thirteen-days" aria-label="Previous, Thirteen days to go"><i data-i="left"></i></a>
+            <a href="#two-weddings"><span>Saturday in Walworth, Sunday in Camberwell</span> <i data-i="arrow"></i></a></nav>
+          </div>
+        </div></article><article id="two-weddings" data-route="gillian" data-number="17" aria-labelledby="two-weddings-title">
+        <div class="story">
+          <div class="headline">
+            <div class="folio"><span>II  Gillian’s family</span> <span>17 / 24</span></div>
             <p class="label date">2–3 August 1890 · South London</p>
             <h2 tabindex="-1" id="two-weddings-title">Saturday in Walworth, Sunday in Camberwell</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Douglas’s dad</span> <i data-i="tree"></i></button>
@@ -828,13 +854,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Surrey%20Square%2C%20Walworth%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/1813003" target="_blank" rel="noopener noreferrer">All Saints, Surrey Square <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/1748157" target="_blank" rel="noopener noreferrer">St Philip, Avondale Square <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8912/records/13741290" target="_blank" rel="noopener noreferrer">Edgar Hyson’s birth index <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8912/records/13741409" target="_blank" rel="noopener noreferrer">Lilian’s birth index <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4023381" target="_blank" rel="noopener noreferrer">A different name in 1911 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a><p class="reason">The two wedding dates are certain. The Hyson link is likely. The 1921 names and ages fit, and Lilian’s younger brother Edgar has Fisher in the birth index. The 1911 index, though, calls the father William Henry. Lilian’s birth certificate could settle this.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The two wedding dates are certain. The Hyson link is likely. The 1921 names and ages fit, and Lilian’s younger brother Edgar has Fisher in the birth index. The 1911 index, though, calls the father William Henry. Lilian’s birth certificate could settle this.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/1813003" target="_blank" rel="noopener noreferrer">All Saints, Surrey Square <i data-i="out"></i></a></b><p>Marriage register, 2 August 1890, page 220, entry 439. Samuel William Hyson and Mary Ann Fisher both signed.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/1748157" target="_blank" rel="noopener noreferrer">St Philip, Avondale Square <i data-i="out"></i></a></b><p>Marriage register, 3 August 1890, page 60, entry 120. William Arthur Bartlett and Alice Ford both signed.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2949, schedule 258. William signed for five people in four rooms. The address index gives 39 Holdenby Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5563199" target="_blank" rel="noopener noreferrer">The Hysons in Peckham <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2635, schedule 372. Mary Ann Hyson signed for seven people. The address index gives 42 Lower Park Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8912/records/13741290" target="_blank" rel="noopener noreferrer">Edgar Hyson’s birth index <i data-i="out"></i></a></b><p>Camberwell, October to December 1913, volume 1d, page 1646. Edgar W Hyson’s mother was a Fisher.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8912/records/13741409" target="_blank" rel="noopener noreferrer">Lilian’s birth index <i data-i="out"></i></a></b><p>Camberwell, October to December 1901, volume 1d, page 908. It gives neither parent’s name.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4023381" target="_blank" rel="noopener noreferrer">A different name in 1911 <i data-i="out"></i></a></b><p>134 Glengall Road, RG 14/2552. The index calls the father William Henry. Several children and the oil trade fit the later household.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a></b><p>Lilian Hyson and Leonard E Bartlett, July to September 1921, volume 1d, page 1976. The day and the register office come from the family.</p><small>Ancestry · A subscription may be needed</small></li></ul></details>
-            <nav class="next" aria-label="Chapter 16"><a href="#thirteen-days" aria-label="Previous, Thirteen days to go"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 17"><a href="#sea-view" aria-label="Previous, One of the best bedrooms"><i data-i="left"></i></a>
             <a href="#overleaf"><span>Turn the page for the children</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="overleaf" data-route="gillian" data-number="17" aria-labelledby="overleaf-title">
+        </div></article><article id="overleaf" data-route="gillian" data-number="18" aria-labelledby="overleaf-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>17 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>18 / 24</span></div>
             <p class="label date">1901 · 4 Bradshaw Street, Peckham</p>
             <h2 tabindex="-1" id="overleaf-title">Turn the page for the children</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Douglas’s dad</span> <i data-i="tree"></i></button>
@@ -849,13 +875,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Leyton%20Square%2C%20Peckham%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/7814/records/3872115" target="_blank" rel="noopener noreferrer">The page that ends with Alice <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4022014" target="_blank" rel="noopener noreferrer">The household ten years later <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a><p class="reason">The children’s ages are those given in 1901. Their lines continue the same household number, 115. The next number is 116. The drawing sets the names out afresh so they can be read on a phone.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The children’s ages are those given in 1901. Their lines continue the same household number, 115. The next number is 116. The drawing sets the names out afresh so they can be read on a phone.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/7814/records/3872115" target="_blank" rel="noopener noreferrer">The page that ends with Alice <i data-i="out"></i></a></b><p>1901 census, RG 13/511, folios 109–110, pages 16 and 17, schedule 115. Turn the page for the five children.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4022014" target="_blank" rel="noopener noreferrer">The household ten years later <i data-i="out"></i></a></b><p>21 Leyton Square, 1911, RG 14/2551. William was still a waterman. Two younger children, Frank and Elsie, appear here.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2949, schedule 258. William signed for five people in four rooms. The address index gives 39 Holdenby Road.</p><small>Ancestry · A subscription may be needed</small></li></ul></details>
-            <nav class="next" aria-label="Chapter 17"><a href="#two-weddings" aria-label="Previous, Saturday in Walworth, Sunday in Camberwell"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 18"><a href="#two-weddings" aria-label="Previous, Saturday in Walworth, Sunday in Camberwell"><i data-i="left"></i></a>
             <a href="#waterman"><span>A waterman on the Old Kent Road</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="waterman" data-route="gillian" data-number="18" aria-labelledby="waterman-title">
+        </div></article><article id="waterman" data-route="gillian" data-number="19" aria-labelledby="waterman-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>18 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>19 / 24</span></div>
             <p class="label date">1921 · South London</p>
             <h2 tabindex="-1" id="waterman-title">A waterman on the Old Kent Road</h2>
             <button data-person="bartlett" class="whom">William Arthur Bartlett<span>Leonard’s dad</span> <i data-i="tree"></i></button>
@@ -873,13 +899,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go" href="https://historicengland.org.uk/listing/the-list/list-entry/1446329" target="_blank" rel="noopener noreferrer">The history of the gasworks <i data-i="out"></i></a><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Gasholder%2013%2C%20Old%20Kent%20Road%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/7814/records/3872115" target="_blank" rel="noopener noreferrer">The page that ends with Alice <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4022014" target="_blank" rel="noopener noreferrer">The household ten years later <i data-i="out"></i></a> · <a class="" href="https://historicengland.org.uk/listing/the-list/list-entry/1446329" target="_blank" rel="noopener noreferrer">The Old Kent Road gasworks <i data-i="out"></i></a><br>Photograph by <a class="" href="https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg" target="_blank" rel="noopener noreferrer">Doyle of London <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 <i data-i="out"></i></a><p class="reason">William’s census return tells us his trade, employer and workplace. Historic England describes the coal route and dates the gasholder to 1879–81. We haven’t found the name of William’s boat or a record of his particular journeys.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">William’s census return tells us his trade, employer and workplace. Historic England describes the coal route and dates the gasholder to 1879–81. We haven’t found the name of William’s boat or a record of his particular journeys.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5885261" target="_blank" rel="noopener noreferrer">The Bartletts in Brockley <i data-i="out"></i></a></b><p>19 June 1921, RG 15/2949, schedule 258. William signed for five people in four rooms. The address index gives 39 Holdenby Road.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/7814/records/3872115" target="_blank" rel="noopener noreferrer">The page that ends with Alice <i data-i="out"></i></a></b><p>1901 census, RG 13/511, folios 109–110, pages 16 and 17, schedule 115. Turn the page for the five children.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/4022014" target="_blank" rel="noopener noreferrer">The household ten years later <i data-i="out"></i></a></b><p>21 Leyton Square, 1911, RG 14/2551. William was still a waterman. Two younger children, Frank and Elsie, appear here.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://historicengland.org.uk/listing/the-list/list-entry/1446329" target="_blank" rel="noopener noreferrer">The Old Kent Road gasworks <i data-i="out"></i></a></b><p>Historic England’s account of gasholder no. 13 describes the site and the canal alongside it.</p></li><li><b>Photograph</b><p><a class="" href="https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg" target="_blank" rel="noopener noreferrer">Doyle of London <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 <i data-i="out"></i></a></p></li></ul></details>
-            <nav class="next" aria-label="Chapter 18"><a href="#overleaf" aria-label="Previous, Turn the page for the children"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 19"><a href="#overleaf" aria-label="Previous, Turn the page for the children"><i data-i="left"></i></a>
             <a href="#paper-round"><span>A bus driver and a paper round</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="paper-round" data-route="gillian" data-number="19" aria-labelledby="paper-round-title">
+        </div></article><article id="paper-round" data-route="gillian" data-number="20" aria-labelledby="paper-round-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>19 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>20 / 24</span></div>
             <p class="label date">September 1939 · Moorside Road, Downham</p>
             <h2 tabindex="-1" id="paper-round-title">A bus driver and a paper round</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Douglas’s dad</span> <i data-i="tree"></i></button>
@@ -894,13 +920,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Moorside%20Road%2C%20Downham%2C%20Bromley%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/61596/records/7952190" target="_blank" rel="noopener noreferrer">The 1939 Register <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/1558/records/18420578" target="_blank" rel="noopener noreferrer">Edgar Wallace at St Andrew’s <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a><p class="reason">The Register gives Leonard’s employer as the London Passenger Transport Board. The baptism index spells the surname Burtlett, but Edgar Wallace has the same birthday as the paper boy. We don’t know Leonard’s route or what model he drove.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The Register gives Leonard’s employer as the London Passenger Transport Board. The baptism index spells the surname Burtlett, but Edgar Wallace has the same birthday as the paper boy. We don’t know Leonard’s route or what model he drove.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/61596/records/7952190" target="_blank" rel="noopener noreferrer">The 1939 Register <i data-i="out"></i></a></b><p>RG 101/393C, Lewisham, schedule 211, lines 19–21. Search for Leonard Gartlett in the index. The presbytery is a separate household, schedule 210.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1558/records/18420578" target="_blank" rel="noopener noreferrer">Edgar Wallace at St Andrew’s <i data-i="out"></i></a></b><p>Peckham, 15 August 1923. The baptism index reads Burtlett. The birthday, 14 July 1923, agrees with Wallace’s in the Register.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/67174429" target="_blank" rel="noopener noreferrer">The Camberwell marriage index <i data-i="out"></i></a></b><p>Lilian Hyson and Leonard E Bartlett, July to September 1921, volume 1d, page 1976. The day and the register office come from the family.</p><small>Ancestry · A subscription may be needed</small></li></ul></details>
-            <nav class="next" aria-label="Chapter 19"><a href="#waterman" aria-label="Previous, A waterman on the Old Kent Road"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 20"><a href="#waterman" aria-label="Previous, A waterman on the Old Kent Road"><i data-i="left"></i></a>
             <a href="#jack"><span>The name he signed</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="jack" data-route="gillian" data-number="20" aria-labelledby="jack-title">
+        </div></article><article id="jack" data-route="gillian" data-number="21" aria-labelledby="jack-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>20 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>21 / 24</span></div>
             <p class="label date">17 December 1911 · Southwark</p>
             <h2 tabindex="-1" id="jack-title">The name he signed</h2>
             <button data-person="connie" class="whom">Constance Edith Barnard<span>Gillian’s mum</span> <i data-i="tree"></i></button>
@@ -918,13 +944,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=St%20George%20the%20Martyr%2C%20Borough%20High%20Street%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a> · Family notes and photographs<br>Photograph by <a class="" href="https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg" target="_blank" rel="noopener noreferrer">LoopZilla <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0 <i data-i="out"></i></a><p class="reason">The church register has Jack twice, in the entry and in the signature. Connie’s birth index has Lansdowne. A spelling can change even within one generation.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The church register has Jack twice, in the entry and in the signature. Connie’s birth index has Lansdowne. A spelling can change even within one generation.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a></b><p>Southwark, marriage register, 17 December 1911, page 156, entry 312. Walter’s father is recorded as William Barnard, decorator, deceased.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a></b><p>Lambeth, July to September 1921, volume 1d, page 502. The index spells her mother’s maiden name Lansdowne.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a></b><p>St George the Martyr West, Southwark, 1911, RG 14/1780, schedule 229. Six people, four rooms and an occupation for each of them.</p><small>Ancestry · A subscription may be needed</small></li><li><b>Family notes and photographs</b><p>Names, family relationships and captions passed down in the family. Only the details relevant to this chapter are given here.</p></li><li><b>Photograph</b><p><a class="" href="https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg" target="_blank" rel="noopener noreferrer">LoopZilla <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0 <i data-i="out"></i></a></p></li></ul></details>
-            <nav class="next" aria-label="Chapter 20"><a href="#paper-round" aria-label="Previous, A bus driver and a paper round"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 21"><a href="#paper-round" aria-label="Previous, A bus driver and a paper round"><i data-i="left"></i></a>
             <a href="#four-rooms"><span>Six trades in four rooms</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="four-rooms" data-route="gillian" data-number="21" aria-labelledby="four-rooms-title">
+        </div></article><article id="four-rooms" data-route="gillian" data-number="22" aria-labelledby="four-rooms-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>21 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>22 / 24</span></div>
             <p class="label date">April 1911 · Southwark</p>
             <h2 tabindex="-1" id="four-rooms-title">Six trades in four rooms</h2>
             <button data-person="jane" class="whom">Jane Johnson<span>Elizabeth’s mum</span> <i data-i="tree"></i></button>
@@ -939,13 +965,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Borough%20High%20Street%2C%20Southwark%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a> · Family notes and photographs<p class="reason">William named four grown-up children at home. The form says there had been eight children in all, six of them still living. It doesn’t tell us the size of the rooms or where Jane kept her work.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">William named four grown-up children at home. The form says there had been eight children in all, six of them still living. It doesn’t tell us the size of the rooms or where Jane kept her work.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a></b><p>St George the Martyr West, Southwark, 1911, RG 14/1780, schedule 229. Six people, four rooms and an occupation for each of them.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a></b><p>Southwark, marriage register, 17 December 1911, page 156, entry 312. Walter’s father is recorded as William Barnard, decorator, deceased.</p><small>Ancestry · A subscription may be needed</small></li><li><b>Family notes and photographs</b><p>Names, family relationships and captions passed down in the family. Only the details relevant to this chapter are given here.</p></li></ul></details>
-            <nav class="next" aria-label="Chapter 21"><a href="#jack" aria-label="Previous, The name he signed"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 22"><a href="#jack" aria-label="Previous, The name he signed"><i data-i="left"></i></a>
             <a href="#the-mason"><span>Two names under B</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="the-mason" data-route="gillian" data-number="22" aria-labelledby="the-mason-title">
+        </div></article><article id="the-mason" data-route="gillian" data-number="23" aria-labelledby="the-mason-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>22 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>23 / 24</span></div>
             <p class="label date">1855 · Brentwood, Essex</p>
             <h2 tabindex="-1" id="the-mason-title">Two names under B</h2>
             <button data-person="decorator" class="whom">William Barnard<span>Walter’s dad</span> <i data-i="tree"></i></button>
@@ -960,13 +986,13 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:365553/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">The original directory page <i data-i="out"></i></a><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Brentwood%2C%20Essex%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a> · <a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:365553/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">The two Barnards in Brentwood <i data-i="out"></i></a> · <a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:361746/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">Milliners and dressmakers <i data-i="out"></i></a> · <a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:361839/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">Stone and marble masons <i data-i="out"></i></a> · Family notes and photographs<p class="reason">George’s unusual middle name and his trade agree with the family account. The directory cannot tell us whether he was William’s father, or how Susan fitted in. The family gives Catherine as George’s wife.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">George’s unusual middle name and his trade agree with the family account. The directory cannot tell us whether he was William’s father, or how Susan fitted in. The family gives Catherine as George’s wife.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a></b><p>Southwark, marriage register, 17 December 1911, page 156, entry 312. Walter’s father is recorded as William Barnard, decorator, deceased.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:365553/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">The two Barnards in Brentwood <i data-i="out"></i></a></b><p>Post Office Directory, Essex, 1855, page 23, left column. The entries come just below Baker, the pork butcher. University of Leicester.</p></li><li><b><a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:361746/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">Milliners and dressmakers <i data-i="out"></i></a></b><p>The same directory, page 1292, middle column, lists Mrs S Barnard in Brentwood.</p></li><li><b><a class="" href="https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:361839/full/1990,/0/default.jpg" target="_blank" rel="noopener noreferrer">Stone and marble masons <i data-i="out"></i></a></b><p>The same directory, page 1385, middle column. Look for G R Barnard between Bannister and Barnes.</p></li><li><b>Family notes and photographs</b><p>Names, family relationships and captions passed down in the family. Only the details relevant to this chapter are given here.</p></li></ul></details>
-            <nav class="next" aria-label="Chapter 22"><a href="#four-rooms" aria-label="Previous, Six trades in four rooms"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 23"><a href="#four-rooms" aria-label="Previous, Six trades in four rooms"><i data-i="left"></i></a>
             <a href="#the-wig"><span>A head of hair</span> <i data-i="arrow"></i></a></nav>
           </div>
-        </div></article><article id="the-wig" data-route="gillian" data-number="23" aria-labelledby="the-wig-title">
+        </div></article><article id="the-wig" data-route="gillian" data-number="24" aria-labelledby="the-wig-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>23 / 23</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>24 / 24</span></div>
             <p class="label date">1911 · Southwark</p>
             <h2 tabindex="-1" id="the-wig-title">A head of hair</h2>
             <button data-person="elizabeth" class="whom">Elizabeth Alice Lansdown<span>Connie’s mum</span> <i data-i="tree"></i></button>
@@ -981,7 +1007,7 @@ dialog::backdrop{background:#201c16a8}
             <div class="more"><a class="go" href="https://www.rsc.org.uk/news/archive/behind-the-scenes-of-troilus-and-cressida/behind-the-scenes-with-the-wig-team" target="_blank" rel="noopener noreferrer">Inside the wig workshop <i data-i="out"></i></a></div>
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a> · <a class="" href="https://www.rsc.org.uk/news/archive/behind-the-scenes-of-troilus-and-cressida/behind-the-scenes-with-the-wig-team" target="_blank" rel="noopener noreferrer">Making a stage wig today <i data-i="out"></i></a><p class="reason">William’s form identifies the trade. There is no theatre or performer named on it. The Royal Shakespeare Company describes its own present-day workshop, many years after Elizabeth’s time.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">William’s form identifies the trade. There is no theatre or performer named on it. The Royal Shakespeare Company describes its own present-day workshop, many years after Elizabeth’s time.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/2352/records/3087862" target="_blank" rel="noopener noreferrer">William Lansdown’s census return <i data-i="out"></i></a></b><p>St George the Martyr West, Southwark, 1911, RG 14/1780, schedule 229. Six people, four rooms and an occupation for each of them.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/1623/records/7548444" target="_blank" rel="noopener noreferrer">The signatures at St George the Martyr <i data-i="out"></i></a></b><p>Southwark, marriage register, 17 December 1911, page 156, entry 312. Walter’s father is recorded as William Barnard, decorator, deceased.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a></b><p>Lambeth, July to September 1921, volume 1d, page 502. The index spells her mother’s maiden name Lansdowne.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.rsc.org.uk/news/archive/behind-the-scenes-of-troilus-and-cressida/behind-the-scenes-with-the-wig-team" target="_blank" rel="noopener noreferrer">Making a stage wig today <i data-i="out"></i></a></b><p>The Royal Shakespeare Company’s wig department describes the work for Troilus and Cressida. This is a modern comparison.</p></li></ul></details>
-            <nav class="next" aria-label="Chapter 23"><a href="#the-mason" aria-label="Previous, Two names under B"><i data-i="left"></i></a>
+            <nav class="next" aria-label="Chapter 24"><a href="#the-mason" aria-label="Previous, Two names under B"><i data-i="left"></i></a>
             <a href="#home"><span>Back to the cover</span> <i data-i="arrow"></i></a></nav>
           </div>
         </div></article></div>
@@ -1205,7 +1231,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
 <script>
 (()=>{
 'use strict'
-const album={"people":{"mum":["Mum","","","Mum"],"john":["John Logan Riches","mum","Dad","John"],"gillian":["Gillian","mum","Mum","Gillian"],"alex":["Alexander Francis Riches","john","Dad","Alexander"],"winnie":["Winifred Lillian Nuthall","john","Mum","Winifred"],"mabel":["Mabel Stow","alex","Mum","Mabel"],"william":["William Edward Riches","alex","Dad","William"],"harry":["Harry Sidney Nuthall","winnie","Dad","Harry"],"ada":["Ada Victoria Colls","winnie","Mum","Ada"],"henry":["Henry Chapman Nuthall","harry","Dad","Henry"],"alice":["Alice Adeline Wright","harry","Mum","Alice"],"lilian":["Lilian Margaret Nuthall","harry","Sister","Lilian"],"helena":["Helena Adine Nuthall","harry","Sister","Helena"],"edwin":["Edwin Walter Nuthall","harry","Brother","Edwin"],"nevil":["Nevil Nuthall","henry","Likely dad","Nevil"],"hannah":["Hannah Simons","henry","Likely mum","Hannah"],"victor":["Herbert Victor Nuthall","harry","Brother","Victor"],"will":["William Robert Stanley Nuthall","harry","Brother","William"],"logan":["John Logan Colls","ada","Likely dad","John Logan"],"victoria":["Victoria Mills","ada","Likely mum","Victoria"],"thomas":["Thomas Reeve Colls","logan","Dad","Thomas"],"stanley":["Stanley Colls","ada","Possible cousin","Stanley"],"douglas":["Douglas Leonard Bartlett","gillian","Dad","Douglas"],"connie":["Constance Edith Barnard","gillian","Mum","Connie"],"leonard":["Leonard Edward Bartlett","douglas","Dad","Leonard"],"lil":["Lilian Hyson","douglas","Mum","Lilian"],"bartlett":["William Arthur Bartlett","leonard","Dad","William"],"ford":["Alice Ford","leonard","Mum","Alice"],"hyson":["Samuel William Hyson","lil","Likely dad","Samuel"],"fisher":["Mary Ann Fisher","lil","Likely mum","Mary Ann"],"wallace":["Edgar Wallace Bartlett","douglas","Brother","Wallace"],"elizabeth":["Elizabeth Alice Lansdown","connie","Mum","Elizabeth"],"walter":["Walter Jack Barnard","connie","Dad","Walter"],"polisher":["William Lansdown","elizabeth","Dad","William"],"jane":["Jane Johnson","elizabeth","Mum","Jane"],"matilda":["Matilda Lansdown","elizabeth","Sister","Matilda"],"joseph":["Joseph Lansdown","elizabeth","Brother","Joseph"],"alfred":["Alfred George Lansdown","elizabeth","Brother","Alfred"],"decorator":["William Barnard","walter","Dad","William"],"mason":["George Roach Barnard","decorator","Possible dad","George"]},"chapters":[{"slug":"three-minutes","group":"john","person":"john","title":"Three minutes to pack","when":"About 1997","town":"Rwanda to Burundi","also":[],"place":""},{"slug":"the-ceiling","group":"john","person":"john","title":"The hole in the ceiling","when":"Burundi, about 2016","town":"Bujumbura","also":[],"place":"Bujumbura, Burundi"},{"slug":"bentham-road","group":"john","person":"alex","title":"Number 100, Bentham Road","when":"1913–1937","town":"East London","also":["william","mabel","winnie"],"place":"Bentham Road, London E9, United Kingdom"},{"slug":"the-school","group":"john","person":"winnie","title":"Back to Harleston","when":"1911 and after","town":"Norfolk","also":["harry","ada","lilian","henry","alice"],"place":"The Thoroughfare, Harleston, Norfolk, UK"},{"slug":"the-dairy","group":"john","person":"nevil","title":"The other Henry","when":"1861–1881","town":"Great Yarmouth","also":["hannah","henry","harry"],"place":"Market Place, Great Yarmouth, Norfolk, UK"},{"slug":"carriage","group":"john","person":"helena","title":"The girl who fell out of a train","when":"April 1881","town":"Near Carlton Colville","also":["henry"],"place":"Carlton Colville, Suffolk, UK"},{"slug":"the-cart","group":"john","person":"henry","title":"The price of a bridge toll","when":"1903–1907","town":"Harleston and Homersfield","also":["alice"],"place":"Homersfield Bridge, Suffolk, UK"},{"slug":"butter-dish","group":"john","person":"harry","title":"A butter dish and a table lamp","when":"1894","town":"Harleston","also":["henry"],"place":"The Swan Hotel, Harleston, Norfolk, UK"},{"slug":"two-shillings","group":"john","person":"victor","title":"Two shillings and threepence","when":"1898–1901","town":"Harleston","also":["will","harry","helena","lilian"],"place":""},{"slug":"cash-book","group":"john","person":"harry","title":"One creditor came","when":"1907–1908","town":"London Road, Harleston","also":["ada"],"place":"London Road, Harleston, Norfolk, UK"},{"slug":"osaka","group":"john","person":"edwin","title":"Twice in the same pond","when":"1900–1918","town":"Harleston Common","also":[],"place":"Menin Gate, Ieper, Belgium"},{"slug":"john-logan","group":"john","person":"logan","title":"The other John Logan","when":"1837–1868","town":"Aylsham and Newport","also":["ada","thomas","victoria"],"place":"Newport, Essex, UK"},{"slug":"khartoum","group":"john","person":"stanley","title":"Tennis at 105 degrees","when":"Good Friday, 1914","town":"Khartoum","also":[],"place":"Khartoum, Sudan"},{"slug":"two-dates","group":"gillian","person":"gillian","title":"One wedding, two dates","when":"Winter 1943","town":"Lewisham","also":["douglas","connie","leonard","lil"],"place":"Lewisham, London, UK"},{"slug":"thirteen-days","group":"gillian","person":"lil","title":"Thirteen days to go","when":"19 June 1921","town":"Peckham and Brockley","also":["leonard","douglas","hyson","fisher"],"place":"Peckham, London, UK"},{"slug":"two-weddings","group":"gillian","person":"leonard","title":"Saturday in Walworth, Sunday in Camberwell","when":"2–3 August 1890","town":"South London","also":["lil","hyson","fisher","bartlett","ford"],"place":"Surrey Square, Walworth, London, UK"},{"slug":"overleaf","group":"gillian","person":"leonard","title":"Turn the page for the children","when":"1901","town":"4 Bradshaw Street, Peckham","also":["bartlett","ford"],"place":"Leyton Square, Peckham, London, UK"},{"slug":"waterman","group":"gillian","person":"bartlett","title":"A waterman on the Old Kent Road","when":"1921","town":"South London","also":["leonard"],"place":"Gasholder 13, Old Kent Road, London, UK"},{"slug":"paper-round","group":"gillian","person":"leonard","title":"A bus driver and a paper round","when":"September 1939","town":"Moorside Road, Downham","also":["lil","wallace"],"place":"Moorside Road, Downham, Bromley, UK"},{"slug":"jack","group":"gillian","person":"connie","title":"The name he signed","when":"17 December 1911","town":"Southwark","also":["elizabeth","walter","decorator"],"place":"St George the Martyr, Borough High Street, London, UK"},{"slug":"four-rooms","group":"gillian","person":"jane","title":"Six trades in four rooms","when":"April 1911","town":"Southwark","also":["polisher","matilda","joseph","alfred","elizabeth"],"place":"Borough High Street, Southwark, London, UK"},{"slug":"the-mason","group":"gillian","person":"decorator","title":"Two names under B","when":"1855","town":"Brentwood, Essex","also":["mason","walter"],"place":"Brentwood, Essex, UK"},{"slug":"the-wig","group":"gillian","person":"elizabeth","title":"A head of hair","when":"1911","town":"Southwark","also":["polisher","connie"],"place":""}],"images":{"collection":["The children’s list in the parish magazine, 1898. W. and V. are just below Ethel Chappell.","\u003ca class=\"\" href=\"https://archive.org/details/1898-home-words-for-heart-hearth.-the-redenhall-harleston-wortwell-parish-magazi/page/n332/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Home Words, Redenhall, Harleston and Wortwell \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"market":["Great Yarmouth market in the 1890s. The spire of St Nicholas’s rises above the stalls.","\u003ca class=\"\" href=\"https://www.loc.gov/resource/ppmsc.09028/\" target=\"_blank\" rel=\"noopener noreferrer\">Library of Congress, Photochrom collection, no. 10246 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_market%2C_Yarmouth%2C_England-LCCN2002708287.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"road":["Bunting over The Thoroughfare, Harleston, in April 2021.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:-2021-04-24_The_Thoroughfare%2C_Harleston%2C_Norfolk.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Hilton \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"shore":["Bujumbura and Lake Tanganyika, seen from the hills in 2006.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Bujumbura.JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Attributed to Tequendamia \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Public domain"],"works":["The iron frame of gasholder no. 13 at the Old Kent Road works in 2022.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Doyle of London \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"bank":["St George the Martyr, Southwark, on a December evening in 2007.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">LoopZilla \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"menin":["The Menin Gate in Ypres, photographed in 2007. Edwin’s name is among those on the memorial.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_Menin_Gate_Memorial_in_leper_%28Ypres%29%2C_Belgium_%281059339251%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jim Linwood \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"colls":["The Sudan detachment of the Royal Army Medical Corps. Staff-Serjeant Colls stands at the far right of the middle row.","\u003ca class=\"\" href=\"https://archive.org/details/jramc-1914-vol23/page/n687/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of the Royal Army Medical Corps, 1914 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Corps News, p. 9"]}}
+const album={"people":{"mum":["Mum","","","Mum"],"john":["John Logan Riches","mum","Dad","John"],"gillian":["Gillian","mum","Mum","Gillian"],"alex":["Alexander Francis Riches","john","Dad","Alexander"],"winnie":["Winifred Lillian Nuthall","john","Mum","Winifred"],"mabel":["Mabel Stow","alex","Mum","Mabel"],"william":["William Edward Riches","alex","Dad","William"],"harry":["Harry Sidney Nuthall","winnie","Dad","Harry"],"ada":["Ada Victoria Colls","winnie","Mum","Ada"],"henry":["Henry Chapman Nuthall","harry","Dad","Henry"],"alice":["Alice Adeline Wright","harry","Mum","Alice"],"lilian":["Lilian Margaret Nuthall","harry","Sister","Lilian"],"helena":["Helena Adine Nuthall","harry","Sister","Helena"],"edwin":["Edwin Walter Nuthall","harry","Brother","Edwin"],"nevil":["Nevil Nuthall","henry","Likely dad","Nevil"],"hannah":["Hannah Simons","henry","Likely mum","Hannah"],"victor":["Herbert Victor Nuthall","harry","Brother","Victor"],"will":["William Robert Stanley Nuthall","harry","Brother","William"],"logan":["John Logan Colls","ada","Likely dad","John Logan"],"victoria":["Victoria Mills","ada","Likely mum","Victoria"],"thomas":["Thomas Reeve Colls","logan","Dad","Thomas"],"stanley":["Stanley Colls","ada","Possible cousin","Stanley"],"douglas":["Douglas Leonard Bartlett","gillian","Dad","Douglas"],"connie":["Constance Edith Barnard","gillian","Mum","Connie"],"leonard":["Leonard Edward Bartlett","douglas","Dad","Leonard"],"lil":["Lilian Hyson","douglas","Mum","Lilian"],"bartlett":["William Arthur Bartlett","leonard","Dad","William"],"ford":["Alice Ford","leonard","Mum","Alice"],"hyson":["Samuel William Hyson","lil","Likely dad","Samuel"],"fisher":["Mary Ann Fisher","lil","Likely mum","Mary Ann"],"wallace":["Edgar Wallace Bartlett","douglas","Brother","Wallace"],"elizabeth":["Elizabeth Alice Lansdown","connie","Mum","Elizabeth"],"walter":["Walter Jack Barnard","connie","Dad","Walter"],"polisher":["William Lansdown","elizabeth","Dad","William"],"jane":["Jane Johnson","elizabeth","Mum","Jane"],"matilda":["Matilda Lansdown","elizabeth","Sister","Matilda"],"joseph":["Joseph Lansdown","elizabeth","Brother","Joseph"],"alfred":["Alfred George Lansdown","elizabeth","Brother","Alfred"],"decorator":["William Barnard","walter","Dad","William"],"mason":["George Roach Barnard","decorator","Possible dad","George"]},"chapters":[{"slug":"three-minutes","group":"john","person":"john","title":"Three minutes to pack","when":"About 1997","town":"Rwanda to Burundi","also":[],"place":""},{"slug":"the-ceiling","group":"john","person":"john","title":"The hole in the ceiling","when":"Burundi, about 2016","town":"Bujumbura","also":[],"place":"Bujumbura, Burundi"},{"slug":"bentham-road","group":"john","person":"alex","title":"Number 100, Bentham Road","when":"1913–1937","town":"East London","also":["william","mabel","winnie"],"place":"Bentham Road, London E9, United Kingdom"},{"slug":"the-school","group":"john","person":"winnie","title":"Back to Harleston","when":"1911 and after","town":"Norfolk","also":["harry","ada","lilian","henry","alice"],"place":"The Thoroughfare, Harleston, Norfolk, UK"},{"slug":"the-dairy","group":"john","person":"nevil","title":"The other Henry","when":"1861–1881","town":"Great Yarmouth","also":["hannah","henry","harry"],"place":"Market Place, Great Yarmouth, Norfolk, UK"},{"slug":"carriage","group":"john","person":"helena","title":"The girl who fell out of a train","when":"April 1881","town":"Near Carlton Colville","also":["henry"],"place":"Carlton Colville, Suffolk, UK"},{"slug":"the-cart","group":"john","person":"henry","title":"The price of a bridge toll","when":"1903–1907","town":"Harleston and Homersfield","also":["alice"],"place":"Homersfield Bridge, Suffolk, UK"},{"slug":"butter-dish","group":"john","person":"harry","title":"A butter dish and a table lamp","when":"1894","town":"Harleston","also":["henry"],"place":"The Swan Hotel, Harleston, Norfolk, UK"},{"slug":"two-shillings","group":"john","person":"victor","title":"Two shillings and threepence","when":"1898–1901","town":"Harleston","also":["will","harry","helena","lilian"],"place":""},{"slug":"cash-book","group":"john","person":"harry","title":"One creditor came","when":"1907–1908","town":"London Road, Harleston","also":["ada"],"place":"London Road, Harleston, Norfolk, UK"},{"slug":"osaka","group":"john","person":"edwin","title":"Twice in the same pond","when":"1900–1918","town":"Harleston Common","also":[],"place":"Menin Gate, Ieper, Belgium"},{"slug":"john-logan","group":"john","person":"logan","title":"The other John Logan","when":"1837–1868","town":"Aylsham and Newport","also":["ada","thomas","victoria"],"place":"Newport, Essex, UK"},{"slug":"khartoum","group":"john","person":"stanley","title":"Tennis at 105 degrees","when":"Good Friday, 1914","town":"Khartoum","also":[],"place":"Khartoum, Sudan"},{"slug":"two-dates","group":"gillian","person":"gillian","title":"One wedding, two dates","when":"Winter 1943","town":"Lewisham","also":["douglas","connie","leonard","lil"],"place":"Lewisham, London, UK"},{"slug":"thirteen-days","group":"gillian","person":"lil","title":"Thirteen days to go","when":"19 June 1921","town":"Peckham and Brockley","also":["leonard","douglas","hyson","fisher"],"place":"Peckham, London, UK"},{"slug":"sea-view","group":"gillian","person":"lil","title":"One of the best bedrooms","when":"About 1921","town":"Cliftonville, Margate","also":[],"place":"79 Eastern Esplanade, Cliftonville, Margate, Kent CT9 2JP, UK"},{"slug":"two-weddings","group":"gillian","person":"leonard","title":"Saturday in Walworth, Sunday in Camberwell","when":"2–3 August 1890","town":"South London","also":["lil","hyson","fisher","bartlett","ford"],"place":"Surrey Square, Walworth, London, UK"},{"slug":"overleaf","group":"gillian","person":"leonard","title":"Turn the page for the children","when":"1901","town":"4 Bradshaw Street, Peckham","also":["bartlett","ford"],"place":"Leyton Square, Peckham, London, UK"},{"slug":"waterman","group":"gillian","person":"bartlett","title":"A waterman on the Old Kent Road","when":"1921","town":"South London","also":["leonard"],"place":"Gasholder 13, Old Kent Road, London, UK"},{"slug":"paper-round","group":"gillian","person":"leonard","title":"A bus driver and a paper round","when":"September 1939","town":"Moorside Road, Downham","also":["lil","wallace"],"place":"Moorside Road, Downham, Bromley, UK"},{"slug":"jack","group":"gillian","person":"connie","title":"The name he signed","when":"17 December 1911","town":"Southwark","also":["elizabeth","walter","decorator"],"place":"St George the Martyr, Borough High Street, London, UK"},{"slug":"four-rooms","group":"gillian","person":"jane","title":"Six trades in four rooms","when":"April 1911","town":"Southwark","also":["polisher","matilda","joseph","alfred","elizabeth"],"place":"Borough High Street, Southwark, London, UK"},{"slug":"the-mason","group":"gillian","person":"decorator","title":"Two names under B","when":"1855","town":"Brentwood, Essex","also":["mason","walter"],"place":"Brentwood, Essex, UK"},{"slug":"the-wig","group":"gillian","person":"elizabeth","title":"A head of hair","when":"1911","town":"Southwark","also":["polisher","connie"],"place":""}],"images":{"collection":["The children’s list in the parish magazine, 1898. W. and V. are just below Ethel Chappell.","\u003ca class=\"\" href=\"https://archive.org/details/1898-home-words-for-heart-hearth.-the-redenhall-harleston-wortwell-parish-magazi/page/n332/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Home Words, Redenhall, Harleston and Wortwell \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"market":["Great Yarmouth market in the 1890s. The spire of St Nicholas’s rises above the stalls.","\u003ca class=\"\" href=\"https://www.loc.gov/resource/ppmsc.09028/\" target=\"_blank\" rel=\"noopener noreferrer\">Library of Congress, Photochrom collection, no. 10246 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_market%2C_Yarmouth%2C_England-LCCN2002708287.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"road":["Bunting over The Thoroughfare, Harleston, in April 2021.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:-2021-04-24_The_Thoroughfare%2C_Harleston%2C_Norfolk.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Hilton \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"shore":["Bujumbura and Lake Tanganyika, seen from the hills in 2006.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Bujumbura.JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Attributed to Tequendamia \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Public domain"],"works":["The iron frame of gasholder no. 13 at the Old Kent Road works in 2022.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Doyle of London \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"bank":["St George the Martyr, Southwark, on a December evening in 2007.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">LoopZilla \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"menin":["The Menin Gate in Ypres, photographed in 2007. Edwin’s name is among those on the memorial.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_Menin_Gate_Memorial_in_leper_%28Ypres%29%2C_Belgium_%281059339251%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jim Linwood \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"colls":["The Sudan detachment of the Royal Army Medical Corps. Staff-Serjeant Colls stands at the far right of the middle row.","\u003ca class=\"\" href=\"https://archive.org/details/jramc-1914-vol23/page/n687/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of the Royal Army Medical Corps, 1914 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Corps News, p. 9"]}}
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2134,7 +2160,7 @@ drawings.keys=p=>{
    q.poly([-82,-142,-35,-187,36,-187,82,-142,82,138,49,183,-48,183,-82,138],berry,3.4)
    q.rect(-68,-129,136,264,cap,3);q.rect(-62,-123,124,251,null,1.4,bronze)
    q.disk(0,-161,15,15,bronze,2.2);q.disk(0,-161,9,9,cap,2)
-   q.text(0,-57,'KINGSCLIFF',18,{weight:660,track:.1,col:berry})
+   q.text(0,-57,'KINGSCLIFFE',17,{weight:660,track:.1,col:berry})
    q.text(0,-17,'Hotel',33,{style:'italic'})
    redMark(q,-35,-1,72)
    q.text(0,41,'Margate',25,{style:'italic'});q.text(0,96,'✧',30,{col:bronze})
@@ -2321,6 +2347,132 @@ drawings.wig=p=>{
    q.l(0,-62,-4,67,4.5);slab(q,-13,31,21,162,wood,.84,3)
  })
  p.bez(688,658,972,715,913,497,732,524,2.5,.71,wood)
+}
+
+// Still life for the Margate chapter. The view is imagined from inside the room.
+function chinaSet(p,x,y,s){
+ p.at(x,y,s,0,q=>{
+   q.shade(4,78,136,14,96,wood)
+   q.disk(0,74,72,10,stone,1.8)
+   q.disk(0,72,62,6,white,2.3)
+   const basin=[-139,1,-136,21,-129,37,-114,54,-90,65,-65,72,-30,75,0,76,34,75,70,71,95,63,118,51,132,32,138,16,140,0]
+   q.poly(basin,white,3.5)
+   q.tone([-138,5,-121,22,-92,36,-63,43,-12,49,51,51,124,32,104,57,70,70,41,74,-13,75,-59,72,-99,62,-124,46,-134,27],sea,.24,4.2,-1.09,.43,1.26,blue)
+   for(let j=0;j<5;j++){
+     q.arc(0,j*4+3,138-j*1.42,24+j*.4,j===1?3:1.2,.84,j===1?blue:sea,.02,Math.PI-.05)
+   }
+   q.disk(0,0,141,25,white,2.75)
+   q.disk(0,0,132,20,air,1.9,blue,.4)
+   q.arc(0,0,126,16,1.2,.8,lightInk,Math.PI,TAU)
+   q.shade(-15,1,86,13,43,blue)
+   // Loop handle and the slightly uneven lip of the ewer.
+   for(const [w,c] of [[18,graphite],[12,white],[3,air]]){
+    q.bez(38,-146,117,-179,81,-126,57,-48,w,.99,c)
+   }
+   q.bez(44,-144,98,-172,84,-123,64,-64,1.5,.62,blue)
+   let belly=[]
+   const curve=(x1,y1,cx,cy,dx,dy,ex,ey)=>{
+    for(let j=0;j<22;j++){
+     let t=j/22,r=1-t
+     belly.push(x1*r**3+3*r*r*t*cx+3*r*t*t*dx+ex*t**3,y1*r**3+3*r*r*t*cy+3*r*t*t*dy+ey*t**3)
+    }
+   }
+   curve(-53,10,-74,-36,-18,-83,-44,-136)
+   curve(-44,-136,-49,-145,-77,-150,-78,-174)
+   curve(-78,-174,-36,-181,-24,-150,54,-154)
+   curve(54,-154,48,-130,20,-123,37,-85)
+   curve(37,-85,46,-56,65,-26,52,10)
+   curve(52,10,33,18,-22,19,-53,10)
+   q.poly(belly,white,3.3)
+   q.tone([-50,9,-54,-12,-48,-35,-33,-80,-31,-109,-38,-133,-67,-155,-76,-170,-20,-150,13,-145,-7,-127,-16,-95,-15,-68,-23,-41,-28,-2,-24,13],sea,.25,4,-1.04,.4,1.3,blue)
+   q.bez(-29,-116,-14,-81,-57,-31,-42,4,2,.69,sea)
+   q.bez(37,-98,26,-69,64,-32,48,6,3.5,.4,air)
+   q.bez(2,-98,8,-70,-8,-37,4,-13,4,.97,white)
+   q.bez(-76,-173,-27,-158,-51,-118,54,-154,3,.8,ink)
+   q.bez(-71,-173,-48,-176,-31,-143,48,-152,4,.6,sea)
+   q.bez(-55,-140,-29,-115,27,-127,51,-142,2.3,.86,blue)
+   q.bez(-32,-105,-12,-95,7,-99,29,-105,1.6,.61,blue)
+   q.arc(0,1,137,25,2,.9,blue,0,Math.PI)
+   q.bez(91,33,81,47,70,54,48,59,3,.9,white)
+ })
+}
+drawings.jugs=p=>{
+ // Sashes, lawn and a sliver of the water beyond the railings.
+ clouds(p,598,126,.77)
+ p.hatch([438,196,879,196,879,313,424,320],3.9,.012,1.72,.37,sea)
+ p.l(412,195,884,195,2,.94,blue)
+ for(let i=0;i<137;i++){
+   const x=p.f(438,847),y=p.f(198,310)
+   p.l(x,y,x+p.f(7,56),y+p.around(1.4),p.f(.8,2.6),p.f(.36,.92),p.r()<.5?white:sea)
+ }
+ birds(p,549,135,.88,3)
+ p.l(739,183,739,219,1.45,.89)
+ p.poly([737,185,721,216,737,215],white,1.3,blue)
+ p.poly([743,186,743,215,756,215],cap,1.2,wood)
+ p.poly([716,217,761,217,752,224,724,224],blue,1)
+ p.shade(734,228,32,4,18,sea)
+ part(p,[414,309,876,294,868,393,414,404],field,.27,5,-.16,1,field)
+ for(let i=0;i<41;i++){
+   let x=420+i*11,y=309-i*.36
+   p.l(x,y,x,y-19,1.44,.79,blue)
+ }
+ p.l(420,289,875,274,2.2,.74,blue)
+ p.l(406,78,406,404,3.5,.91)
+ p.l(414,86,414,399,2.2,.86)
+ p.line([400,85,626,69,883,84,883,412],4,.83)
+ for(let [x,w] of [[417,10],[626,22],[854,14]]){
+   slab(p,x,78,w,323,cap,.52,5,-1.2,2.1)
+   p.l(x+5,81,x+5,399,1,.83)
+ }
+ part(p,[414,165,628,160,856,166,854,178,628,172,414,176],cap,.54,5,-.92,2.1)
+ part(p,[391,392,626,385,884,389,904,405,628,410,385,404],stone,.57)
+ p.line([397,409,633,419,893,410],2.5,.6)
+ // Cotton curtain with a narrow tie.
+ const cotton=[791,74,847,73,923,89,884,173,863,253,862,285,879,399,855,395,835,404,815,385,831,296,827,253,817,198]
+ p.poly(cotton,white,2.4,lightInk,.84,.95);p.hatch(cotton,7,-1.38,.96,.22,blue)
+ for(let j=0;j<11;j++){
+   let x=799+j*11
+   p.bez(x,79,x-4,119,835+j*3,217,833+j*2.3,273,p.f(1,2.6),p.f(.32,.67),j%3?lightInk:sea)
+   p.bez(835+j*2.3,278,840+j*2.3,307,813+j*5.6,362,818+j*5.6,393,1.55,.54,lightInk)
+ }
+ part(p,[827,264,865,259,867,278,830,283],field,.4,5,-.4)
+ p.bez(859,276,878,285,870,330,902,343,3,.87,wood)
+ p.shade(479,680,370,30,111,wood)
+ // The cupboard, towel and wooden splashback.
+ part(p,[158,478,754,475,754,672,158,672],wood,.85,4,-.94,3.8)
+ part(p,[754,479,840,437,837,623,754,672],wood,.82,3,-1.02)
+ for(let x of [176,460]){
+   slab(p,x,556,277,105,tan,.58,5,1.09)
+   p.rect(x+14,567,249,82,null,2.6)
+   p.rect(x+22,575,232,67,null,1.4)
+   let k=x===176?x+227:x+50
+   p.disk(k,603,12,12,bronze,2);p.disk(k,602,7,6,amber,1.9);p.disk(k-3,599,3,2,cap,0)
+ }
+ part(p,[209,409,850,409,757,539,128,539],stone,.56,5,0,3)
+ slab(p,128,539,629,14,wood,.88,3,-.8)
+ part(p,[757,539,850,409,850,423,757,553],wood,.92)
+ slab(p,209,287,547,140,wood,.79,4,-1.23)
+ slab(p,198,276,566,14,tan,.86,3,.67)
+ p.rect(222,303,522,111,null,1.9,graphite)
+ p.l(220,409,745,409,4,.6,soot)
+ p.shade(455,506,320,27,106)
+ chinaSet(p,316,438,1.01)
+ chinaSet(p,620,438,1.01)
+ // Ceramic soap dish with lid.
+ p.shade(463,511,61,8,28)
+ p.disk(467,503,55,11,white,2.4)
+ p.poly([418,497,413,487,519,487,513,501,500,506,441,507,425,504],white,2.1)
+ p.disk(466,487,53,11,cap,2)
+ p.disk(466,476,48,16,white,2)
+ p.arc(464,478,45,11,1.5,.78,sea,0,Math.PI)
+ p.disk(467,458,12,7,stone,2)
+ p.l(762,522,884,469,9,.82,wood)
+ p.disk(883,470,9,10,bronze)
+ const towel=[782,520,854,482,858,552,878,638,862,655,841,653,829,662,802,669,786,659]
+ p.poly(towel,white,2.5);p.hatch(towel,7,1.42,.86,.29,lightInk)
+ for(let j of [0,5,13])p.line([791,624+j,803,635+j,820,628+j,838,616+j,856,618+j,870,607+j],j===5?3.7:1.7,.75,berry)
+ for(let j=0;j<6;j++)p.bez(791+j*11,521-j*6,816+j*8,571-j*8,781+j*16,625,803+j*13,659-j*4,1.4,.45)
+ scribbles(p,441,688,598,29,55,wood)
 }
 
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>Array.from(e.querySelectorAll(s))
@@ -2630,7 +2782,7 @@ const regions={
    ['the-dairy',423,39,'Gt Yarmouth',-1],['john-logan',222,220,'Newport',-1],['the-school',355,112,'Harleston',-1],
    ['carriage',423,75,'Carlton Colville',-1],['the-cart',384,132,'Homersfield',1],
    ['butter-dish',328,147,'Races',-1],['cash-book',360,171,'London Rd',1],
-   ['the-mason',273,267,'Brentwood',1],['osaka',479,394,'Ypres',-1]],
+   ['the-mason',273,267,'Brentwood',1],['sea-view',384,307,'Margate',1],['osaka',479,394,'Ypres',-1]],
    art:'<path class="land" d="M9 40L174 50 205 71 234 66 226 38 241 20 294 11 370 15 415 40 438 71 428 135 416 168 379 195 375 208 338 215 321 233 332 267 289 297 356 288 389 300 397 322 363 341 342 370 306 375 250 399 170 417 105 411 91 391 49 408 16 409z"/>'+
      '<path d="M435 449Q380 408 418 378T540 340L540 450" class="land"/>'+
      '<path class="river" stroke-width="4" d="M31 241C97 212 84 282 132 280S199 271 206 294L277 297 342 288"/>'+
