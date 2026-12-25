@@ -105,6 +105,24 @@ body:has(dialog[open]){overflow:hidden}
 .join:before{content:'';position:absolute;inset:0 25% 50% 25%;border:1px solid var(--rule);border-top:0}
 .join:after{content:'';display:block;position:absolute;top:50%;bottom:0;left:50%;border-left:1px solid var(--rule)}
 #detail .person[aria-pressed=true]{background:#f4e2d7;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+#detail .treeHome{text-align:center;margin:6px 0 8px;padding-bottom:24px;border-bottom:1px solid var(--grid)}
+.treeCouple,.treeParents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,28px);position:relative}
+#detail .treeHome .person{width:100%;max-width:none;min-height:54px;padding:14px 5px 10px}
+#detail .treeCouple .person{min-height:68px;color:var(--red);background:#f5e6dc;box-shadow:inset 0 0 0 1px #963c2b66}
+#detail .treeCouple .person:last-child{color:#26574e;background:#e4eee6;box-shadow:inset 0 0 0 1px #26574e66}
+#detail .treeCouple .person strong{font-size:calc(clamp(22px,6.6vw,31px) * var(--text));letter-spacing:-.025em}
+#detail .treeCouple i{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;height:38px;width:34px;border-radius:50%;background:#fcf8f0;color:var(--warm);font:italic 24px/1 var(--serif);pointer-events:none}
+#detail .treeHome p{margin:16px 0 26px;text-wrap:balance;color:var(--warm);font:italic 410 calc(19px * var(--text))/1.3 var(--serif)}
+#detail .treeParents h4{margin:0;font:560 calc(16px * var(--text))/1.2 var(--sans);letter-spacing:0;text-transform:none}
+#detail .treeParents section:last-child h4{color:#26574e}
+#detail .treeParents .person{margin-top:10px;flex:1}
+.treeParents section{display:flex;flex-direction:column}
+@supports(grid-template-rows:subgrid){
+ .treeParents section{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+}
+#detail .treeHome .person:hover{box-shadow:inset 0 0 0 1.6px var(--red)}
+#detail .treeHome :is(.treeCouple .person:last-child,.treeParents section:last-child .person):hover{box-shadow:inset 0 0 0 1.6px #26574e}
+#detail .treeHome small{margin-top:20px;text-wrap:balance}
 #detail .treeNote{padding:20px 0 12px;min-height:140px}
 #detail .treeNote p{font-size:calc(20px * var(--text))}
 #detail .treeNote h3{font-size:26px}
@@ -3115,12 +3133,12 @@ const chapters=[
   note:'The Bells lived at 11 Royal Parade. The shop sign and the striped blind are the artist’s guess.',refs:['shop','street','booth']},
 
  {id:'workshop',part:'David’s family',name:'Four rooms at number 11',title:'Four rooms at <i>number 11</i>',when:'Blackheath, 1911',draw:'pedalScene',
-  copy:['If you were sending David’s uncle Walter Bell a birthday card in 1911, you could have addressed it care of his dad’s cycle shop.',
-  'The address was 11 Royal Parade, Blackheath. David’s grandparents, John Sidney and Mary Bell, lived there with their four children. John made bicycles at home and put down four rooms on the census form for the lot of them.',
-  'Walter was the eldest at eight. His brother Stanley was six, his sister Olive four and little Harold three. All four had been born in Blackheath.',
+  copy:['David’s grandad John Sidney Bell made bicycles at 11 Royal Parade in Blackheath. If you’d written to him at home, you’d have put exactly the same address on the envelope.',
+  'When John filled in the census form in 1911, he had to count the kitchen but leave out the shop. He put down four rooms for himself, his wife Mary and their four children.',
+  'The eldest, Walter, was eight. Stanley was six, Olive four and Harold three. All four had been born in Blackheath.',
   'David’s dad, Victor, wouldn’t be along for another four years.'],
   plate:'A bicycle of the sort you could buy in 1911',alt:'A red bicycle with a lamp, mudguards and spoked wheels.',
-  note:'John said he employed people and worked at home. He counted four rooms on the census form. I don’t know how the family divided them up or what makes of bicycle John sold.',refs:['home11','shop','trade','birth','family']},
+  note:'John said he employed people and worked at home. He counted four rooms on the census form. I don’t know how the family divided them up or what makes of bicycle John sold.',refs:['home11','countRooms','shop','trade','birth','family']},
 
  {id:'parade',name:'Royal Parade',title:'The shop <i>next door</i>',when:'Blackheath, 1906',photos:['village'],
   copy:['You could buy cheese at number 11 before you could buy a bicycle. In 1896 Frederick Cooley was the cheesemonger. Next door at number 10, Lydia Jones sold ladies’ clothes.',
@@ -4913,8 +4931,8 @@ const kinRoutes={
  census:[[6,''],[2,'His dad'],[7,'', 'new'],[5,'Her mum']]
 }
 const kinChapters={
- bell:'iron ninetyfour creditors',walter:'workshop bus',meadow:'meadow',
- first:'parade frontage ardgowan plumstead avenue walk waterloo seven busphoto windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
+ bell:'iron ninetyfour creditors',walter:'bus',meadow:'meadow',
+ first:'workshop parade frontage ardgowan plumstead avenue walk waterloo seven busphoto windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
  brother:'charles',parents:'watergate',cheese:'lane garden hall bellstreet twobells corner phone works call dial',mauds:'lamb ballard violet',
  home:'greenwich hughes cake',girls:'portrait whatton',both:'letter',census:'eight'
 }
@@ -4936,8 +4954,18 @@ function linePerson(id){
  return familyLine.dataset.chapter===id&&active?Number(active.dataset.kin):familyFocus[id]??2
 }
 function followFamily(id,mark){
- const route=kinFor[id],start=familyLine.dataset.chapter!==id
- if(!route){familyLine.dataset.chapter=id;familyLine.hidden=true;return}
+ let route=kinFor[id]
+ const start=familyLine.dataset.chapter!==id
+ if(!route){
+   familyLine.hidden=true
+   if(start){
+     familyLine.dataset.chapter=id
+     delete familyLine.dataset.route
+     delete familyLine.dataset.focus
+     familyLine.replaceChildren()
+   }
+   return
+ }
  let current=kinTogether[id]||[familyFocus[id]]
  const changes=kinPassages[id]
  if(changes&&mark!==undefined){
@@ -4950,6 +4978,8 @@ function followFamily(id,mark){
      }
    }
  }
+ // Show Walter alongside Victor once the children enter the story.
+ if(id==='workshop'&&current.includes(12))route='walter'
  const state=current.join(',')
  if(!start&&familyLine.dataset.focus===state)return
  familyLine.hidden=false
@@ -4998,9 +5028,9 @@ for(let s of document.querySelectorAll('[data-symbol]'))s.innerHTML=icon(s.datas
 
 const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('fullPhoto')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
+let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel=''
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,39,24,5]
-const familyFocus={creditors:10,ninetyfour:10,watergate:18,charles:39,violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:18,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:12,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={creditors:10,ninetyfour:10,watergate:18,charles:39,violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:18,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -5390,6 +5420,17 @@ const relationships=[
  {parents:[18,19],siblings:cheeseChildren.filter(i=>i!==39)},
  {children:[18]}, {children:[19]}
 ]
+function treeHome(){
+ const couple=[6,7]
+ const name=i=>'<button class="person" data-person="'+i+'"><strong>'+people[i][0]+'</strong></button>'
+ const family=i=>'<section><h4>'+people[i][0]+'’s parents</h4>'+relationships[i].parents.map(name).join('')+'</section>'
+ return '<div class="treeHome">'+
+  '<div class="treeCouple">'+couple.map(name).join('<i aria-hidden="true">&amp;</i>')+'</div>'+
+  '<p>Married in Lewisham in the spring of 1964</p>'+
+  '<div class="treeParents">'+couple.map(family).join('')+'</div>'+
+  '<small>Choose a name to follow that side of the family.</small></div>'+
+  show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
+}
 function treePanel(id){
  const [name,kin,bio,chapter]=people[id],kinship=relationships[id]
  const group=ids=>'<div class="generation">'+ids.map(i=>'<button data-person="'+i+'" class="person" aria-pressed="'+(id===i)+'"><strong>'+people[i][0]+'</strong><small>'+people[i][1]+'</small></button>').join('')+'</div>'
@@ -5523,9 +5564,8 @@ function renderPanel(kind,source){
    '<button class="secondary" data-atlas>'+icon('map')+'The family map</button>'+show('years','Year by year','secondary','years')+show('sources','Sources and pictures','secondary','read')+show('tree','Family tree','secondary','tree')
  }else if(kind==='tree'){
    title='Family tree'
-   if(source===undefined)focusPerson=linePerson(c.id)
-   else focusPerson=source
-   html=treePanel(focusPerson)
+   const shared=c.id==='cover'||c.id==='letter'
+   html=shared&&source===undefined?treeHome():treePanel(source??linePerson(c.id))
  }else if(kind==='siblings'){
    title='Maud’s brothers and sisters';html=cheesemanPanel()
  }else if(kind==='pence'){
