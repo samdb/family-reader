@@ -189,23 +189,8 @@ button.visit{color:var(--red);text-align:left;text-decoration:underline;text-dec
 }
 #credit{padding:13px var(--pad) calc(13px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);max-height:26svh;overflow:auto}
 #credit .creditLine{font-size:14px;margin:auto;text-align:center;max-width:98ch}
-.compare th:first-child{width:14%;text-align:center}
-.compare tbody th{color:var(--warm)}
-.compare td{width:43%;text-align:left}
-.compare th{font-size:.9em}
-.compare button{padding-right:4px;text-align:left}
-.compare th:not(:first-child){text-align:left}
-.compare .chosen button{font-weight:720}
-.compare .age{display:block;font:450 max(13px,.77em)/1.2 var(--sans);color:var(--ink);margin-top:3px}
-.compare button{padding-block:3px}
-.compare button>span{overflow-wrap:normal}
-.compare button svg{flex:none}
-@media(max-width:440px){.compare button svg{display:none}.compare td,.compare th{padding-inline:3px}}
 @media(max-width:500px){
  #credit .creditLine{font-size:13px;text-align:left}
- .compare td,.compare th{padding-inline:5px}
- .compare button{gap:3px;min-height:40px}
- .compare svg{width:11px}
 }
 
 :root{--bar:clamp(70px,8.5vh,90px);--pad:clamp(32px,5.8vw,104px)}
@@ -267,8 +252,8 @@ figcaption:empty{display:none}
 #chapter-river .mount img{max-height:51svh}
 #chapter-river .mount:before,#chapter-river .mount:after{width:clamp(16px,2.1vw,36px)}
 #chapter-river .print figcaption{max-width:20ch;text-wrap:balance}
-#chapter-garden i,#chapter-corner i{color:#26574e}
-.pair .print:last-child .mount,#chapter-busphoto .mount,#chapter-hall .mount{transform:rotate(1.5deg)}
+#chapter-lane i,#chapter-violet i{color:#26574e}
+.pair .print:last-child .mount,#chapter-bus .mount{transform:rotate(1.5deg)}
 .endLinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
 .endLinks .reference{margin:0}
 #chapter-letter .copy p:last-child{font-style:italic;font-size:1.18em;color:var(--red)}
@@ -390,11 +375,12 @@ figcaption:empty{display:none}
 @media(max-width:352px){.cover .beginnings a{gap:1px;font-size:14.5px}.cover .beginnings svg{display:none}}
 
 
-#chapter-hughes{grid-template-areas:"words pictures" "words plan";row-gap:16px}
-#chapter-hughes .drawing{align-self:end}
-#chapter-hughes .mount img{max-height:clamp(255px,35svh,396px)}
-#chapter-hughes>.pencil{grid-area:plan;align-self:start;margin:0 auto;max-width:min(100%,52svh)}
-#chapter-hughes .pencil figcaption{margin-top:2px}
+:is(#chapter-dial,#chapter-bus,#chapter-lane){grid-template-areas:"words pictures" "words plan";row-gap:16px}
+:is(#chapter-dial,#chapter-bus,#chapter-lane) .drawing{align-self:end}
+:is(#chapter-dial,#chapter-bus,#chapter-lane) .mount img{max-height:clamp(255px,35svh,396px)}
+:is(#chapter-dial,#chapter-bus,#chapter-lane)>.pencil{grid-area:plan;align-self:start;margin:0 auto;max-width:min(100%,52svh)}
+:is(#chapter-dial,#chapter-bus,#chapter-lane) .pencil figcaption{margin-top:2px}
+@media(min-width:821px){#chapter-dial,#chapter-lane{grid-template-areas:"pictures words" "plan words"}}
 #chapter-frontage{grid-template-areas:"pictures words" "movie words";row-gap:30px}
 #chapter-frontage .drawing{align-self:end}
 .movie{grid-area:movie;align-self:start;min-width:0;padding:0 6px}
@@ -402,15 +388,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
- #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
- #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ :is(#chapter-dial,#chapter-bus,#chapter-lane){grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
+ :is(#chapter-dial,#chapter-bus,#chapter-lane)>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-twobells,#chapter-corner,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-cake,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-violet,#chapter-walk,#chapter-avenue,#chapter-ardgowan,#chapter-call,#chapter-amy,#chapter-hut,#chapter-forty,#chapter-dial,#chapter-bus,#chapter-lane,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -465,7 +451,7 @@ figcaption:empty{display:none}
 .movie video:focus-visible{outline:3px solid #24564f;outline-offset:4px}
 @media(max-height:520px){.movie video{max-height:69svh;object-fit:contain}}
 
-#chapter-dial h2 i{font-style:normal;font-weight:600;color:#26574e}
+#chapter-dial h2 i{color:#26574e}
 #chapter-dial .telephone{max-width:min(100%,60svh,515px);width:100%}
 .dialCrop{overflow:hidden}
 .dialFace{position:relative;width:124%;margin-inline:-12%;user-select:none;-webkit-user-select:none}
@@ -544,7 +530,7 @@ figcaption:empty{display:none}
 .matchNames button{padding:0 10px;min-height:44px;color:var(--red);font:550 calc(16px * var(--text))/1.2 var(--sans);text-decoration:underline;text-decoration-color:#a98575;text-underline-offset:5px}
 .matchNames button[aria-pressed=true]{text-decoration-thickness:2.5px;text-decoration-color:currentColor;font-weight:735}
 .matchNames .matching{display:block;font:italic 450 calc(20px * var(--text))/1.32 var(--serif);letter-spacing:normal;text-transform:none;color:var(--ink)}
-#chapter-twobells h2 i,#chapter-bellstreet h2 i{color:#26574e}
+#chapter-bellstreet h2 i{color:#26574e}
 .signs{display:flex;justify-content:center;flex-wrap:wrap;column-gap:19px;margin-top:4px}
 .signs button{color:var(--red);min-height:44px;font-size:calc(16px * var(--text));text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ad8c7c}
 @media(max-width:440px){.matchNames button{font-size:calc(15px * var(--text));padding-inline:6px}.matchNames div{gap:0}.lanePlans figcaption{max-width:29ch}}
@@ -565,43 +551,6 @@ figcaption:empty{display:none}
 .hutDrawing figcaption b{display:block;color:var(--red);font-weight:540;margin-bottom:5px;font-style:normal}
 @media(max-width:820px){.hutDrawing{max-width:490px}.hutFloor button span{width:clamp(23px,7.5vw,39px);font-size:clamp(18px,5vw,25px)}}
 @media(max-width:500px){#chapter-hut .drawing .hutDrawing{width:100%}.hutDrawing figcaption{min-height:5.55em}}
-
-#chapter-cake{grid-template-areas:"plan words" "pictures words";row-gap:26px}
-#chapter-cake .drawing{align-self:start}
-#chapter-cake .drawing .print{max-width:500px}
-#chapter-cake .mount{width:100%;padding:6px;transform:rotate(-1deg)}
-#chapter-cake .mount img{width:100%;height:auto}
-#chapter-cake .print figcaption{margin-top:9px}
-#chapter-cake .sugarDrawing{grid-area:plan;align-self:end;max-width:min(100%,70svh);margin-bottom:0}
-#chapter-cake canvas{margin-top:-7%}
-.scaleKeys{display:grid;grid-template-columns:1fr 1fr;align-items:center;width:100%;gap:3%;margin-top:5px;color:var(--red)}
-.eggKeys,.sugarKeys{display:flex;align-items:center;justify-content:center;gap:4px}
-.scaleKeys button,.scaleKeys b{font-family:var(--sans);font-size:calc(clamp(15px,1.27vw,18px)*var(--text));display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 9px;line-height:1.2;border:1px solid var(--rule);border-radius:7px;font-weight:600;white-space:nowrap}
-.eggKeys button[aria-pressed=true]{color:var(--paper);background:#24544e;border-color:#24544e}
-.sugarKeys button{border-radius:50%;font-size:24px;width:44px;flex:none}
-.sugarKeys button[aria-disabled=true]{color:#827264;background:#7c684909;cursor:default}
-.sugarKeys b{color:var(--ink);min-width:54px;border:none;padding:0}
-.sugarDrawing figcaption{max-width:34ch;min-height:5.2em;margin-top:15px}
-.sugarDrawing figcaption b{display:block;color:var(--red);font-style:normal;font-weight:550}
-.sugarDrawing figcaption span{display:block}
-@media(max-width:820px){
- #chapter-cake{grid-template-areas:"eyebrow" "headline" "plan" "copy" "pictures" "sources";row-gap:0}
- #chapter-cake .sugarDrawing{max-width:475px}
- #chapter-cake .drawing{margin-top:20px}
-}
-@media(max-width:1040px){
- .scaleKeys{gap:1%}
- .scaleKeys button,.scaleKeys b{font-size:calc(14px*var(--text));padding-inline:6px}
- .sugarKeys button{font-size:23px}
- .sugarKeys b{min-width:44px;padding-inline:1px}
-}
-@media(max-width:373px){
- .scaleKeys{gap:3px}.eggKeys,.sugarKeys{gap:2px}
- .scaleKeys button,.scaleKeys b{padding-inline:4px}
- .sugarKeys button{max-width:41px}
- .sugarKeys b{font-size:15px;padding:0;min-width:42px}
- .sugarDrawing figcaption{min-height:6.3em}
-}
 
 /* A running family line in the outside margin. */
 #familyLine{position:fixed;z-index:8;display:flex;flex-direction:column;top:calc(50% + var(--bar)/2);transform:translateY(-50%);right:max(13px,calc(50vw - 760px));width:clamp(162px,13vw,202px);background:var(--paper)}
@@ -903,7 +852,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","hall":"media/hall.webp?v=78e743899e","hughes":"media/hughes.webp?v=a9448c6f6c","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","estate":"media/estate.webp?v=2f0955ea59","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","haddo":"media/haddo.jpg?v=38d49ad152","sandwich":"media/sandwich.jpg?v=1106fd208f","royal":"media/royal.jpg?v=20eb551cc5"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","royal":"media/royal.jpg?v=20eb551cc5"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2029,36 +1978,6 @@ function nightStreet(p){
 
 
 /* Two short transcriptions. The names, order and spelling come from the forms. */
-function doubleReturn(p){
- p.shade(504,643,427,38,146)
- for(const [x,y,angle,name,town,names] of [
-  [72,103,-.044,'Bell','Lee',['John Sidney','Mary','Walter','Stanley','Olive','Harold','Richard','Victor','Doris']],
-  [513,85,.037,'Cheeseman','Greenwich',['James A','Maud','Rosie','Lena','James','Thomas','Harry','Maud']]
- ]){
-  p.at(x,y,1,angle,q=>{
-    q.poly([8,0,409,1,413,569,4,573],paper,1.25)
-    q.rect(0,0,405,563,'#fff9eb',1.62)
-    q.l(27,20,27,545,1.34,.7,russet)
-    q.l(32,19,32,549,1.16,.58,russet)
-    q.text(58,60,name,43,{align:'left',weight:590})
-    q.text(59,94,town,27,{align:'left',style:'italic',col:russet})
-    q.text(364,92,'1921',24,{align:'right',face:'DM Sans',weight:440})
-    q.l(44,109,374,109,2,.78);q.l(43,113,374,113,1,.6)
-    q.l(101,115,101,521,1.4,.58,stone)
-    for(let i=0;i<9;i++){
-     let yy=146+i*45
-     q.l(46,yy+10,373,yy+10,1.2,.65,lightInk)
-     if(!names[i])continue
-     q.text(73,yy,i+1,26,{col:lightInk,weight:440})
-     if(i===7)q.fill([44,yy-32,370,yy-36,373,yy+7,43,yy+12],'#dba651',.23)
-     q.text(119+q.around(3.1),yy+q.around(1.5),names[i],35,{style:'italic',align:'left',rot:q.around(.014),col:i===7?russet:blue})
-     if(i===7)redMark(q,115,yy+6,111)
-    }
-    q.l(46,524,373,524,1.3,.72)
-  })
- }
- pen(p,392,661,1.15,1.58)
-}
 function correction(p){
  p.shade(489,642,410,36,152)
  p.at(112,129,1,-.057,q=>{
@@ -2435,84 +2354,6 @@ function streetCard(p){
  })
 }
 
-// Street plan, looking north. The two ranges belong to separate wings.
-// The red arrow is the direction of the photograph, never a flat location.
-function hughesPlan(p){
- p.at(4,-4,1,.008,q=>{
-   const west=[407,41,808,143,736,632,392,656,368,627,362,475,320,383,324,216]
-   q.fill(west,'#b3b899',.24)
-   q.hatch(west,7.3,-.88,1.2,.22,moss)
-   // A fork in the footpath and the grass between the branches.
-   const pathA=[299,118,363,175,466,310,522,333,506,349,444,320,347,194,292,145]
-   const pathB=[339,578,348,486,427,398,457,354,501,334,544,330,604,339,604,359,537,353,486,361,451,409,369,501,350,594]
-   for(const a of [pathA,pathB]){
-    q.fill(a,paper)
-    q.line(a,1.6,.53,lightInk)
-   }
-   const tree=(x,y,r)=>{
-     q.shade(x+6,y+r*.68,r*1.24,r*.34,53,moss)
-     const top=q.oval(x,y,r,r*.89)
-     for(let i=0;i<top.length;i++)top[i]+=q.around(4)
-     q.poly(top,'#c1c6a1',1.7,moss)
-     q.hatch(top,4.6,-.86,1.6,.48,moss)
-     for(let i=0;i<20;i++)q.chip(x+q.around(.72*r),y+q.around(.65*r),q.f(4,14),q.f(2,10),moss)
-     for(let i=0;i<7;i++){
-      const a=i*TAU/7
-      q.l(x,y,x+.82*r*Math.cos(a),y+.7*r*Math.sin(a),1.3,.57,moss)
-     }
-   }
-   tree(381,217,39);tree(503,418,34);tree(395,482,27)
-   // Pavement on the inside of the bend, then the far kerb.
-   for(const d of [0,21]){
-    q.line([327,27+d,494,68+d,797-d,146+d,731-d,612-d,722-d,631-d,692-d,637-d,322,662-d,87,679-d],d?1.8:3.2,d?.58:.78,graphite)
-   }
-   q.line([293,755,729,730,767,723,788,696,845,365,887,131,882,98,844,75,630,22],2.9,.72,graphite)
-   q.text(813,445,'Deptford Green',49,{rot:-1.426,style:'italic',weight:600})
-   q.text(442,708,'Benbow Street',53,{rot:-.064,style:'italic',weight:600,track:1.6})
-   const old=[440,620,435,540,573,532,583,456,663,467,646,605]
-   const later=[626,141,705,153,663,467,583,456]
-   function wing(shape,base,line){
-    q.at(11,10,1,0,g=>g.tone(shape,lightInk,.15,4,.72,1.45,.37,graphite))
-    q.poly(shape,base,3.8,line)
-    q.hatch(shape,6,-1.1,1.8,.48,line)
-    q.hatch(shape,12,1.27,1,.34,line)
-   }
-   wing(later,'#d6d3c1',graphite)
-   for(let f of [.21,.78]){
-     let x=626-43*f,y=141+315*f
-     q.l(x,y,x+80,y+11,2.6,.83,graphite)
-     q.line([x+1,y-9,x-10,y-10,x-13,y+14,x-2,y+16],2,.9,graphite)
-   }
-   wing(old,'#eca886',russet)
-   q.line([439,622,648,609,662,474],2.4,.85,russet)
-   q.line([477,539,477,551,510,549,510,536],2,.85,russet)
-   q.line([202,387,285,382,416,362,554,318],3.1,.83,graphite)
-   q.line([535,314,558,317,545,334],3.2,.9,graphite)
-   q.line([218,596,286,595,395,579],3.3,.95,russet)
-   q.line([375,571,404,578,381,591],3.5,.96,russet)
-   q.text(217,294,'The later flats',45,{style:'italic',rot:-.04})
-   q.text(207,356,'21 to 44',60,{weight:590,rot:-.04})
-   q.text(214,502,'The older flats',45,{style:'italic',rot:-.03,col:'#7d301e'})
-   q.text(207,565,'1 to 20',63,{weight:640,rot:-.03,col:'#7d301e'})
-   // Steve Daniels, Geograph 3475929, camera north-west of the later wing.
-   q.text(238,150,'Steve stood here',46,{style:'italic',rot:-.07})
-   q.bez(382,117,419,113,434,106,455,99,2.5,.87,graphite)
-   q.at(492,95,1,-.081,g=>{
-     g.rect(-38,-28,81,55,'#454641',2.8,ink)
-     g.rect(-36,-27,77,11,stone,1.8,ink)
-     g.rect(-30,-34,14,6,graphite,2,ink)
-     g.poly([-7,-28,-3,-39,18,-39,22,-28],graphite,2,ink)
-     g.disk(6,3,23,23,paper,2.8,ink)
-     g.disk(6,3,18,18,stone,2,graphite)
-     g.disk(6,3,13,13,soot,2,graphite)
-     g.disk(2,-1,4,4,white,1.5,ink)
-     g.l(-30,-12,-30,22,3,.86,ink)
-   })
-   for(let j=0;j<5;j++)q.l(510+j*10,136+j*23,516+j*10,150+j*23,5.6,.96,russet)
-   q.line([535,232,563,259,562,222],5,.97,russet)
- })
-}
-
 function twoMarys(p){
  // Two pencilled notes on a desk, with the counts inked in by hand.
  function slip(x,y,tilt,place,mary,forty){
@@ -2689,66 +2530,6 @@ function exchangeDial(p){
  dialStop(p)
 }
 
-// An imagined keepsake, using just the given names and flat number on the roll.
-function ballardRoll(p){
- p.shade(482,658,385,34,180)
- p.at(139,99,1,-.059,q=>{
-   q.poly([6,24,739,14,747,597,12,605],paper,2)
-   q.poly([14,17,739,6,741,588,3,598],'#f9efd9',1.5)
-   q.poly([3,4,729,1,733,579,1,590],white,1.8)
-   for(let i=0;i<9;i++)q.l(718+i,20,718+i,551,1,.13,stone)
-   q.l(40,40,40,540,1.2,.54,russet)
-   q.text(78,75,'GREENWICH',25,{track:3.2,align:'left',col:lightInk})
-   q.text(634,76,'1951',33,{col:russet,style:'italic'})
-   q.l(77,99,663,99,1.5,.85)
-   q.l(77,105,663,105,1,.67)
-   q.text(370,177,'Ballard House',59,{weight:530})
-   q.l(74,211,665,211,1.5,.78)
-   q.l(156,211,156,504,1.4,.65,stone)
-   q.l(579,210,579,504,1.4,.7,stone)
-   ;['William George','Maud Emily','George Edwin','Violet Lilian'].forEach((name,i)=>{
-     const y=267+71*i
-     q.text(110,y,147+i,27,{col:lightInk})
-     q.text(189+q.around(2),y,name,48,{align:'left',weight:490})
-     q.text(621,y,'61',40,{weight:470})
-     if(i<3)q.l(74,y+17,664,y+17,.9,.6,stone)
-   })
-   q.l(76,503,664,503,1.5,.75)
-   q.text(368,554,'2',27,{style:'italic',col:lightInk})
-   q.bez(185,490,266,485,375,491,448,487,3.7,.94,russet)
-   q.bez(224,492,277,490,401,491,439,486,1.5,.74,russet)
- })
- // A pressed dog violet. The leaves and petals are inked separately.
- const purple='#6c537e',green='#55623e'
- function leaf(x,y,s,a){
-   p.at(x,y,s,a,q=>{
-     const blade=[0,0,-24,-8,-47,-28,-56,-57,-52,-82,-32,-100,-7,-113,10,-143,21,-112,43,-91,53,-72,55,-54,49,-28,28,-11,10,-3,0,-17]
-     q.poly(blade,'#cbcb9d',1.5,green,.82,.86);q.hatch(blade,5,-.9,.9,.45,green)
-     q.bez(0,7,2,-37,4,-110,10,-137,2,.85,green)
-     for(let i=0;i<5;i++)for(let side of [-1,1]){
-       const y=-20-i*16,d=(4-i)*4+20
-       q.bez(3,y,5+side*d*.52,y-11,5+side*d,y-11,6+side*d,y-25,1,.67,green)
-     }
-   })
- }
- for(let [i,a] of [[0,0],[1,1]])p.bez(829+i*3,702,843,616,905,515,880+a*50,438+a*76,3.4,.81,green)
- p.bez(832,682,847,645,868,576,889,583,2.7,.93,green)
- leaf(843,654,.67,-.81);leaf(866,590,.68,.86)
- function flower(x,y,s,a){
-   p.at(x,y,s,a,q=>{
-     for(let i of [2,3,1,4,0])q.at(0,1,i?.84:1,Math.PI+i*TAU/5,r=>{
-       let blade=[0,0,-22,-8,-32,-27,-30,-47,-21,-59,-8,-62,0,-57,12,-64,26,-57,33,-40,27,-20,12,-7]
-       r.poly(blade,i===2||i===3?'#a58eb9':'#bfadd0',2,purple,.88,.95)
-       r.hatch(blade,4,-1.19,1.1,.58,purple)
-       for(let j=-3;j<=3;j++)r.bez(1,0,j*2,-13,j*6,-23,j*7,-41+r.around(5),1.5,.8,purple)
-       r.bez(-4,-4,-8,-7,-6,-20,-8,-24,3.5,.77,white)
-     })
-     q.disk(0,0,6,6,'#d1a94b',1.8,bronze)
-   })
- }
- flower(924,522,.74,.32);flower(879,436,1,-.2)
-}
-
 // The new plates use the same pencil as the rest of the album. All lettering
 // is set afresh. None of the archived documents is reproduced as a scan.
 function foolscap(p,w,h,corner=0){
@@ -2762,39 +2543,6 @@ function foolscap(p,w,h,corner=0){
  for(const [x,y] of [[7,8],[w-37,14],[43,h-23]]){
    for(let i=0;i<10;i++)p.chip(x+p.f(-5,12),y+p.f(-6,12),p.f(1,3),p.f(.4,1.8),'#d6bea0')
  }
-}
-function roadNames(p){
- // Two paper wrappers with crossed flaps, penny stamps and postal marks.
- function envelope(x,y,angle,year,street,shade){
-   p.at(x,y,1,angle,q=>{
-     foolscap(q,722,307)
-     q.line([0,0,180,108,360,205,520,110,720,0],1,.37,stone)
-     q.line([0,307,213,139],1,.38,stone)
-     q.line([718,305,510,137],1,.4,stone)
-     q.at(601,16,.92,.061,g=>{
-       g.rect(0,0,88,105,'#edd5bd',2,shade)
-       for(let i=2;i<88;i+=6)for(let h of [0,105])g.disk(i,h,1.8,1.8,white,.6,lightInk)
-       for(let i=4;i<105;i+=6)for(let l of [0,88])g.disk(l,i,1.7,1.6,white,.65,lightInk)
-       g.rect(6,6,76,93,shade,1.2,ink,.69,.83)
-       g.arc(44,51,29,33,1.75,.93,white)
-       g.fill([53,27,43,29,34,34,31,43,25,51,31,53,33,62,40,64,42,74,32,78,61,78,51,67,54,57,60,50,62,40],white,.87)
-       g.text(44,94,'PENNY',10,{col:white,track:1,weight:650})
-     })
-     q.at(577,69,1,-.16,g=>{
-       g.arc(0,0,57,57,2.5,.75,ink);g.arc(0,0,52,52,1.1,.74,ink)
-       for(let d of [-19,18])g.l(-47,d,49,d,1,.6,ink)
-       g.text(0,9,year,30,{col:graphite,weight:640})
-       for(let d=-27;d<=31;d+=10)g.l(49,d,118+g.around(6),d,3,.64,graphite)
-     })
-     q.text(268,104,'John Bell',58,{col:blue,rot:-.027,style:'italic'})
-     q.text(355,188,'94  '+street,54,{col:blue,rot:-.019,style:'italic'})
-     q.text(441,258,'Canning Town',52,{col:blue,rot:-.016,style:'italic'})
-     q.bez(314,275,424,268,581,270,623,251,1.7,.77,blue)
-     q.bez(57,216,85,229,132,216,155,210,2.7,.9,russet)
-   })
- }
- envelope(87,95,-.097,'1874','North Woolwich Road','#923e2d')
- envelope(184,356,.075,'1878','Victoria Dock Road','#924330')
 }
 function gazetteSheet(p){
  // Small newsprint setting with a box lens above the dividend column.
@@ -2908,9 +2656,6 @@ function leeWalk(image){
    '</svg></span>'
 }
 const shelf={
- oldBell:['The barrow maker and the beer seller','Kelly’s London Suburban Directory · 1896, southern part, p. 210','Read the east side of Haddo Street. Julia Ross was a laundress at 18. George Abbey made barrows at 26. Bell Street came between him and George Green at 28.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:137411/pct:11,61.8,21.4,19.3/670,/0/default.jpg','Read the short column'],
- rebuiltBell:['The Bell moves along the street','Kevan Wilding · The Bell, Greenwich','The pub history gives the old address as 28 Haddo Street and the new one as 18 by 1938. There’s a photograph taken in February 2011.','https://pubwiki.co.uk/LondonPubs/Greenwich/Bell.shtml','Read the pub history'],
- fishShop:['From pints to fish and chips','CAMRA · South East London branch','The branch records a fish and chip shop and then Paul’s Café in the old pub at 18 Haddo Street.','https://camra.org.uk/pubs/bell-greenwich-158891','See the entry for the Bell'],
  oldYard:['The streets off Lamb Lane','Ordnance Survey · National Library of Scotland, 1890s','At the top is Lamb Lane. The short street down to Bell Street still has its old name, York Street. Look below Sexton’s Buildings for Mary Ann Place.','https://maps.nls.uk/openlayers/?m=1&id=188&zoom=19&lat=51.480910&lon=-0.013389','See the streets'],
  oldClive:['The little turnings','Ordnance Survey · National Library of Scotland, 1890s','Bell Street runs across the bottom of this piece of the sheet. Clive Place is just below it, on the left.','https://mapseries-tilesets.s3.amazonaws.com/london_1890s/18/131062/87200.png','See the detail'],
  oldYork:['From Bell Street to Lamb Lane','Post Office London Directory · 1914, street section, p. 19','By 1914 the little turning called York Street on the older plan was Bardsley Street. George Wells had a chandler’s shop at 7. James Williams had another at 10.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:136878/pct:9,22.7,19,6.4/564,/0/default.jpg','Look up Bardsley Street'],
@@ -2956,7 +2701,6 @@ const shelf={
  waterloo:['18 June 1815','National Army Museum','The battle took place on a Sunday. Wellington and the Prussian commander Blücher led the armies that defeated Napoleon.','https://www.nam.ac.uk/explore/battle-waterloo','Read about Waterloo'],
  wellesley:['Arthur Wellesley','National Army Museum','The Duke of Wellington was born in Dublin in 1769. Here are his full name and the date of the battle.','https://www.nam.ac.uk/explore/duke-wellington','The Duke of Wellington'],
  roseCorner:['Behind the old pub','Planning Inspectorate · 23 August 2017','Richard Aston visited 95 Thames Street that July. In paragraphs 4 and 5 he gives the names of the streets at the corner and identifies the five-storey building behind the pub as Ballard House.','https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=22999391#page=1','Read the inspector’s account'],
- ballardPlan:['The numbers on the old map','Ordnance Survey · National Library of Scotland','The post-war map gives the flat numbers just above the name Ballard House, printed the wrong way up. The block ran from 1 to 68. This is the building alongside Norway Street.','https://mapseries-tilesets.s3.amazonaws.com/london_1940s/19/262123/174398.png','See the lettering'],
  ballardStreets:['Ballard House on the corner','Ordnance Survey · National Library of Scotland','Thames Street runs across the top of the block, with Norway Street on the left. The Rose and Crown is marked P.H. on the corner. It was later called The Thames.','https://maps.nls.uk/openlayers/?m=1&id=173&zoom=18&lat=51.48209&lon=-0.01424','See the map'],
  lambGarden:['At the churchyard gate','George E. Arkell · LSE Library, BOOTH/B/368, p. 181','Arkell gives the keeper’s arrangement with the people in the cottages, then names the flowers. Look halfway down the first paragraph on the right.','https://iiif.humap.site/iiif/booth/images/b368/093.tif/full/1600,/0/default.jpg','Read the notebook'],
  lambCottages:['East along Lamb Lane','George E. Arkell · LSE Library, BOOTH/B/368, p. 179','Start at the bottom of the right-hand page. He describes two-storey cottages on his way towards the entrance to the churchyard.','https://iiif.humap.site/iiif/booth/images/b368/092.tif/full/1550,/0/default.jpg','See the previous page'],
@@ -2971,7 +2715,6 @@ const shelf={
  lough:['What the two entries tell us','Civil registration · 1942 and 1943','The birth indexes for the two girls both give Marshall and their mother’s maiden name of Cheeseman. Long Whatton was in the Loughborough registration district. The index does not name a hospital.','https://www.ukbmd.org.uk/reg/districts/loughborough.html','See the district'],
  map92:['Lamb Lane on the map','Charles Booth · sheet 92, 1898–99','LSE Library, BOOTH/E/2/47. The patch of green beside Lamb Lane is marked Recreation Ground. Look for Thames Street on the other side of Bridge Street.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_92_-_Millwall,_Greenwich,_Maze_Hill.jpg'),'See the full sheet'],
  meridianEstate:['Ballard House in Greenwich','Royal Borough of Greenwich · planning report, June 2018','The council lists Ballard House among the blocks of flats built on the Meridian Estate in the 1930s. See paragraph 3.2.','https://greenwich.moderngov.co.uk/Data/Planning%20Board/201806201830/Agenda/Agenda%20item%206%20-%20Holt%20Court%2C%2026%20Horseferry%20Place%2C%20Greenwich.%20SE10.pdf#page=3','Greenwich Council'],
- flatNumbers:['The council’s list in 2025','Royal Borough of Greenwich · 12 March 2025','A list for building work gives Ballard House as 1–46. These papers only cover particular works. They give no history of the numbering.','https://greenwich.moderngov.co.uk/documents/g2224/Public%2Breports%2Bpack%2B12th-Mar-2025%2B14.00%2BCabinet.pdf?T=10#page=113','Council papers'],
  monk:['The first two names at number 61','1939 Register · Greenwich','William G Monk and Maud E Monk come immediately before Thomas, Harry and Maud Cheeseman. The next three households are numbered 62, 63 and 64. This page gives dates of birth and no relationships.',ar(61596,6730223),'Ancestry'],
  siemens:['Siemens Brothers at Woolwich','Survey of London · volume 48, pages 124–125','Women assembled telephones at the Woolwich works. The firm made the early Neophones there. The history of the factory doesn’t tell us who worked on a particular telephone.','https://www.ucl.ac.uk/bartlett/sites/bartlett/files/sol-woolwich4-ch2.pdf#page=21','University College London'],
  works:['Women making telephones','Siemens Brothers factory photographs · 1931','One photograph shows women at work. The next shows rows of new telephones waiting to go out. These were taken when Maud was still a child.','https://www.britishtelephones.com/siemensb/factory.htm','See the photographs'],
@@ -2995,7 +2738,6 @@ const shelf={
  nlihuts:['People on the grass at F Lines','Robert French · Lawrence Photograph Collection','National Library of Ireland, L_CAB_02867. The library dates this view of the rows of wooden huts to between 1865 and 1914.','https://www.flickr.com/photos/47290943@N03/50440852722/','National Library of Ireland'],
  campPost:['The post office at the Curragh','National Inventory of Architectural Heritage · 11902303','The builders put up the red-brick post office in 1899 and 1900. Mary was twenty-one in the year on the date stone.','https://www.buildingsofireland.ie/buildings-search/building/11902303/curragh-camp-post-office-curragh-kildare-ed-county-kildare','Buildings of Ireland'],
  medith:['Maud Edith Marshall','Greenwich · July 1985','Death index, volume 12, page 809. The date of birth, 15 March 1920, agrees with the one in the family papers and in the 1939 Register.',ar(7579,5920361),'Ancestry'],
- probate:['The spelling of Maud’s name','Probate calendar · 7 August 1985','The Brighton registry gives the name Maud Edith Marshall, the date of death as 18 July and an address in Sidcup.',ar(1904,23843032),'Ancestry'],
  church:['St James’s in Burrage Road','Diocese of Southwark · PLU04','St James’s had a little turret for two bells. Greenwich Young People’s Theatre moved in after the church closed. In 2005 the building became flats.','https://southwark.anglican.org/wp-content/uploads/2020/12/booklet-Former-Places-of-Worship-in-the-Diocese-of-Southwark-low-res.pdf#page=261','Diocesan history'],
  grocery:['The turning for The Avenue','Kelly’s London Suburban Directory · 1901','Southern volume, street list, Plumstead, page 360, second column. Look between Robert Price at 106 Sandy Hill Road and Charles Curtis at 108.',dir(16562,'1500,'),'University of Leicester'],
  busphoto:['Tilling number 935, XL 1204','Bonhams · lot 1242','The sale catalogue gives the date of delivery and the seating plan. The body on the petrol-electric chassis is a reconstruction from the 1970s.','https://carsd.bonhams.com/auction/22201/lot/1242/1922-tilling-stevens-ts3a-petrol-electric-open-top-double-deck-bus-chassis-no-ts3a-2559-engine-no-2174/','Bonhams'],
@@ -3014,20 +2756,13 @@ const shelf={
  linen:['Next door to the ironmonger','Post Office Directory of Essex · 1878','The commercial list for Canning Town gives the trade at 95 Victoria Dock Road as linen draper. Lavinia and Emily Bell are listed together.','https://pubwiki.co.uk/CanningTown/CanningTown1878/CanningTown-1878Commercial-B.shtml','Read the transcription'],
  neighbours:['Lavinia and Emily Bell','Post Office Directory of Essex · 1874','On page 45 the two women at number 95 come immediately before the ironmonger at 94. The street still went by the name of North Woolwich Road.',dir(124934,'1500,'),'University of Leicester'],
  dock:['94 Victoria Dock Road','Kelly’s London Suburban Directory · 1901','Northern volume, street list, page 45. John Bell, ironmonger, was still at number 94.',dir(21964,'1500,'),'University of Leicester'],
- ration:['Half a pound of sugar','House of Commons · 25 February 1941','The Ministry of Food gave the weekly allowance in a written table. Read down the civilian column. It lists eight ounces of sugar and six ounces for butter and margarine together.','https://api.parliament.uk/historic-hansard/commons/1941/feb/25/civilian-and-service-personnel#S5CV0369P0_19410225_HOC_208','Hansard'],
- beeton:['Four eggs and their weight in sugar','Isabella Beeton · London, 1861, p. 751','Recipe 1491 is at the foot of the page. The butter and flour each weigh as much as the eggs too. The recipe doesn’t specify how big the eggs should be.','https://iiif.wellcomecollection.org/image/b20392758_0829.jp2/full/1150,/0/default.jpg','Wellcome Collection'],
- fingers:['A tin for Yorkshire pudding','Isabella Beeton · London, 1861, p. 752','Bake one cake, cut it in two and put jam between the halves. Mrs Beeton cut the sandwich into narrow strips and stacked them on a glass dish.','https://iiif.wellcomecollection.org/image/b20392758_0830.jp2/full/872,/0/default.jpg','Wellcome Collection'],
- cakes:['A Victoria sandwich with two eggs','Ministry of Food · 1950, p. 5','Cakes, Puddings, Biscuits and Scones cost threepence. The recipe uses four ounces each of sugar and margarine, eight of flour and two eggs. There are instructions for queen cakes without any eggs on the same page.','https://deriv.nls.uk/dcn23/2476/5234/247652343.23.pdf#page=7','National Library of Scotland'],
  hutsCount:['How many families lived there?','Census of Ireland · Kildare, 1891, p. 277','The first footnote leaves 430 families at the camp out of the figure for Ballysax parish. That was eleven years after Ellen was born. I don’t know when the Mansfields left.','https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area%2C_houses%2C_and_population%2C_Vol._I%2C_Ireland%2C_1891_Kildare.pdf#page=71','Census report'],
  hutsExcluded:['Why did so many houses disappear?','Census of Ireland · Kildare, 1891, p. 235','The townland of Curragh had 96 houses in 1881 and 42 in 1891. Note (e) says some of the houses had been counted as huts the second time round.','https://www.cso.ie/en/media/csoie/statistics/archive/census1891/438_Area%2C_houses%2C_and_population%2C_Vol._I%2C_Ireland%2C_1891_Kildare.pdf#page=29','Census report'],
  hut:['Married quarters at the Curragh','Stephen Coy · A Characterisation of the Curragh Camp','Figures 21 and 22 show a hut divided between four families and the Royal Engineers’ workshop. I don’t know which quarters the Mansfields had.','https://consult.kildarecoco.ie/ga/system/files/materials/487/1055/A%20CHARACTERISATION%20OF%20THE%20CURRAGH%20CAMP.pdf#page=48','Kildare County Council'],
- war:['The Observatory fire watchers','Report of the Astronomer Royal · 7 June 1941','In the addendum, the Astronomer Royal records incendiaries in the grounds on 19–20 April and 10–11 May. The staff on duty put them out.','https://www.royalobservatorygreenwich.org/articles.php?article=1277','Read the report'],
- town:['Public shelters in Greenwich','F. R. Waldron · report for 1941','In September 1942 the medical officer described how the council staffed the shelters during air raids.','https://iiif.wellcomecollection.org/image/B18237617_0002.jp2/full/655,/0/default.jpg','Wellcome Collection'],
- keys:['New houses in Kidbrooke','Greenwich · housing report for 1941','The tally of inspections for bomb damage is at the top. The council recorded the seventy new homes at the foot of the same page.','https://iiif.wellcomecollection.org/image/B18237617_0006.jp2/full/680,/0/default.jpg','Wellcome Collection'],
  bell01:['John Sidney Bell and Mary Mansfield','St James, Plumstead · 21 October 1901','The London Archives, P97/JS/013, page 174, entry 347. John and Mary both signed. Arthur Bell, John Mansfield and Cecilia Mansfield signed as witnesses.',ar(1623,7212070),'Ancestry'],
  home11:['Four rooms at number 11','1911 census · 2 April','The National Archives, RG 14/2732, Lee, district 03, schedule 56. John gave Blackheath as the birthplace of all four children.',ar(2352,4227720),'Ancestry'],
  home21:['The Bells in Lee','1921 census · 19 June','The National Archives, Lewisham, Lee, district 10, schedule 450. Victor appears on line eight of the return signed by John Sidney Bell.',ar(63150,5738837),'Ancestry'],
- violet:['Great-aunt Violet','From the family','Pauline’s son remembered a Great-aunt Violet. The family tree put her down as Violet Monk, without naming her parents.'],
+ violet:['Great-aunt Violet','From the family','Pauline’s son remembers his Great-aunt Violet and her husband Len. The family tree gives her maiden name as Monk. His recollection of Len matches the marriage and the 1954 voters’ list.'],
  monkWed:['When the older Maud married William','Greenwich · October to December 1926','Maud E Cheeseman and William G Monk. Marriage index, volume 1d, page 1835. Both entries give the same reference.',ar(8753,62203875),'Ancestry'],
  cTown74:['A baker and a publican','Post Office Directory of Essex · 1874, p. 47','The right-hand column gives Henry Shaw, baker, at 96 North Woolwich Road and William Sutton at the Essex Arms.',dir(124936,'1600,'),'University of Leicester'],
  cTown78:['A row of familiar names','Post Office Directory of Essex · 1878','In the transcription for Victoria Dock Road William Sutton is at the Essex Arms at 92, and Mary Shaw is the baker at 96.','https://pubwiki.co.uk/CanningTown/CanningTown1878/CanningTown-1878Commercial-S.shtml','Read the transcription'],
@@ -3046,9 +2781,10 @@ const shelf={
  charlesDeath:['A boy of seven','Greenwich · April to June 1921','Volume 1d, page 872. A death registered as Charles W Cheeseman, aged seven. The entry in this index gives neither a home address nor an exact date.',ar(7579,21511160),'Ancestry'],
  harry16:['Harry Cheeseman','St Peter, Greenwich · 15 November 1916','Entry 694 at the top of page 78 gives 42 Lamb Lane. The vicar put Emily Maud for Harry’s mother and soldier for his father’s occupation. Harry’s birthday matches the 1939 Register.',ar(1558,18901152),'Ancestry'],
  roll51:['All four at number 61','Greenwich · 1951','North-west ward, polling district B, page 2. Look towards the bottom of the first column. Entries 147 to 150 give all four sets of given names. The next flat starts with the Wards at 62.','https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_214074-00019?pid=37408090','Ancestry'],
- roll54:['Back at Ballard House','Greenwich · 1954','Page 5, first column on the right-hand page. Look for Thames Street, then Ballard House. Entries 755 to 759 all have 61 against them. The address in the digital index is garbled.','https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_215135-00020?pid=123954981','Ancestry'],
+ roll54:['Back at Ballard House','Greenwich · 1954','Page 5, first column on the right-hand page, entries 755 to 759. Beneath the heading Ballard House, Leonard and Violet Revell follow the three Monks at number 61. The digital index has the address wrong.','https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_215135-00020?pid=123954981','Ancestry'],
  youngerTwo:['The two younger children','Greenwich birth indexes','George and Violet both have their mother’s maiden name down as Brown. So does Maud Edith. Another Violet in Greenwich has a different middle initial and her mother’s maiden name was Neville.'],
- violetWed:['Violet and Leonard','Greenwich · July to September 1953','Marriage index, volume 5c, page 1410. Their two first names appear together again the following year in the list of voters at number 61.',ar(8753,28210535),'Ancestry'],
+ violetWed:['Violet and Leonard','Greenwich · July to September 1953','Violet L Monk and Leonard F W Revell. Greenwich marriage index, volume 5c, page 1410.',ar(8753,28210535),'Violet’s entry'],
+ lenWed:['Leonard’s entry','Greenwich · July to September 1953','Leonard F W Revell is listed with Violet L Monk in the same quarter, volume 5c, page 1410.',ar(8753,28217241),'Leonard’s entry'],
  wedding07:['James and Maud sign the register','St Paul, Deptford · 20 May 1907','Entry 315, page 158. James Alexander Cheeseman, dock labourer, and Maud Emily Caroline Brown. James’s father, William Cheeseman, had died. He’d been a labourer. Maud’s father was a carpenter, Charles Alfred Brown. One of the witnesses signed that same full name.',ar(1623,1774138),'Ancestry'],
  baby20:['Edith Maud at St Peter’s','Greenwich · 28 March 1920','Entry 230, page 26. Her birthday is 15 March 1920. Her parents are James Alexander and Maud Emily Cheeseman of 42 Lamb Lane.',ar(1558,18901481),'Ancestry'],
  height21:['The Cheesemans in Greenwich','1921 census · 19 June','Greenwich West, district 04, schedule 151. The index gives conflicting initials for the head of the household. His signature at the bottom reads James A Cheeseman.',ar(63150,3159229),'Ancestry'],
@@ -3064,7 +2800,6 @@ const shelf={
  ais01:['Five years later','Kelly’s directory · 1901, page 269','This time Henry John Nettlefold is at number 36 and Mrs Dove at 52. Both numbers have gone up by 35. That fits the change from 13 to 48.','https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:16471/full/1600,/0/default.jpg','University of Leicester'],
  mary:['Mary Mansfield','Births in Newbridge · entry 74','Naas, County Kildare, 1879, page 14. Mary was born at the Curragh on 16 January. John registered her birth on the 22nd.',ir(1879,'02933',2074657),'Irish civil register'],
  ellen:['Ellen Louisa Mansfield','Births in Newbridge · entry 299','Naas, County Kildare, 1880, page 60, third row from the top. The left edge is missing. The date, 31 August, and the names of both parents are legible.',ir(1880,'02863',2049328),'Irish civil register'],
- iron:['Two trades in Canning Town','Kelly’s London Suburban Directory · 1901','Northern volume, commercial list, page 539. Both men appear in the left column.',dir(22457,'1300,'),'University of Leicester'],
  shop:['John Sidney Bell, cycle maker','Kelly’s London Suburban Directory · 1901','Southern volume, commercial list, page 536. He appears in the right column between John Sackville Bell and Mark Bell.',dir(16738),'University of Leicester'],
  street:['The neighbours in Royal Parade','Kelly’s London Suburban Directory · 1901','Southern volume, street list, page 56. The printer shortened John’s first name here.',dir(16258),'University of Leicester'],
  trade:['The shop in 1911','Post Office directory · London County Suburbs','Commercial list, page 336. John Sidney Bell appears in the centre column at the address where he filled in his census form.',dir(25668),'University of Leicester'],
@@ -3079,12 +2814,6 @@ const shelf={
  maud20:['Maud’s birth in Greenwich','April to June 1920','Birth index, volume 1d, page 2196. Brown was her mother’s maiden name. A March birth could quite easily reach the register in April.',ar(8782,44272967),'Ancestry'],
  ballard:['61 Ballard House','1939 Register · Greenwich','The National Archives, RG 101/0171F, AHNJ, schedule 143. The three Cheesemans are on lines three to five. The later hand used blue ink for Marshall.',ar(61596,6730226),'Ancestry'],
  dial:['Inside a telephone dial','Siemens Brothers · Standard Dial, pages 4 to 7','A small flat spring drove the dial back. The governor controlled its speed as the telephone sent the pulses.','https://www.britishtelephones.com/documents/sb_dial_switch18.pdf','See the drawings'],
- houses:['8 Hughes House','Greenwich electoral register · 1945','St Nicholas ward, polling district A, page 6, third column, number 1143. Read down past Grove Street to the heading Hughes House. Maud E Marshall appears between the voters at 7 and 9.',ar(1795,121653990),'Ancestry'],
- oldHughes:['The older flats','Ordnance Survey · post-war London','Look just above Benbow Street, towards the bottom of the map. Hughes House is the L-shaped block on the right. The block across the street has the same numbers. National Library of Scotland.','https://mapseries-tilesets.s3.amazonaws.com/london_1940s/17/65527/43598.png','The old map'],
- newHughes:['The two wings','Thames Tideway Tunnel · 2013','On page 5, enlarge the area near the top of the plan, just left of centre. The numbers 1 to 20 overlap the name Hughes House. The long wing running north has the numbers 21 to 44. Ordnance Survey, 2012.','https://www.tideway.london/media/1218/site-plan_deptford-church-street.pdf#page=5','The newer plan'],
- twoWings:['Where Steve stood','OpenStreetMap contributors · Deptford','Steve Daniels gave the position of his camera and the direction he was looking. From there the long wing along Deptford Green is nearest. The sketch gives a rough idea of the view.','https://www.openstreetmap.org/way/372116673','See the street plan'],
- blocks:['Hughes House, Deptford','Historic England · PSA01/04/H00872','This collection places Hughes House on the Hughesfield Estate together with Benbow and Oxenham Houses. The 1945 roll also lists Oxenham House.','https://historicengland.org.uk/images-books/photos/volume/PSA01/04/H00872','Historic England'],
- field:['The flats in 1932','The London Archives · SC_PHL_02_0813_A8712','The London County Council kept a photograph of Hughes Houses on the Hughes Fields Estate. Look under the collection’s older spelling, Hughes Fields.','https://www.londonpicturearchive.org.uk/view-item?i=263341','London Picture Archive'],
  lamb:['Where Lamb Lane ran','Barbara Ludlow · Greenwich Historical Society','The local historian describes the cottages along the north side of the lane. The road now goes by the name of Bardsley Lane.','https://www.ghsoc.co.uk/2021/04/greenwich-town-centre-walk/','Read the walk'],
  oldHall:['The old Town Hall','Greenwich High Road · 1937','The photograph shows the old Town Hall with its dome, before the council moved into the building with the clock tower.','https://ideal-homes.gre.ac.uk/greenwich/assets/galleries/central-greenwich/greenwich-high-road-1937.html','University of Greenwich'],
  shop12:['Finding number 11','Lewisham Council · retail survey, 2011','The council listed numbers 10 to 12 together under Cactus Pit. The photograph dates from the following year.','https://lewisham.gov.uk/-/media/archive/files/imported/majoranddistrictcentresretailsurvey2011.pdf?sc_lang=en#page=35','Read the survey'],
@@ -3094,8 +2823,6 @@ const shelf={
 
 // Each picture has a caption, a description, the source and the rights for that particular picture.
 const albumPhotos={
- sandwich:['Victoria sandwiches, recipe 1491','Mrs Beeton’s list calls for four eggs, their weight in sugar, butter and flour, a little salt, and jam or marmalade.','Isabella Beeton, The Book of Household Management, 1861, p. 751. Detail from the Wellcome Collection.','https://wellcomecollection.org/works/fvdfypma','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
- haddo:['Haddo Street, Greenwich','The gold bell over the café. A narrow sliver of the building on the far left carries a small blue sign marked Bell House.','© Chris Whippet, Geograph 4703965, 17 October 2015.','https://commons.wikimedia.org/wiki/File:Haddo_Street,_Greenwich_-_geograph.org.uk_-_4703965.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  bloomfield:['Bloomfield Road School','Three brick gables and tall classroom windows above a black iron fence on a sloping street.','© Chris Martyn, Geograph 3968371, 30 June 2006.','https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  ardgowan:['Ardgowan Road, Catford','Two white street signs on the red brick corner house. Further down the street pairs of front doors share a white arch.','© Chris Whippet, Geograph 4625710, 21 August 2015.','https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  alfege:['St Alfege Church, Greenwich','Looking along the aisle towards the altar, with a gallery on each side and gold decoration round the east window.','Photo by DAVID ILIFF, 25 February 2015.','https://commons.wikimedia.org/wiki/File%3ASt_Alfege_Church_2%2C_Greenwich%2C_London%2C_UK_-_Diliff.jpg','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],
@@ -3103,7 +2830,6 @@ const albumPhotos={
  meadowcourt:['Meadowcourt Road','The Quaggy between two buildings, looking west past rushes to a tree above a dark bend.','© Mike Quinn, Geograph 2404685, 1 September 2010.',commons('The_Quaggy_River_west_of_Meadowcourt_Road,_SE3_-_geograph.org.uk_-_2404685.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  brightfield:['Brightfield Road','Looking east along the shaded Quaggy between back gardens, with the gravel of the riverbed visible.','© Mike Quinn, Geograph 2404221, 1 September 2010.',commons('The_Quaggy_River_east_of_Brightfield_Road,_SE12_-_geograph.org.uk_-_2404221.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  lane:['Greenwich in 1898–99','Lamb Lane follows the top of the green recreation ground. Across Bridge Street, Thames Street is marked in blue and pink.','Detail from Charles Booth’s map of London, sheet 92. LSE Library.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_92_-_Millwall,_Greenwich,_Maze_Hill.jpg'),'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
- estate:['On the Meridian Estate in Greenwich','Washing is hanging out across the balcony of a red brick block of flats.','© Danny Robinson, Geograph 234983, 28 August 2006.',commons('Meridian_Estate,_Greenwich_-_geograph.org.uk_-_234983.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  neophone:['The dial of a Siemens Neophone','A black telephone has a metal dial and a paper label that asks the caller to listen before calling.','Science Museum Group Collection, object 1929-897. © The Board of Trustees of the Science Museum.','https://collection.sciencemuseumgroup.org.uk/objects/co33218/siemens-neophone-telephone-1929','CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'],
  whatton:['Whatton House, Leicestershire','A large house with lawns and a flower bed below the windows.','© Jerry Evans, Geograph 482649, 1 July 2007.','https://www.geograph.org.uk/photo/482649','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  marshall:['The Marshall family portrait','A sepia photograph of two sisters with their dad George and a woman believed to be their mum. Patricia wears a flowered dress on the left and Pauline a white dress on the right.','Marshall family photograph, shared by the family. The photographer and date are unknown.','','',''],
@@ -3117,8 +2843,6 @@ const albumPhotos={
  village:['Blackheath, posted in 1906','A horse and carriage and a row of shop blinds. The postmark is in the sky at the right.','Blackheath Village, S.E. Postcard 186, P. S. & V., Lewisham. Scan from Mark Crombie.','https://www.flickr.com/photos/147645911@N08/50272893897/','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  royal:['Royal Parade in 2021','All Saints and a red double-decker are on the left. On the right, two windows rise above the small white KÖY sign on the middle of three black shopfronts.','KartaView contributor 36646, 22 January 2021, sequence 3472545, frame 39.','https://kartaview.org/details/3472545/39','CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
  parade:['Royal Parade in 2012','A row of red-brick buildings. On the left, the three black shopfronts share one restaurant sign. Number 11 is the middle one of those three.','Royal Parade, Blackheath. © Ben Sutherland, 13 May 2012.',commons('Royal_parade,_blackheath.jpg'),'CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
- hall:['Greenwich Town Hall, about 1900','The old Town Hall on Greenwich High Road with its dome and columns.','West Greenwich House with original dome and portico. Photographer unknown. Wikimedia Commons.',commons('West_Greenwich_House_with_original_dome_and_portico.jpg'),'CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
- hughes:['Hughes House, 2012','A lawn flanked by trees. Bright red washing hangs on a ground-floor balcony of the long brick wing at Hughes House.','Hughes House in Deptford. © Steve Daniels, 25 June 2012, Geograph 3475929.',commons('Hughes_House_in_Deptford_-_geograph.org.uk_-_3475929.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/']
 }
 const chapters=[
  {id:'cover',name:'The Bell family',title:'The Bell <i>family</i>',when:'',draw:'shop',
@@ -3187,20 +2911,13 @@ const chapters=[
 
  {id:'iron',name:'The two John Bells',title:'The two <i>John Bells</i>',when:'Canning Town',draw:'ironwork',
   copy:['The marriage register for David’s grandad John Sidney Bell has two John Bells in it. One is the bridegroom, a cycle maker. The other is his father, John Bell, an ironmonger. I think I’ve found him in Canning Town.',
-  'In 1871 the ironmonger had eight children at home. Three years later his two eldest girls, Lavinia and Emily, turn up in the directory at number 95, next door to their dad. In 1878 it calls them linen drapers.',
-  'The 1891 census has a son called Sidney, aged eighteen. I think he was John Sidney, the cycle maker.',
-  'The census calls him a “Draper”. He was in the same trade as his sisters.',
+  'The ironmonger had eight children at home in 1871. His two eldest girls, Lavinia and Emily, went into business next door. He had number 94. They sold cloth at number 95.',
+  'In 1891 one of his sons, eighteen-year-old Sidney, was a draper too. I think this was John Sidney, David’s grandad.',
   'Ten years later he was making bicycles in Blackheath and sharing a house with his sister Catherine Holmes, a dressmaker.'],
-  alt:'A padlock and key on an ironmonger’s counter.',plate:'At the ironmonger’s',
-  note:'In 1881 the youngest boy at the shop is down as five. Our John would have been eight. Arthur’s age is out too. The later ages fit, as do the birthplace, the trade John gave for his father at his wedding and his own change of work. I think his mother was Eliza Ann, the ironmonger’s wife. The birth entry would help settle it.',refs:['dock91','brother','bell01','iron71','neighbours','linen','iron81','john72','reg39','home11','dock']},
-
- {id:'ninetyfour',name:'Two addresses for number 94',title:'Two roads, <i>one shop</i>',when:'Canning Town, 1874 and 1878',draw:'roadNames',
-  copy:['In 1874 John Bell, the ironmonger I think was David’s great-grandad, had his shop at 94 North Woolwich Road. Four years later he was at 94 Victoria Dock Road.',
-  'I think the road changed its name. John’s daughters Lavinia and Emily were still at number 95, right next door.',
-  'In 1874 Henry Shaw was the baker at number 96. In 1878 there was still a Shaw baking there, this time Mary. A few doors the other way William Sutton was still running the Essex Arms pub.',
-  'It looks as though John got a new address without having to shift a single thing out of the shop.'],
-  plate:'Number 94 in two editions of the directory',alt:'Two pencilled address slips, one for North Woolwich Road in 1874, one for Victoria Dock Road in 1878. Both have number 94.',
-  note:'The shopkeepers, the house numbers and the order of the neighbours on the census forms point to the same stretch of road. I haven’t found an order giving the date the name changed. The slips are drawings.',refs:['neighbours','cTown74','linen','cTown78','iron71','iron81','dock91']},
+  alt:'A padlock and key on an ironmonger’s counter.',
+  plate:'At the ironmonger’s',
+  note:'In 1881 the youngest boy at the shop is down as five. Our John would have been eight. Arthur’s age is out too. The later ages fit, as do the birthplace, the trade John gave for his father at his wedding and his own change of work. I think his mother was Eliza Ann, the ironmonger’s wife. The birth entry would help settle it. The shop was at 94 North Woolwich Road in 1874 and 94 Victoria Dock Road in 1878. The same neighbours on either side suggest the road changed its name.',
+  refs:['dock91','brother','bell01','iron71','neighbours','linen','iron81','john72','reg39','home11','dock','cTown74','cTown78']},
 
  {id:'creditors',name:'John Bell and Co.',title:'Eightpence <i>three farthings</i>',when:'Victoria Dock Road, 1888',draw:'gazetteSheet',
   copy:['In January 1888 the Canning Town ironmonger John Bell filed for bankruptcy. His business, John Bell and Co., took in two shops at 94 and 95 Victoria Dock Road. I think his son was David’s grandad John Sidney Bell, the Blackheath cycle maker.',
@@ -3256,17 +2973,16 @@ const chapters=[
   plate:'David’s grandparents and their seven children in Lee',alt:'A drawing of the list of names with a pencil circle round Victor’s age.',
   note:'I read the faint address as 13 Aislibie Road. The street name is much clearer on the form for number 11. The drawing uses the ages John gave. He put Mary down as 39, though she’d turned 42 that January.',refs:['home21','aislibie','time','birth','wool39','mary','family']},
 
- {id:'bus',name:'John at the wheel',title:'John at <i>the wheel</i>',when:'Catford, 1921',draw:'street',
-  copy:['For years David’s grandad John Sidney Bell had made bicycles at home. By 1921, at forty-nine, he was driving a London bus for Tilling. His working day began at the company’s garage on Bromley Road in Catford.',
-  'His eldest son Walter, eight when the family lived at the cycle shop, was earning a living as an electrical engineer. Walter’s brother Stanley was a stockbroker’s clerk at sixteen. Their sister Olive, only a year younger, was still at school full time.'],
-  plate:'An open-top London bus of the 1920s',alt:'A red double-decker passes a row of terraced houses.',
-  note:'John named his employer and the road where the garage stood. I don’t know which routes he drove.',refs:['home11','home21','garage']},
-
- {id:'busphoto',name:'The driver’s seat',title:'When it <i>rained</i>',when:'Catford, June 1922',photos:['tilling'],
-  copy:['In June 1922 the bus company Tilling sent this bus to its Catford garage. David’s grandad John Sidney Bell worked there as a driver a year earlier.',
-  'It carried forty-eight passengers. If it came on to rain, there was room for twenty-two of them downstairs. The other twenty-six were out in the open.',
+ {id:'bus',name:'John at the wheel',title:'John at <i>the wheel</i>',when:'Catford, 1921–22',draw:'street',photos:['tilling'],
+  copy:['David’s grandad John Sidney Bell used to make bicycles at home. By 1921 he was forty-nine and driving a London bus for Tilling, out of the garage on Bromley Road in Catford.',
+  'His eldest son Walter, eight when the family lived at the cycle shop, was now an electrical engineer. At sixteen, Walter’s brother Stanley was a stockbroker’s clerk. Their sister Olive, only a year younger, was still at school.',
+  'A year later Tilling sent the bus in the photograph to the Catford garage. It carried forty-eight passengers. If it rained, there was room for twenty-two downstairs. The other twenty-six were out in the open.',
   'The driver had a bit of roof over his head but no windscreen.'],
-  note:'Tilling took delivery of number 935 at Catford in June 1922. John worked there in June 1921. Restorers rebuilt the body in the 1970s. The route board in the photograph belongs to the display.',refs:['home21','garage','busphoto']},
+  plate:'An open-top London bus of the 1920s',
+  alt:'A red double-decker passes a row of terraced houses.',
+  note:'John gave Tilling and the garage address on the 1921 census. I don’t know which routes he drove or whether he ever drove this bus. Restorers rebuilt its body in the 1970s. The route board in the photograph belongs to the display.',
+  refs:['home11','home21','garage','busphoto'],
+  captions:['Tilling’s bus number 935, delivered to Catford in June 1922.']},
 
  {id:'quaggy',name:'Doris at five',title:'Over the <i>Quaggy</i>',when:'Lee, June 1921',photos:['lee'],
   visit:['See the bridge on Street View',51.456035,.006326,124,1,90],
@@ -3294,7 +3010,7 @@ const chapters=[
   refs:['wool39','pring39','pring21','reg39','family']},
 
  {id:'sisters',name:'Mary and Ellen in Lee',title:'The sisters from <i>the Curragh</i>',when:'Lee, 1939',draw:'hills',
-  copy:['David’s granny Mary Bell was nineteen months old when her younger sister Ellen Mansfield was born at the Curragh in Ireland. Nearly sixty years later the two of them were living under the same roof again, at 13 Aislibie Road in Lee.',
+  copy:['David’s granny Mary Bell was nineteen months old when her younger sister Ellen Mansfield was born at the Curragh in Ireland. Nearly sixty years later the two of them were living under the same roof, at 13 Aislibie Road in Lee.',
   'Mary turned sixty in January 1939. Ellen’s fifty-ninth birthday fell on the last day of August, three days before Britain went to war.'],
   alt:'A pencil sketch of a lane in County Kildare, with a stone wall and a red door.',
   plate:'A lane in County Kildare, where the Mansfield sisters were born',
@@ -3344,93 +3060,41 @@ const chapters=[
   copy:['When Pauline’s grandad James Cheeseman filled in the census form for 42 Lamb Lane in June 1921, there were eight of them in four rooms. The baby, Pauline’s mum, was down as Maud, just like her mother.',
   'The form says “Daughter” beside Rosie, “Daughter” beside Lena and “Daughter” again beside their ten-year-old brother James.',
   'Somebody crossed out the third “Daughter” and wrote “Son” underneath. You can still read the mistake. Thomas and Harry are down as sons, and baby Maud as a daughter.',
-  'Pauline’s son remembered a Great-aunt Violet. She isn’t on this form. I think she was born about nine years later.'],
+  'Maud’s younger half-sister Violet was born about nine years later. Pauline’s son remembers her as Great-aunt Violet.'],
   plate:'A slip of the pen on the Cheesemans’ census form',alt:'On a drawing of the Cheesemans’ census form, someone has crossed out Daughter beside James and written Son underneath.',
   note:'James signed the form. I can’t tell who made the correction. The 1920 baptism at 42 Lamb Lane names both parents. It gives the child’s names as Edith Maud and the same birthday, 15 March, as the 1939 Register. Her birth index says Maud E, mother’s maiden name Brown. I haven’t seen the birth certificate.',refs:['height21','baby20','wedding07','violet','lamb','maud20','ballard','medith']},
 
- {id:'lane',name:'Finding Lamb Lane',title:'The wrong name <i>on the corner</i>',when:'Greenwich',photos:['lane'],
-  copy:['Pauline’s mum Maud grew up at 42 Lamb Lane in Greenwich. The sign on the corner now says Bardsley Lane. They renamed the street after the vicar.',
+ {id:'lane',name:'Maud’s street',title:'Maud’s <i>street</i>',when:'Greenwich',draw:'flowers',photos:['lane'],
+  copy:['Pauline’s mum, Maud Cheeseman, grew up at 42 Lamb Lane in Greenwich. If you go there today the sign says Bardsley Lane. They renamed it after the vicar.',
   'On this map, find the green patch marked Recreation Ground, just above St Alfege’s Church. Lamb Lane runs along the top of it.',
+  'At the gate into the old churchyard there used to be two cottages. In August 1899, twenty years before Maud was born, a visitor called George Arkell wrote in his notebook that the gardens were “quite a picture”. He found nasturtiums, sweet william, calceolarias and dahlias.',
   'Across the main road is Thames Street. That’s where Maud and her brothers Thomas and Harry were living by 1939.'],
   captions:['Greenwich in 1898–99. Tap the map to find Lamb Lane and Thames Street.'],
-  visit:['Walk along Bardsley Lane',51.481083,-.011761,273,3,95],
-  note:'The map dates from 1898–99. It shows the street without the house numbers. Barbara Ludlow’s walk explains the change of name and has pictures of the lane.',refs:['map92','lamb','height21','ballard','meridianEstate']},
+  visit:['Walk along Bardsley Lane',51.481083,-0.011761,273,3,95],
+  note:'The 1898–99 map shows the street without the house numbers. George Arkell was working on Charles Booth’s survey of London. I don’t know how much of the garden was still there when Maud was small. Barbara Ludlow’s walk explains the change of name.',
+  refs:['map92','lamb','height21','ballard','meridianEstate','lambGarden','lambCottages','augustWalk'],
+  alt:'A pencil study of orange nasturtiums, their round leaves and a dark red dahlia.',
+  plate:'Nasturtiums and a dahlia by the churchyard gate'},
 
- {id:'garden',name:'The keeper’s garden',title:'The keeper’s <i>garden</i>',when:'Lamb Lane, 2 August 1899',draw:'flowers',
-  copy:['Just along Lamb Lane from the house where Pauline’s mum Maud grew up, two cottages stood at the gate into the old churchyard. They had gardens and even greenhouses.',
-  'The cottages went with the job of looking after the recreation ground. The keeper lived elsewhere and let the cottages out. He kept the gardens for himself.',
-  'About twenty years before Maud was born, George Arkell, one of Charles Booth’s survey team, came past with his notebook. He thought the gardens were “quite a picture” and listed what was in flower that August.',
-  'There were masses of nasturtiums, sweet william, calceolarias and dahlias.'],
-  plate:'Nasturtiums and a dahlia by the churchyard gate',alt:'A pencil study of orange nasturtiums, their round leaves and a dark red dahlia.',
-  note:'The description begins at the foot of page 179 and runs on to page 181. I can place the gate, but I don’t know how much of the garden was still there when Maud was small.',refs:['lambGarden','lambCottages','augustWalk','map92','height21','laneWorks','laneCleared']},
+ {id:'bellstreet',name:'From Lamb Lane to Ballard House',title:'From Lamb Lane to <i>Ballard House</i>',when:'Greenwich, 1934–39',draw:'oldLane',
+  copy:['When Pauline’s mum, Maud Cheeseman, was fourteen, the council planned to pull down part of the street where she’d grown up. Only the odd numbers in Lamb Lane were on the council’s list. Maud’s home was number 42.',
+  'By the end of 1938 five blocks of flats stood where the old houses had been. The names of the streets survived. Clive Place became Clive House and Bell Street became Bell House.',
+  'At nineteen Maud was living in one of Greenwich’s new flats herself. She and her brothers Thomas and Harry had an address across the main road, 61 Ballard House in Thames Street.'],
+  plate:'The streets by Lamb Lane',
+  alt:'Lamb Lane and the streets around it, before and after the new flats went up.',
+  note:'The sketches follow two Ordnance Survey maps. I’ve used the names on the council’s 1934 list for the first drawing. Bardsley Street was once York Street. Bardsley Lane is a different road. The 1934 list doesn’t tell us what became of number 42. Maud’s later address comes from the 1939 Register.',
+  refs:['height21','laneWorks','laneCleared','oldYard','oldClive','oldYork','newYard','clivePlan','estateNames','bardsleyPhoto','ballard','meridianEstate']},
 
- {id:'hall',name:'The old Town Hall',title:'The old <i>Town Hall</i>',when:'Greenwich High Road',photos:['hall'],
-  visit:['Stand outside the old Town Hall',51.476895,-.016152,347,12,92],
-  copy:['Seven of the eight Cheesemans at 42 Lamb Lane were born in Greenwich. The odd one out was Pauline’s grandad James Alexander Cheeseman, a Peckham boy.',
-  'James worked for the council as a builder’s labourer. In 1921 he gave the Town Hall as his place of work. In those days the clock sat under a dome. The new Town Hall with its tall clock tower opened in 1939.'],
-  note:'The old Town Hall is now West Greenwich House at 141 Greenwich High Road. James gave the council’s address. His work could have taken him to building sites anywhere in the borough.',refs:['height21','oldHall','hallNow','lamb']},
-
- {id:'bellstreet',name:'What happened to number 42?',title:'What happened to <i>number 42?</i>',when:'Greenwich, 1934',draw:'oldLane',
-  copy:['Pauline’s mum Maud Cheeseman was fourteen when the council made plans to pull down part of Lamb Lane. Her old home at number 42 wasn’t on that list.',
-  'There is a 42 on the council’s list, just below the entry for Lamb Lane. It belongs to Haddo Street. All the Lamb Lane numbers on the list are odd.',
-  'By the end of 1938 there were five blocks of flats on the cleared ground. You can follow the old streets on the drawing by the names of the flats. Clive Place became Clive House, Bell Street became Bell House.',
-  'By 1939 Maud was living in one of Greenwich’s new blocks herself, across the main road at Ballard House.'],
-  plate:'The streets by Lamb Lane',alt:'Sketch of Lamb Lane with Haddo Street to the left. The Bell stood on the corner of Bell Street, opposite the barrow maker.',
-  note:'The sketches follow two Ordnance Survey maps. I’ve used the names on the council’s 1934 list for the first drawing. Bardsley Street was once York Street. Bardsley Lane is a different road. The 1934 list doesn’t tell us what became of number 42. Maud’s later address comes from the 1939 Register.',refs:['height21','laneWorks','laneCleared','oldYard','oldClive','oldYork','newYard','clivePlan','estateNames','bardsleyPhoto','ballard','meridianEstate']},
-
- {id:'twobells',name:'The Bell in Haddo Street',title:'The Bell in <i>Haddo Street</i>',when:'Haddo Street, Greenwich',photos:['haddo'],
-  copy:['The Bell was a pub on the corner of Bell Street, a short walk from Lamb Lane where Pauline’s mum Maud grew up. The street’s gone, but the name turns up twice in this photograph.',
-  'There’s a gold bell above the yellow sign for Paul’s Café. On the far left, a blue plaque says Bell House. The flats took their name from the old street.',
-  'The pub used to be at number 28 Haddo Street. By the time Maud was eighteen it had moved down the road to number 18. That’s the building with the gold bell.'],
-  captions:['Haddo Street on a Saturday afternoon in October 2015.'],
-  visit:['Stand outside the old Bell',51.480608,-.013941,122,6,86],
-  note:'The Bell stood at 28 Haddo Street. By 1938 the rebuilt pub was at 18. Later the building became a fish and chip shop and then Paul’s Café. I’ve found no connection between the pub and David’s family.',refs:['oldBell','laneWorks','rebuiltBell','fishShop','newYard','height21']},
-
- {id:'corner',name:'Behind the pub',title:'Look past <i>the pub</i>',when:'Thames Street, Greenwich',photos:['corner'],
-  visit:['See the corner on Street View',51.482358,-.014673,137,8,92],
-  copy:['Pauline’s mum Maud Cheeseman lived at 61 Ballard House. To see the flats in this photograph, look either side of the pub on the corner of Norway Street.',
-  'One council list of the flats only goes up to number 46. In the 1939 Register, though, the Cheesemans’ neighbours are at 62, 63 and 64.',
-  'The flats ran from 1 to 68. On an old map the numbers are printed just above the name Ballard House, very small and the wrong way up.'],
-  captions:['The Thames pub on the corner of Norway Street. It used to be the Rose and Crown.'],
-  note:'The old Ordnance Survey map was made after the war. The next three flats in the register were 62, 63 and 64. The council’s 2025 list was for building work. I don’t know why the numbers differ.',refs:['roseCorner','ballardPlan','ballardStreets','ballard','monk','flatNumbers','meridianEstate']},
-
- {id:'ballard',name:'The two Mauds at number 61',title:'Who else lived <i>at number 61?</i>',when:'Greenwich, September 1939',photos:['estate'],
-  copy:['Pauline’s mum, Maud Cheeseman, was nineteen when the 1939 Register was taken. She lived at 61 Ballard House on the new Meridian Estate with her brothers Thomas and Harry.',
-  'Thomas was a newsagent and did a paper round himself. Harry worked as a valet in a hotel.',
-  'There was another Maud in the flat. The first two names at number 61 were William and Maud Monk.',
-  'When Pauline’s mum was six, a Maud E Cheeseman married William G Monk in Greenwich. I think the Maud at the top of the page was Maud Emily, Pauline’s granny. The nineteen-year-old was her daughter Maud Edith.'],
-  captions:['The Meridian Estate, Greenwich, in 2006. I can’t pick out the Cheesemans’ balcony.'],
-  note:'The 1939 Register gives both women the middle initial E. The 1907 wedding names the bride Maud Emily Caroline Brown. The voters’ list gives the older woman as Maud Emily Monk. The younger woman’s death entry says Maud Edith. The older Maud’s age is about a year out against the census. The register gives no relationships.',refs:['monk','ballard','wedding07','monkWed','roll51','height21','medith','meridianEstate','flatNumbers']},
-
- {id:'phone',name:'Maud at nineteen',title:'Dialling <i>a nought</i>',when:'Greenwich, 1939',draw:'dialPhone',
-  copy:['At nineteen Pauline’s mum, Maud Cheeseman, earned her living setting the tension on telephone mechanisms. One part that needed just the right tension was the spring inside the dial.',
-  'For a nought, the dial went nearly all the way round to the stop. The spring pulled it back again.',
-  'Somebody went back to Maud’s entry in the 1939 Register after her wedding. Above Cheeseman, in blue ink, they wrote her new surname, Marshall.'],
-  alt:'A black telephone with a round dial. The dial turns to the stop and winds back.',plate:'A telephone of the 1930s',
-  note:'Beside Maud’s name the clerk wrote “Mechanism Tension” and “Telephone”. The last word looks like Siemens. I don’t know which part she worked on. The drawings in the Siemens booklet show how a dial spring worked.',refs:['ballard','dial','dial29','medith','probate']},
-
- {id:'works',name:'A telephone from Woolwich',title:'“Listen <i>before calling”</i>',when:'Woolwich, 1929',photos:['neophone'],
-  copy:['I think it says Siemens beside Maud Cheeseman’s name in the 1939 Register. Maud was Pauline’s mum and worked on telephones.',
-  'Siemens Brothers made this telephone in Woolwich, a few miles downriver from Maud’s home in Greenwich. In a photograph of the works, women are putting telephones together. Maud was only eleven when it was taken.',
-  'People still needed a bit of help with the dial. The instructions are right there in the middle. “Listen before calling. Pull dial round to stop & let go.”'],
-  captions:['The Science Museum’s Siemens Neophone. The line at the bottom was for your own number.'],
-  note:'The 1939 Register gives Maud’s work on telephone mechanisms. The handwriting is difficult to read and I can’t be sure who employed her. The telephone in the museum dates from ten years earlier.',refs:['ballard','dial29','siemens','works']},
-
- {id:'dial',name:'GREenwich 4311',title:'<i>GRE</i>enwich 4311',when:'Greenwich High Road, 1953',draw:'exchangeDial',
-  copy:['Pauline’s mum, Maud, worked on telephones. Her dad, James Cheeseman, worked for the council. In 1921 he gave the old Town Hall in Greenwich as his work address.',
-  'By 1953 the housing office was in that building. The number in the tenants’ handbook was GREenwich 4311.',
-  'Start at the G, pull the dial round to the stop and let go. After the R and the E you’ve dialled 473. Now for the 4311.'],
-  plate:'The three big letters and the four figures you dialled',alt:'A British telephone dial. G is on 4, R on 7, E on 3 and O on the nought.',
-  note:'The handbook gives GREenwich 4311–3. I’ve used the first number. James Cheeseman gave the Town Hall as his work address in 1921. By 1953 the housing office was in the old building. I don’t know if the family ever rang it.',refs:['housingNumber','bigLetters','dialLetters','dialSpeed','height21','hallNow','ballard']},
-
- {id:'cake',name:'Maud turns twenty-one',title:'Four eggs <i>on the scales</i>',when:'Saturday 15 March 1941',draw:'kitchenScales',photos:['sandwich'],
-  copy:['Pauline’s mum, Maud Cheeseman, turned twenty-one on 15 March 1941. Sugar was rationed.',
-  'Mrs Beeton’s recipe for a Victoria sandwich needs no weights. The sugar goes in one pan of the scales and four eggs in the other. The two have to balance.',
-  'If the eggs weighed two ounces each, that was eight ounces of sugar, one person’s ration for a week. The cake needed half a pound of butter as well.',
-  'In 1950 the Ministry of Food brought out a little red book of recipes. They’d got the cake down to two eggs and four ounces of sugar, with the jam still in the middle.'],
-  alt:'A pair of kitchen scales with four eggs in the left pan and four ounces of sugar in the right.',plate:'The four eggs in this drawing weigh two ounces each.',
-  captions:['Mrs Beeton’s recipe, printed in 1861.'],
-  note:'The date is Maud’s twenty-first birthday. The ration comes from a reply in Parliament eighteen days earlier. I’ve put two published recipes side by side. I don’t know whether Maud had a birthday cake or which recipes she used.',refs:['ballard','medith','ration','beeton','fingers','cakes']},
+ {id:'dial',name:'Maud’s job at nineteen',title:'Maud’s job <i>at nineteen</i>',when:'Greenwich, 1939',draw:'exchangeDial',photos:['neophone'],
+  copy:['At nineteen Pauline’s mum, Maud Cheeseman, was a telephone tensioner. She adjusted the tension on the moving parts inside a telephone.',
+  'The last word beside her name in the 1939 Register looks like “Siemens”. A few miles downriver from Maud’s home in Greenwich, women at the Siemens Brothers works in Woolwich were assembling telephones like this one.',
+  'I don’t know which part Maud worked on. You can see why the tension mattered in the spring inside the dial. Try dialling a 1 and let go. Now try a nought. The same spring has to pull the dial back nearly a full turn.',
+  'Maud’s dad, James Cheeseman, worked for Greenwich Council. In 1921 he gave the old Town Hall as his work address. Years later you could ring the housing office there on GREenwich 4311.'],
+  plate:'The spring brought the dial back after each turn.',
+  alt:'A British telephone dial. G is on 4, R on 7, E on 3 and O on the nought.',
+  note:'The clerk wrote “Mechanism Tension” and “Telephone”. The last word is harder to read. I can’t be sure who employed Maud or which part she adjusted. The Greenwich tenants’ handbook for 1953 gives the housing office number as GREenwich 4311–3. The dial uses the first number. The family may never have rung it.',
+  refs:['ballard','dial','works','siemens','dial29','medith','height21','oldHall','hallNow','housingNumber','bigLetters','dialLetters','dialSpeed'],
+  captions:['A Siemens Neophone made in Woolwich in 1929, ten years before Maud’s entry in the register.']},
 
  {id:'call',name:'The fire at St Alfege',title:'The fire at <i>St Alfege</i>',when:'Wednesday 19 March 1941',photos:['alfege'],
   copy:['Four days after Pauline’s mum, Maud Cheeseman, turned twenty-one, incendiary bombs set fire to the roof of St Alfege in Greenwich.',
@@ -3461,37 +3125,22 @@ const chapters=[
   captions:['Whatton House in 2007. It took in mothers from London during the war.'],
   note:'The two index entries and the family photograph make a good case for Patricia. Her birth certificate should say where she was born. I can’t tell from the index whether Maud went to Whatton House or stayed elsewhere.',refs:['lough','wed41','marshallPhoto','whattonMums','londonMums']},
 
- {id:'hughes',name:'A flat in Deptford',title:'Number 8, <i>Hughes House</i>',when:'Deptford, 1945',photos:['hughes'],
-  visit:['Look from Benbow Street',51.48330,-.023495,33,10,94],
-  copy:['Pauline and her big sister Patricia were both under four when the war ended. The Deptford voters’ list for that year gives the name Maud E Marshall at 8 Hughes House. That was their mum’s name.',
-  'The index gives the address as 8 Grove Street. On the page itself, Grove Street ends several lines above Maud’s name. Her entry comes under the heading Hughes House.',
-  'The list goes straight from Maud to number 9. Without her husband George’s name alongside hers, I can’t be sure this was Pauline’s mum.',
-  'The flats with the red washing are in the newer wing. Numbers 1 to 20 are round the corner in Benbow Street, so number 8 is out of the picture.'],
-  draw:'hughesPlan',plate:'Number 8 was somewhere in the L-shaped block.',
-  alt:'A sketch of Hughes House. The photographer, Steve Daniels, looked across the lawn towards flats 21 to 44. The older L-shaped block, marked 1 to 20, turns the corner into Benbow Street.',
-  captions:['Steve Daniels took this from the lawn in June 2012.'],
-  note:'Only one voter appears at number 8. I don’t know who else lived there or whether this was Pauline’s mum. The two plans show where the flats were. Neither shows the door to number 8.',refs:['houses','oldHughes','newHughes','twoWings','blocks','field','family']},
-
- {id:'violet',name:'Great-aunt Violet',title:'Was this <i>Great-aunt Violet?</i>',when:'Ballard House, 1951',draw:'ballardRoll',
-  copy:['Pauline’s son remembered a Great-aunt Violet. The last name at 61 Ballard House on the 1951 voters’ list is Violet Lilian Monk. That’s the flat where Pauline’s mum, Maud Edith, lived before she married.',
-  'All four people listed at the flat have the surname Monk. The second is Maud Emily, very likely Pauline’s granny. William George is above her, and George Edwin and Violet Lilian below.',
-  'Violet married in 1953. The following year there were five names against the flat, with her husband Leonard’s just above hers.',
-  'I think George Edwin and Violet were younger children of Maud Emily. That would make them Maud Edith’s half-brother and half-sister. George was about seven years younger than Maud Edith, and Violet about ten.'],
-  plate:'The four names at number 61, from the Greenwich voters’ list',
-  alt:'A sketch of a page headed Ballard House with the four entries for number 61. A pencil line runs beneath Violet Lilian.',
-  note:'The two voters’ lists put the family at the same address as Maud Edith in 1939. The marriage entries explain the changes of surname. All three birth entries give Brown as the mother’s maiden name. I’d need the birth certificates to be certain they shared a mother. The drawing uses first and middle names only.',refs:['roll51','violet','roll54','violetWed','monkWed','monk','ballard','maud20','youngerTwo']},
-
- {id:'eight',part:'David and Pauline',name:'The sixth child',title:'Sixth in <i>the family</i>',when:'Lee and Greenwich, 1921',draw:'doubleReturn',
-  copy:['In Lee on 19 June 1921, David’s grandad John Sidney Bell put himself first on the census form, his wife second and the children in order of age. In Greenwich, Pauline’s grandad James Cheeseman did exactly the same.',
-  'Lay the two sheets side by side. On the eighth line in Lee is David’s dad, Victor Bell. Level with him in Greenwich is Pauline’s mum, Maud Cheeseman. Both had five older brothers and sisters at home. Victor had turned six the day before. Maud was a year and three months old.'],
-  plate:'David’s dad in Lee and Pauline’s mum in Greenwich',alt:'Two drawings of census forms side by side. On the eighth line are Victor Bell and Maud Cheeseman.',
-  note:'John Sidney Bell signed for his family in Lee and James A Cheeseman for his in Greenwich. The drawings give just the first names, in the order each father used.',refs:['home21','height21','time','wool39','ballard','family']},
+ {id:'violet',name:'Great-aunt Violet',title:'Great-aunt <i>Violet</i>',when:'Ballard House, 1951–54',photos:['corner'],
+  copy:['Pauline’s son remembers his Great-aunt Violet and her husband Len. Violet was the younger half-sister of Pauline’s mum, Maud Cheeseman. There were about ten years between them.',
+  'In 1939 Maud was living at 61 Ballard House in Greenwich. Twelve years later Violet was there with Pauline’s granny, Maud Emily. The voters’ list gives their names as Maud Emily Monk and Violet Lilian Monk.',
+  'In 1953 Violet married Len Revell. The Greenwich marriage index gives his name as Leonard F W Revell.',
+  'A year later there were two Revells on the voters’ list at number 61, Leonard on one line and Violet just below him.'],
+  note:'The family remembers Violet and Len. Their names match both entries in the Greenwich marriage index and the voters’ lists either side of the wedding. The birth indexes for Violet and Maud Edith give Brown as their mother’s maiden name. I haven’t seen the birth certificates.',
+  refs:['roll51','violet','roll54','violetWed','lenWed','monkWed','monk','ballard','maud20','youngerTwo','roseCorner','ballardStreets'],
+  visit:['See the corner on Street View',51.482358,-0.014673,137,8,92],
+  captions:['The flats behind the Thames pub are Ballard House, where Violet and Len lived.']},
 
  {id:'letter',name:'David and Pauline',title:'David <i>and Pauline</i>',when:'Lewisham, 1964',draw:'letter',
-  copy:['In 1921 David’s dad, Victor Bell, was six and living in Lee. Across in Greenwich, Pauline’s mum, Maud Cheeseman, was still a baby.',
-  'Forty-three years later, in the spring of 1964, David and Pauline married in Lewisham.'],
-  alt:'A pencil beside a card that begins “Dear David and Pauline”.',plate:'A letter to David and Pauline',
-  note:'The names of David’s and Pauline’s parents came from the family. The wedding appears in the Lewisham marriage index for the spring of 1964.',refs:['family','wed35','wed41']}
+  copy:['In the spring of 1964 David and Pauline married in Lewisham.'],
+  alt:'A pencil beside a card that begins “Dear David and Pauline”.',
+  plate:'A letter to David and Pauline',
+  note:'The names of David’s and Pauline’s parents came from the family. The wedding appears in the Lewisham marriage index for the spring of 1964.',
+  refs:['family','wed35','wed41']}
 ]
 const people=[
  ['John Sidney Bell','Victor’s father','John made cycles in Blackheath. He later drove a bus for Tilling and in 1939 he was working as an RAF wireman.','workshop'],
@@ -3499,7 +3148,7 @@ const people=[
  ['Victor Bell','David’s father','David’s dad was born a hundred years to the day after Waterloo. In the family papers he’s Victor Wellesley Mansfield Bell. I don’t know whether his parents had the Duke of Wellington in mind.','seven'],
  ['Doris Pring','David’s mother','Doris was born on 2 January 1916. She and Victor were both nineteen when they married in Lewisham.','doris'],
  ['George Marshall','Pauline’s father','George Edward Marshall was born in 1916. He and Maud married in Greenwich in the spring of 1941.','greenwich'],
- ['Maud Cheeseman','Pauline’s mother','Maud Edith was the youngest of the six Cheeseman children in Lamb Lane. Eighteen years later, her brothers Thomas and Harry were still living with her.','phone'],
+ ['Maud Cheeseman','Pauline’s mother','Maud Edith grew up in Lamb Lane in Greenwich. At nineteen she was a tensioner working on telephone mechanisms. She married George Marshall in 1941.','dial'],
  ['David','Bell and Pring','David’s parents were Victor Bell and Doris Pring. He married Pauline in 1964.','letter'],
  ['Pauline','Marshall and Cheeseman','Pauline is the younger girl in the family photograph. Her parents were George Marshall and Maud Cheeseman. She married David in 1964.','portrait'],
  ['John Philip Mansfield','Mary’s father','John was a corporal in the Royal Engineers when Amy was born and a sergeant by the time he registered Mary’s birth. At her wedding he was a pensioner.','amy'],
@@ -3512,13 +3161,13 @@ const people=[
  ['Harold Bell','Victor’s brother','Harold Edward was the youngest child at the cycle shop in 1911. Then came Richard, Victor and Doris.','seven'],
  ['Richard Bell','Victor’s brother','Richard was nearly three when his brother Victor was born. He was living with his parents and his aunt Ellen in Lee in 1939.','sisters'],
  ['Doris Bell','Victor’s sister','The youngest Bell was three in 1921. She was still at home with her parents in 1939.','doris'],
- ['James A Cheeseman','Maud Edith’s father','James Alexander Cheeseman was born in Peckham. He worked on the docks when he married Maud Brown in Deptford in 1907. By 1921 he was a builder’s labourer for Greenwich Borough Council.','hall'],
- ['Maud Emily Brown','Maud Edith’s mother','In 1907 she signed the marriage register Maud Emily Caroline Brown. I think she married William Monk when her daughter Maud Edith was six.','ballard'],
+ ['James A Cheeseman','Maud Edith’s father','James Alexander Cheeseman was born in Peckham. He worked on the docks when he married Maud Brown in Deptford in 1907. By 1921 he was a builder’s labourer for Greenwich Borough Council.','watergate'],
+ ['Maud Emily Brown','Maud Edith’s mother','In 1907 she signed the marriage register Maud Emily Caroline Brown. I think she married William Monk when her daughter Maud Edith was six.','violet'],
  ['Rosie Cheeseman','Maud’s sister','Rose Louise in 1911, Rosie in 1921. At thirteen she was still at school and the eldest of the six in Lamb Lane.','lamb'],
  ['Lena Cheeseman','Maud’s sister','Lena Maud was twelve in the summer of 1921, a year younger than her sister Rosie.','lamb'],
  ['James Cheeseman','Maud’s brother','James Frederick was baptised on Christmas Day, 1910. Somebody put ten-year-old James down as a daughter on the census form, then crossed it out and wrote “Son” underneath.','lamb'],
- ['Thomas William Cheeseman','Maud’s brother','Thomas was eight when the family lived in Lamb Lane. In 1939 he was a newsagent and roundsman.','phone'],
- ['Harry Cheeseman','Maud’s brother','Harry was four in 1921. He became a hotel valet and lived with Thomas and Maud at Ballard House.','phone'],
+ ['Thomas William Cheeseman','Maud’s brother','Thomas was eight when the family lived in Lamb Lane. In 1939 he was a newsagent and roundsman.','bellstreet'],
+ ['Harry Cheeseman','Maud’s brother','Harry was four in 1921. He became a hotel valet and lived with Thomas and Maud at Ballard House.','bellstreet'],
  ['George Pring','Doris’s father in the census','George worked on the sewers for Lewisham Council. He called Doris his daughter in 1921. I think she grew up to marry Victor.','quaggy'],
  ['Agnes Pring','George’s wife','Agnes came from Sevenoaks. She and George lived with Doris in Brightfield Road. George called Doris his daughter. I haven’t seen her birth certificate.','quaggy'],
  ['George Marshall','Probably George’s father','This George married Emily Hassall in Greenwich in 1914. I think they named their son George after his dad.','greenwich'],
@@ -3530,12 +3179,13 @@ const people=[
  ['Lavinia Bell','Probably John Sidney’s sister','Lavinia was nineteen in 1871. Three years later the directory lists her with Emily at number 95. By 1878 it calls them linen drapers.','iron'],
  ['Emily Bell','Probably John Sidney’s sister','Emily was fourteen at home in 1871. In 1874 the directory puts her next door to her father with Lavinia. The 1878 listing gives their trade. They sold linen.','iron'],
  ['Arthur Bell','Probably John Sidney’s brother','Arthur and Sidney were still at home in 1891. An Arthur Bell signed the register at John’s wedding ten years later. It may have been the same man.','iron'],
- ['Violet Lilian','Probably Maud’s half-sister','This may be the Great-aunt Violet that Pauline’s son remembered. In 1951 Violet Lilian shared number 61 with Maud Emily, William and George. Violet married in 1953. Her husband Leonard appears with her on the following year’s voters’ list.','violet'],
- ['William George Monk','Probably Maud Emily’s second husband','William married Maud E Cheeseman in Greenwich in 1926. By 1939 they were sharing number 61 with Thomas, Harry and the younger Maud.','ballard'],
+ ['Violet Lilian Monk','Maud’s half-sister','Violet was Pauline’s aunt. She married Len Revell in 1953. Pauline’s son remembers them both. The next year the voters’ list names Leonard and Violet Revell at 61 Ballard House.','violet'],
+ ['William George Monk','Probably Maud Emily’s second husband','William married Maud E Cheeseman in Greenwich in 1926. By 1939 they were sharing number 61 with Thomas, Harry and the younger Maud.','violet'],
  ['George Edwin','Probably Maud’s half-brother','He’s the George just above Violet on the voters’ list. They were both at number 61 in 1951 and again in 1954. This George was about ten years younger than Pauline’s dad, George Marshall.','violet'],
  ['Charles William Cheeseman','Maud’s brother','Charles was born on 6 May 1914. He and two of his younger siblings, Harry and Maud, were baptised at St Peter’s, all from 42 Lamb Lane. A Greenwich death entry for a boy of seven in 1921 probably belongs to him.','charles'],
  ['William Cheeseman','James Alexander’s father','When Pauline’s grandad James married Maud Brown in Deptford in 1907, the marriage register named his late father William, a labourer.','watergate'],
- ['Charles Alfred Brown','Maud Emily’s father','Pauline’s granny Maud Emily gave her father’s trade as carpenter when she married James Cheeseman in 1907. Look down the page and you’ll find the name Charles Alfred Brown again, this time among the witnesses.','watergate']
+ ['Charles Alfred Brown','Maud Emily’s father','Pauline’s granny Maud Emily gave her father’s trade as carpenter when she married James Cheeseman in 1907. Look down the page and you’ll find the name Charles Alfred Brown again, this time among the witnesses.','watergate'],
+ ['Len Revell','Violet’s husband','Len married Pauline’s aunt Violet Monk in 1953. The Greenwich marriage index gives his name as Leonard F W Revell. On the 1954 voters’ list his name is just above Violet’s.','violet']
 ]
 
 // A date, a destination and the line shared by the album and the printed book.
@@ -3544,34 +3194,26 @@ const chronology=[
  [1873,'amy','d','Amy Mansfield, elder sister of David’s granny Mary, is born at the Curragh.'],
  [1879,'camp','d','Mary Mansfield is born at the Curragh. Her dad John is a sergeant.'],
  [1888,'creditors','d','John Bell the ironmonger goes bankrupt in Canning Town.'],
- [1899,'garden','p','George Arkell admires the dahlias in Lamb Lane.'],
  [1901,'plumstead','d','David’s grandparents, John Sidney Bell and Mary Mansfield, marry in Plumstead.'],
  [1906,'ardgowan','d','John Sidney Bell lists cycle repairs in Catford as well as his Blackheath shop.'],
+ [1907,'watergate','p','Pauline’s grandparents James Cheeseman and Maud Emily Brown marry in Deptford.'],
  [1911,'workshop','d','John Sidney Bell counts four rooms for six people at the cycle shop.'],
- [1911,'watergate','p','In Deptford Pauline’s grandad James Cheeseman counts seven people.'],
+ [1911,'watergate','p','The room count for seven people in Watergate Street is corrected from six to two.'],
  [1915,'waterloo','d','David’s dad Victor Bell arrives on the centenary of Waterloo.'],
  [1916,'doris','d','David’s mum Doris Pring is born on the second of January.'],
  [1916,'greenwich','p','The birth of Pauline’s dad, George Edward Marshall, is registered in Greenwich.'],
  [1920,'charles','p','Pauline’s mum is baptised Edith Maud. Later she’s known as Maud Edith.'],
- [1921,'eight','both','Victor and Maud each take the eighth line on their family’s census form.'],
+ [1921,'bus','d','John Sidney Bell is driving a London bus for Tilling in Catford.'],
  [1935,'doris','d','Victor marries Doris Pring. Both are nineteen.'],
  [1939,'sisters','d','The sisters from the Curragh, Mary and Ellen, are under one roof in Lee.'],
- [1939,'phone','p','Maud is working on telephones. She lives at 61 Ballard House.'],
+ [1939,'dial','p','At nineteen, Pauline’s mum Maud is a tensioner working on telephones.'],
  [1941,'call','p','Four nights after Maud turns twenty-one, the roof of St Alfege catches fire.'],
  [1941,'greenwich','p','In the spring George Marshall and Maud Cheeseman marry in Greenwich.'],
  [1942,'whatton','p','The birth index for Loughborough lists a Patricia, probably Pauline’s sister.'],
  [1943,'portrait','p','Pauline joins her big sister Patricia. Her birth is registered in Greenwich.'],
- [1953,'dial','p','To ring the housing office in the old Town Hall you can dial GREenwich 4311.'],
+ [1953,'violet','p','Pauline’s aunt Violet Monk marries Len Revell.'],
  [1964,'letter','both','David and Pauline marry in Lewisham.']
 ]
-// Ages as returned on 19 June 1921. The number at the left links to a person in the album.
-const sunday1921=[
- [[0,49,2],[1,39,7],[12,18,8],[13,16,7],[14,15,1],[15,13,3],[16,8,8],[2,6,0],[17,3,8]],
- [[18,33,10],[19,33,10],[20,13,8],[21,12,2],[22,10,6],[23,8,9],[24,4,8],[5,1,3]]
-]
-const censusName=n=>n===0?'John Sidney':n===18?'James A':people[n][0].split(' ')[0]
-const censusAge=([,years,months])=>years+(years===1?' year':' years')+(months?' '+months+(months===1?' month':' months'):'')
-
 const yearLabels={d:'David’s family',p:'Pauline’s family',both:'Both families'}
 
 /* The river follows the course of the Thames at Greenwich (OpenStreetMap
@@ -3581,12 +3223,12 @@ const atlasW=1200,atlasH=1100,malachite='#185c55',clay='#9b3824'
 const places=[
  // Chapter, name, label centre, baseline, target width and height, family.
  ['iron','Canning Town',405,135,342,133,0],
- ['hughes','Deptford',117,505,226,160,1],
+ ['watergate','Deptford',117,505,226,160,1],
  ['lane','Greenwich',281,640,253,172,1],
  ['frontage','Blackheath',549,695,260,197,0],
  ['quaggy','Lee',460,879,207,153,0],
  ['bus','Catford',224,1046,254,193,0],
- ['works','Woolwich',765,513,251,162,1],
+ ['dial','Woolwich',765,513,251,162,1],
  ['plumstead','Plumstead',1046,505,262,186,0],
  ['camp','The Curragh',944,813,424,148,0],
  ['whatton','Whatton House',964,1011,430,151,1]
@@ -4508,257 +4150,6 @@ function markRoom(n,play=true){
  })
 }
 
-/* A kitchen balance for the cake chapter. Both carriers are vertical,
-   linked by equal parallel arms with fixed pivots above the base. The two
-   bowls have the same tare. Illustrated eggs weigh two ounces apiece. */
-const enamel='#25514e', ochre='#b28139', goldLeaf='#eac678', creamPaper='#fff8e6'
-const kitchenAngle=(eggs,sugar)=>.153*Math.tanh((sugar-2*eggs)*.65)
-function dimBrass(p,x,y,r){
- p.disk(x,y,r,r,bronze,2.5,ink)
- p.disk(x,y-1,r*.82,r*.82,goldLeaf,1.65,wood)
- p.arc(x,y,r*.68,r*.68,2.8,.88,white,3.51,5.31)
- p.arc(x,y,r*.69,r*.66,3.7,.96,wood,.01,2.51)
- p.disk(x,y,r*.36,r*.36,stone,1.6,soot)
- p.l(x-r*.21,y+r*.18,x+r*.21,y-r*.18,1.92)
-}
-function balanceBase(p){
- p.tone([99,699,292,668,697,665,925,681,980,707,907,730,519,732,284,730,64,716],wood,.15,5,.14,.52,1.4)
- for(let i=0;i<46;i++){
-    const x=p.f(0,851),y=p.f(663,757)
-    p.l(x,y,x+p.f(42,164),y+p.f(-1.7,1.7),p.f(.6,2.2),.38,graphite)
- }
- // Hollow, flared feet of the casting.
- for(const x of [271,729]){
-    p.at(x,670,1,0,q=>{
-       q.poly([-24,1,24,1,32,25,38,30,37,38,-41,38,-39,30,-29,19],enamel,3.6)
-       q.box(-30,18,57,12,blue,.42,3,-1,.7,1.4)
-       q.l(-36,31,35,31,2.5,.74,air)
-    })
- }
- p.poly([165,651,184,640,813,640,837,651,838,677,823,688,178,688,163,678],enamel,4)
- p.box(174,667,644,17,blue,.17,5,-1,.83,1.5,ink)
- p.l(172,655,831,655,4,.83,air)
- p.l(175,659,825,659,2.4,.98,goldLeaf)
- p.l(181,680,814,680,1.9,.83,ochre)
- p.line([174,675,166,676,164,670,164,660,169,656],4,.6,white)
- p.poly([367,642,415,605,442,567,457,420,476,397,524,397,545,423,562,573,590,609,634,642],enamel,4)
- p.box(467,419,75,207,soot,.19,6,-1.2,.68,1.64)
- p.bez(385,638,459,606,452,545,465,443,3.5,.82,goldLeaf)
- p.bez(616,639,540,595,554,555,535,443,2.75,.91,ochre)
- // Enamel index plate. The long division is directly above the pivot.
- p.poly([411,154,423,145,453,137,500,133,547,137,579,146,589,154,553,252,448,252],creamPaper,2.8)
- p.tone([548,140,581,151,586,156,552,250,534,250],wood,.18,4,-.74,.46,1.3)
- p.fill([445,244,554,244,523,334,523,419,477,419,477,330],enamel,.95)
- p.line([444,241,476,328,476,417],3.4)
- p.line([555,241,523,329,523,417],3.4)
- for(let i=-4;i<=4;i++){
-   const a=i*.05
-   p.at(500,438,1,a,q=>{
-     q.l(0,-291,0,i===0?-250:Math.abs(i)%2?-272:-266,i===0?5:2.45,1,i===0?russet:soot)
-   })
- }
- p.bez(418,159,458,136,546,135,582,159,1.7,.97,wood)
- p.l(446,245,554,245,3.3,.91)
- p.l(481,330,481,403,2.6,.84,air)
- p.l(514,317,514,393,2,.73,ochre)
- for(const x of [220,780])dimBrass(p,x,670,9)
-}
-function scalesEgg(p,x,y,rot,shell){
- p.at(x,y,1,rot,q=>{
-    let pts=[]
-    for(let i=0;i<=56;i++){
-       const a=TAU*i/56
-       pts.push(45*Math.cos(a)*(1+.142*Math.sin(a)),62*Math.sin(a))
-    }
-    q.poly(pts,shell,2.8,graphite)
-    const shade=[]
-    for(let i=45;i<=77;i++){
-       const a=TAU*i/56
-       shade.push(44*Math.cos(a)*(1+.142*Math.sin(a)),60*Math.sin(a))
-    }
-    shade.push(-1,26,14,4,17,-12)
-    q.tone(shade,wood,.21,3.65,-.82,.73,1.3,wood)
-    q.bez(-30,-14,-28,-32,-23,-40,-9,-48,5,.82,white)
-    q.bez(-35,-12,-34,-24,-30,-29,-26,-37,2.2,.94,white)
-    q.arc(-23,-26,7,7,1.5,.42,white)
-    for(let i=0;i<29;i++){
-       let a=q.f(.2,6.3),r=q.f(.36,.86),u=Math.cos(a)*39*r,v=Math.sin(a)*58*r
-       q.l(u,v,u+q.f(.3,1.1),v+1,q.f(.7,2.1),q.f(.17,.61),wood)
-    }
- })
-}
-function sugarHeap(p,ounces){
- if(!ounces)return
- // Increase volume without changing the grain size or the angle of repose.
- const r=Math.cbrt(ounces/8),w=147*r,peak=85*r
- const shape=[-w,3,-w*.84,-peak*.19,-w*.56,-peak*.46,-w*.5,-peak*.58,-w*.27,-peak*.8,-w*.19,-peak*.9,-w*.03,-peak,12,-peak*.99,w*.21,-peak*.85,w*.53,-peak*.51,w*.67,-peak*.4,w*.83,-peak*.2,w,3]
- p.poly(shape,'#fffdf5',1.98,graphite)
- p.tone([0,-peak*.98,w*.23,-peak*.8,w*.53,-peak*.51,w*.66,-peak*.37,w,3,-w*.42,3,-w*.33,-5,0,-peak*.39],stone,.24,5.2,.92,.31,1.25)
- for(let i=0;i<220;i++){
-    const x=p.f(-w,w),v=p.f(0,1)
-    const y=-peak*(1-Math.abs(x/w))*v
-    p.l(x,y,x+1.6,y-.35,p.f(.73,2.78),p.f(.39,.91),i%4===0?graphite:i%3?stone:white)
- }
-}
-function panAndCarrier(p,eggs=0,sugar=0){
- // Origin at the top arm joint. The stand is always plumb.
- p.poly([-99,-78,-99,-64,-45,-49,-18,-31,-19,97,19,97,18,-32,47,-50,96,-64,96,-78],enamel,3.2)
- p.box(-13,-42,25,135,blue,.12,5.2,-1,.54,1.45,soot)
- p.bez(-93,-65,-67,-53,-20,-58,-14,-31,3.8,.67,air)
- p.l(-13,-30,-13,81,2.5,.72,goldLeaf)
- p.l(12,-37,12,89,3.2,.8,graphite)
- p.rect(-91,-85,182,14,ochre,2.7)
- p.l(-88,-83,87,-83,3.2,.91,goldLeaf)
- p.at(0,-167,1,0,q=>{
-   q.disk(0,1,166,25,'#d8ad63',3.3)
-   q.arc(0,1,159,19,2.7,.93,bronze,Math.PI,TAU)
-   q.arc(0,-6,123,8,2.8,.92,white,3.8,5.8)
-   if(eggs===4){
-      scalesEgg(q,-81,-41,-.68,'#dfaa74')
-      scalesEgg(q,7,-96,.13,'#f1d496')
-      scalesEgg(q,88,-44,.37,'#fff4d9')
-      scalesEgg(q,-1,-29,.88,'#e7c59f')
-   }else if(eggs===2){
-      scalesEgg(q,-43,-41,-.52,'#e7bd8b')
-      scalesEgg(q,54,-37,.79,'#fff4d9')
-   }else sugarHeap(q,sugar)
-   const curve=(a,b,c,d,t)=>a*(1-t)**3+3*b*t*(1-t)**2+3*c*t*t*(1-t)+d*t**3
-   const side=[]
-   for(let n=0;n<=30;n++){
-      const t=n/30
-      side.push(curve(-164,-146,146,164,t),curve(0,125,125,0,t))
-   }
-   for(let n=30;n>=0;n--){
-      const t=n/30
-      side.push(curve(-164,-112,120,164,t),curve(-6,14,14,-6,t))
-   }
-   q.poly(side,'#d3a04e',3.1)
-   q.hatch(side,6,-1.41,1.32,.61,wood)
-   q.tone([-155,7,-103,14,-73,61,-51,82,-85,75,-116,62,-142,40],bronze,.34,3,-.81,.45,1.4)
-   q.tone([61,8,153,6,141,35,108,62,67,79,36,85],bronze,.49,3.4,-.83,.5,1.37)
-   for(let k=0;k<12;k++)q.l(-60+k*3.5,17,-41+k*3,78,1.8,q.f(.31,.82),white)
-   q.bez(-145,24,-103,105,102,105,141,30,3,.72,wood)
-   q.bez(-165,-4,-105,14,104,15,165,-4,5.2,1,bronze)
-   q.bez(-165,-8,-101,11,104,10,165,-8,3.55,.96,creamPaper)
-   q.bez(-164,-11,-87,7,95,7,163,-11,2.36)
-   q.l(9,76,25,73,4,.97,goldLeaf)
- })
-}
-
-function scaleArm(p,lower=false){
- const h=lower?10:16
- p.poly([-255,-h,-204,-h+4,-57,-h+4,-12,-h-6,12,-h-6,57,-h+4,204,-h+4,255,-h,255,h,201,h-3,-201,h-3,-255,h],enamel,2.8,soot)
- p.l(-246,-h+6,246,-h+6,2.75,.91,air)
- p.l(-212,h-8,212,h-8,2.3,.81,goldLeaf)
- p.l(-244,h-4,244,h-4,2.3,.83,graphite)
- for(const x of [-256,256])dimBrass(p,x,0,lower?18:24)
- dimBrass(p,0,0,lower?22:34)
-}
-function scaleFace(p){
- // Two stylised ears of wheat cast into the base.
- for(const s of [1,-1])p.at(500,655,s,0,q=>{
-   q.bez(23,19,36,13,78,4,103,13,1.7,.86,goldLeaf)
-   for(let j=0;j<8;j++){
-     const x=36+j*8
-     const y=16-Math.sin(j/6*Math.PI)*7
-     q.bez(x,y-1,x+2,y-4,x+2,y-7,x+9,y-7,2.6,.96,goldLeaf)
-     q.bez(x,y+2,x+4,y+6,x+8,y+7,x+12,y+7,2.4,.94,goldLeaf)
-   }
- },1)
- p.disk(500,666,15,15,'#bd8c3e',2.1)
- p.arc(500,666,10,10,2,.95,white)
-}
-function scalePointer(p){
- p.poly([-5,-8,-4,-229,-12,-226,0,-269,12,-226,4,-229,5,-8],russet,1.9,ink)
- p.l(-2,-31,-2,-224,1.7,.8,goldLeaf)
-}
-function sugarFigure(c){
- return '<figure class="pencil sugarDrawing">'+
-   '<canvas width="1000" height="770" data-draw="kitchenScales" role="img" aria-label="'+c.alt+'"></canvas>'+
-   '<div class="scaleKeys">'+
-     '<div role="group" aria-label="Eggs at two ounces each" class="eggKeys"><button type="button" data-eggs="2" aria-pressed="false">2 eggs</button><button type="button" data-eggs="4" aria-pressed="true">4 eggs</button></div>'+
-     '<div role="group" aria-label="Weigh out sugar" class="sugarKeys"><button type="button" data-oz="-1" aria-label="Take out an ounce of sugar">−</button><b id="sugarAmount">4 oz</b><button type="button" data-oz="1" aria-label="Add an ounce of sugar">+</button></div>'+
-   '</div>'+
-   '<figcaption><b>Can you balance the sugar against the eggs?</b> Each egg here weighs two ounces. <span role="status" aria-live="polite" aria-atomic="true">The eggs are heavier. There’s 4 oz of sugar left in the bag.</span></figcaption>'+
- '</figure>'
-}
-// A change of load moves the equilibrium. The beam keeps its current
-// position and angular velocity, even if another spoonful follows quickly.
-function fitKitchen(){
- const plate=document.querySelector('.sugarDrawing')
- const canvas=plate.querySelector('canvas')
- let sugar=4,eggs=4,angle=kitchenAngle(4,4),speed=0,goal=angle,id=0,time=0
- const cache=new Map()
- // Reuse the same pencil strokes through the movement of each rigid part.
- function layer(key,render){
-    if(!cache.has(key)){
-       const q=new Pencil(977+key.length)
-       render(q)
-       cache.set(key,q)
-    }
-    return cache.get(key)
- }
- function paint(){
-    const ctx=canvas.getContext('2d'),s=canvas.width/CW
-    ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,CW,CH)
-    const at=(piece,x,y,a=0)=>{
-       ctx.save();ctx.translate(x,y);ctx.rotate(a);piece.paint(ctx);ctx.restore()
-    }
-    const dx=256*Math.cos(angle),dy=256*Math.sin(angle)
-    at(layer('foot',balanceBase),0,0)
-    at(layer('pin',scalePointer),500,438,angle)
-    at(layer('eggs'+eggs,q=>panAndCarrier(q,eggs)),500-dx,438-dy)
-    at(layer('sugar'+sugar,q=>panAndCarrier(q,0,sugar)),500+dx,438+dy)
-    at(layer('beam',scaleArm),500,438,angle)
-    at(layer('lower',q=>scaleArm(q,true)),500,535,angle)
-    at(layer('wheat',scaleFace),0,0)
- }
- function settle(){
-    if(id)cancelAnimationFrame(id)
-    id=0;angle=goal;speed=0
-    if(canvas.dataset.finished)paint()
- }
- function tick(now){
-    // Closed-form damped spring, independent of the display refresh rate.
-    const dt=Math.max(0,now-time)/1000
-    time=now
-    const w=13,h=8,r=angle-goal,u=(speed+h*r)/w,k=Math.exp(-h*dt)
-    const c=Math.cos(w*dt),s=Math.sin(w*dt)
-    angle=goal+k*(r*c+u*s)
-    speed=k*(speed*c-(w*r+h*u)*s)
-    const limit=.185
-    if(Math.abs(angle)>limit){angle=Math.sign(angle)*limit;speed*=-.14}
-    if(!motion||document.hidden||Math.abs(angle-goal)+Math.abs(speed)/w<.00023){settle();return}
-    paint()
-    id=requestAnimationFrame(tick)
- }
- function weigh(n,m,initial=false){
-    if(n!==2&&n!==4||m<0||m>8||!Number.isInteger(m))return
-    eggs=n;sugar=m;goal=kitchenAngle(eggs,sugar)
-    for(const b of plate.querySelectorAll('[data-eggs]'))b.setAttribute('aria-pressed',String(Number(b.dataset.eggs)===eggs))
-    for(const b of plate.querySelectorAll('[data-oz]'))b.setAttribute('aria-disabled',String(b.dataset.oz==='1'?sugar===8:sugar===0))
-    el('sugarAmount').textContent=sugar+' oz'
-    const level=sugar===eggs*2
-    const feel=level?'Level.':sugar<eggs*2?'The eggs are heavier.':'The sugar is heavier.'
-    const rest=sugar===8?'That’s the whole week’s sugar.':sugar===0?'There’s still half a pound in the bag.':(8-sugar)+' oz left in the bag.'
-    plate.querySelector('[role=status]').textContent=feel+' '+rest
-    const label=eggs+' eggs, '+eggs*2+' ounces. Sugar, '+sugar+' ounces. '+feel
-    canvas.setAttribute('aria-label','Kitchen scales. '+label)
-    if(initial)return
-    if(!canvas.dataset.finished){finish(canvas);drawPicture(canvas,false)}
-    if(!motion){settle();return}
-    if(!id){time=performance.now();id=requestAnimationFrame(tick)}
- }
- weigh(4,4,true)
- plate.addEventListener('click',event=>{
-   const b=event.target.closest('button')
-   if(!b||b.getAttribute('aria-disabled')==='true')return
-   if(b.dataset.oz)weigh(eggs,sugar+Number(b.dataset.oz))
-   if(b.dataset.eggs)weigh(Number(b.dataset.eggs),sugar)
- })
- return {paint,stop(){if(id)settle()}}
-}
-
 /* A local model of a Post Office dial. There is no telephone link or network activity. */
 function dialMarkup(c){
  const buttons=phoneHoles.map(({x,y,digit,letters},i)=>
@@ -4919,29 +4310,28 @@ const kinRoutes={
  brother:[[7,''],[5,'Her mum'],[18,'Maud’s dad'],[39,'Maud’s brother','side']],
  cheese:[[7,''],[5,'Her mum'],[18,'Maud’s dad']],
  parents:[[7,''],[5,'Her mum'],[18,'Maud’s dad'],[19,'Maud’s mum','pair']],
- mauds:[[7,''],[5,'Her mum'],[19,'Maud’s mum'],[36,'Daughter?','side']],
+ mauds:[[7,''],[5,'Her mum'],[19,'Maud’s mum'],[36,'Pauline’s aunt','side']],
  home:[[7,''],[5,'Her mum'],[4,'Her dad','pair']],
  girls:[[7,''],[5,'Her mum'],[4,'Her dad','pair'],[29,'Her sister','side']],
- both:[[6,''],[7,'His wife','pair']],
- census:[[6,''],[2,'His dad'],[7,'', 'new'],[5,'Her mum']]
+ both:[[6,''],[7,'His wife','pair']]
 }
 const kinChapters={
- bell:'iron ninetyfour creditors',walter:'bus',meadow:'meadow',
- first:'workshop parade frontage ardgowan plumstead avenue walk waterloo seven busphoto windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
- brother:'charles',parents:'watergate',cheese:'lane garden hall bellstreet twobells corner phone works call dial',mauds:'lamb ballard violet',
- home:'greenwich hughes cake',girls:'portrait whatton',both:'letter',census:'eight'
+ bell:'iron creditors',walter:'bus',meadow:'meadow',
+ first:'workshop parade frontage ardgowan plumstead avenue walk waterloo seven windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
+ brother:'charles',parents:'watergate',cheese:'lane bellstreet call dial',mauds:'lamb violet',
+ home:'greenwich',girls:'portrait whatton',both:'letter'
 }
 const kinFor=Object.fromEntries(Object.entries(kinChapters).flatMap(([k,s])=>s.split(' ').map(ch=>[ch,k])))
 const kinNames={0:'John Sidney',1:'Mary',2:'Victor',3:'Doris',4:'George',5:'Maud',6:'David',7:'Pauline',8:'John Philip',10:'John',11:'Ellen',12:'Walter',17:'Doris',18:'James',19:'Maud Emily',29:'Patricia',30:'Amy',36:'Violet',39:'Charles'}
-const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],meadow:[2,3],greenwich:[4,5],hughes:[4,5],portrait:[7,29],whatton:[7,29],eight:[2,5],letter:[6,7]}
+const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],meadow:[2,3],greenwich:[4,5],portrait:[7,29],whatton:[7,29],letter:[6,7]}
 // Paragraph numbers are one-based. Leave the line in place as the emphasis
 // shifts. The initial chapter selection also works before fonts have loaded.
 const kinPassages={
- creditors:[[4,0]],charles:[[3,5],[4,39]],workshop:[[2,0,1],[3,12],[4,2]],bus:[[2,12]],iron:[[3,0]],camp:[[2,11]],hut:[[4,1,11]],
+ creditors:[[4,0]],charles:[[3,5],[4,39]],workshop:[[2,0,1],[3,12],[4,2]],bus:[[2,12],[3,0]],iron:[[3,0]],camp:[[2,11]],hut:[[4,1,11]],
  quaggy:[[2,2],[4,3]],doris:[[2,3]],meadow:[[3,0,1]],
- portrait:[[2,4,5],[3,5]],lamb:[[4,36]],ballard:[[3,19],[4,19,5]],
+ portrait:[[2,4,5],[3,5]],lamb:[[4,36]],dial:[[4,18]],
  watergate:[[2,18,19]],whatton:[[2,29],[5,5]],
- hughes:[[3,7],[4,5]],violet:[[2,19],[3,36],[4,36,5]]
+ violet:[[2,19],[3,36]]
 }
 function linePerson(id){
  const selected=familyLine.querySelectorAll('[aria-current]')
@@ -4987,11 +4377,11 @@ function followFamily(id,mark){
      let name=kinNames[i],full=people[i][0]
      if(i===5&&(route==='mauds'||route==='parents')){name='Maud Edith';full=name+' Cheeseman'}
      if(route==='doris')name=i===3?'Doris P.':i===17?'Doris B.':name
-     const surname=full.startsWith(name)?full.slice(name.length).trim():full.split(' ').at(-1)
+     const surname=i===36?'Monk':full.startsWith(name)?full.slice(name.length).trim():full.split(' ').at(-1)
      const display=i===0&&kinRoutes[route].length>4?'John<span> Sidney</span>':name
-     const short={12:'His brother',29:'Her sister',36:'Daughter?',39:'His son'}[i]
-     const relation=i===29?'Pauline’s sister':i===36?'Probably Maud Emily’s daughter':label
-     const caption=short?'<span>'+(i===36?'Likely daughter':relation)+'</span><em>'+short+'</em>':label
+     const short={12:'His brother',29:'Her sister',36:'Her aunt',39:'His son'}[i]
+     const relation=i===29?'Pauline’s sister':label
+     const caption=short?'<span>'+relation+'</span><em>'+short+'</em>':label
      return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+display+'</b><span>'+surname+'</span></button>'
    }).join('')
    if(previous!==undefined)(familyLine.querySelector('[data-kin="'+previous+'"]')||familyLine.firstElementChild).focus({preventScroll:true})
@@ -5025,7 +4415,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel=''
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,39,24,5]
-const familyFocus={creditors:10,ninetyfour:10,watergate:18,charles:39,violet:36,cake:5,hut:1,bellstreet:5,twobells:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:18,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={creditors:10,watergate:18,charles:39,violet:36,hut:1,bellstreet:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,river:3,waterloo:2,lane:5,whatton:7,portrait:7,frontage:0,lamb:5,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,greenwich:5,meadow:2,seven:2,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -5040,7 +4430,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={roadNames,gazetteSheet,sixRooms,lambRegister,ballardRoll,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={gazetteSheet,sixRooms,lambRegister,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,streetCard,calendar,flowers,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -5083,7 +4473,6 @@ function photoCredits(k){
 const mapNames={lee:'Lee',lane:'Greenwich'}
 const streetLabels={
  royal:[['Number 11',.773,.327],['All Saints',.272,.348],['Bus stop',.473,.452]],
- haddo:[['Bell House',.016,.412],['The pub sign',.254,.397]],
  lane:[['Lamb Lane',.418,.532],['Thames Street',.463,.206],['St Alfege’s Church',.641,.757]],
  lee:[
  ['Aislibie Road',.128,.428],
@@ -5139,7 +4528,7 @@ function zoom(inwards,x=.5,y=.5,street=null){
  // Frame the entire printed street name, including in landscape.
  const streetScale=streetView===crossingLabels?Math.min(3.8*w,6*h):streetView===streetLabels.lane?Math.min(4.05*w,7.7*h):street==='0'?4.9*h:street==='1'?Math.min(3.66*w,7.1*h):Math.min(5.2*w,10*h)
  const frontScale=Math.max(w,Math.min(4000,w*5.4,h*4.25))
- const target=street!==null?streetView===streetLabels.royal?frontScale:streetView===streetLabels.haddo?Math.max(w,street==='0'?4460:Math.max(2470,w*2.2)):Math.max(w,Math.min(Math.max(1380,w*1.76),streetScale)):inwards?Math.max(base*2.85,streets.hidden?0:1520):base
+ const target=street!==null?streetView===streetLabels.royal?frontScale:Math.max(w,Math.min(Math.max(1380,w*1.76),streetScale)):inwards?Math.max(base*2.85,streets.hidden?0:1520):base
  for(const button of streets.children)button.setAttribute('aria-pressed',String(button.dataset.street===street))
  full.style.width=target+'px';full.style.height=(target/ratio)+'px'
  stage.classList.toggle('magnified',inwards)
@@ -5166,8 +4555,8 @@ function enlarge(k,street=null,river=false){
  streets.innerHTML=streetButtons()
  streets.setAttribute('aria-label',map?'Find a street on the map':'Find a sign in the photograph')
  streets.hidden=!streetView.length
- el('magnify').setAttribute('aria-label',map?'Map of '+map:k==='sandwich'?'Recipe':'Photograph')
- el('closePicture').setAttribute('aria-label',map?'Close map':k==='sandwich'?'Close recipe':'Close photograph')
+ el('magnify').setAttribute('aria-label',map?'Map of '+map:'Photograph')
+ el('closePicture').setAttribute('aria-label',map?'Close map':'Close photograph')
  full.src=photographs[k]
  full.alt=river?'From Meadowcourt Road at the top right, the Quaggy flows down to Lee Green, then left behind the houses to the bridge at Brightfield Road.':albumPhotos[k][1]
  el('photoTitle').textContent=river?'The Quaggy':albumPhotos[k][0]
@@ -5183,7 +4572,7 @@ function fitPicture(){
 }
 full.addEventListener('load',()=>{if(loupe.open)fitPicture()})
 
-const photoSize={sandwich:[1481,250],haddo:[3264,2448],bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],estate:[640,480],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],hall:[315,400],hughes:[1500,1000],
+const photoSize={bloomfield:[2816,2112],ardgowan:[2272,1704],alfege:[1920,1400],amy:[2000,1573],corner:[1024,683],meadowcourt:[480,640],brightfield:[480,640],lane:[1892,1100],neophone:[894,576],whatton:[640,480],marshall:[960,720],lee:[1904,1376],camp:[1600,1164],church:[1600,1200],curragh:[1400,885],
  royal:[4000,3000],parade:[1600,900],tilling:[1050,1581],village:[1501,894],woolwich:[1600,1026]}
 function otherViews(views,oldPicture){
  if(!views)return ''
@@ -5196,7 +4585,6 @@ function otherViews(views,oldPicture){
 }
 function pencilPlate(c){
  if(c.id==='bellstreet')return laneFigure()
- if(c.id==='cake')return sugarFigure(c)
  if(c.id==='hut')return hutFigure(c)
  if(c.id==='walk')return routeFigure(c)
  if(c.id==='dial')return dialMarkup(c)
@@ -5207,9 +4595,9 @@ function albumPicture(c){
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
    const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" style="contain-intrinsic-size:'+w+'px '+h+'px;aspect-ratio:'+w+'/'+h+'" decoding="async">'
-   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':k==='sandwich'?'recipe':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
+   return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
      (k==='lee'?leeWalk(picture):picture)+'</button>'+
-     '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier,c.previousPhoto))+'</figcaption>'+(k==='royal'?'<div class="signs"><button data-royal="0" aria-haspopup="dialog">Find number 11</button></div>':k==='haddo'?'<div class="signs"><button data-sign="1" aria-haspopup="dialog">The gold bell</button><button data-sign="0" aria-haspopup="dialog">The blue plaque</button></div>':'')+'</figure>'
+     '<figcaption>'+(c.captions?.[i]||title)+(k==='alfege'?'<span class="photoLicence">Photo by DAVID ILIFF · CC BY-SA 3.0<br><a href="'+albumPhotos[k][5]+'" target="_blank" rel="noopener noreferrer">'+albumPhotos[k][5]+'</a></span>':'')+(i?'':otherViews(c.earlier,c.previousPhoto))+'</figcaption>'+(k==='royal'?'<div class="signs"><button data-royal="0" aria-haspopup="dialog">Find number 11</button></div>':'')+'</figure>'
  }).join('')
 }
 const editions={workshop:'david',portrait:'pauline'}
@@ -5231,30 +4619,26 @@ function storyPage(c,i){
  const heading='<'+tag+' id="title-'+c.id+'" tabindex="-1">'+c.title+'</'+tag+'>'
  const content=c.copy.map(p=>{
    if(c.id==='lamb')p=p.replace('Great-aunt Violet','<a href="#violet" data-go="violet">Great-aunt Violet</a>')
-   if(c.id==='violet')p=p.replace('Pauline’s granny','<button class="mapLink" data-person="19" aria-haspopup="dialog">Pauline’s granny</button>').replace('George was about','<button class="mapLink" data-person="38" aria-haspopup="dialog">George</button> was about')
+   if(c.id==='violet')p=p.replace('Pauline’s granny','<button class="mapLink" data-person="19" aria-haspopup="dialog">Pauline’s granny</button>').replace('Len Revell','<button class="mapLink" data-person="42" aria-haspopup="dialog">Len Revell</button>')
+   if(c.id==='dial')p=p.replace('Siemens Brothers works','<a href="'+shelf.works[3]+'" target="_blank" rel="noopener noreferrer">Siemens Brothers works</a>').replace('old Town Hall','<a href="'+shelf.oldHall[3]+'" target="_blank" rel="noopener noreferrer">old Town Hall</a>')
    if(c.id==='lane'){
+     p=p.replace('his notebook','<a href="'+shelf.lambGarden[3]+'" target="_blank" rel="noopener noreferrer">his notebook</a>')
      p=p.replace(/this map|Lamb Lane runs|Thames Street/g,w=>{
        const [s,k]=w==='this map'?[w,'all']:w==='Thames Street'?[w,'1']:['Lamb Lane','0']
        return '<button class="mapLink" data-lane="'+k+'" aria-haspopup="dialog">'+s+'</button>'+w.slice(s.length)
      })
    }
-   if(c.id==='avenue')p=p.replace('the old map','<a href="'+shelf.sandyFirst[3]+'" target="_blank" rel="noopener noreferrer">the old map</a>').replace('a builder’s yard','<a href="'+shelf.sandyYard[3]+'" target="_blank" rel="noopener noreferrer">a builder’s yard</a>').replace('25 May 1891','<a href="'+shelf.sandyMary[3]+'" target="_blank" rel="noopener noreferrer">25 May 1891</a>')
+   if(c.id==='avenue')p=p.replace('25 May 1891','<a href="'+shelf.sandyMary[3]+'" target="_blank" rel="noopener noreferrer">25 May 1891</a>')
    if(c.id==='walk')p=p.replace('the directory','<a href="'+shelf.sandyRoute[3]+'" target="_blank" rel="noopener noreferrer">the directory</a>').replace('William Green','<a href="'+shelf.sandyGreen[3]+'" target="_blank" rel="noopener noreferrer">William Green</a>')
    if(c.id==='ardgowan')p=p.replace('number 206','<a href="'+shelf.ardWest[3]+'" target="_blank" rel="noopener noreferrer">number 206</a>').replace('the 1906 directory','<a href="'+shelf.ardList[3]+'" target="_blank" rel="noopener noreferrer">the 1906 directory</a>').replace('Cycle Repairers','<a href="'+shelf.ardRepair[3]+'" target="_blank" rel="noopener noreferrer">Cycle Repairers</a>')
    if(c.id==='call')p=p.replace('George Orwell','<a href="'+shelf.glass[3]+'" target="_blank" rel="noopener noreferrer">George Orwell</a>').replace('down in the crypt','<a href="'+shelf.crypt[3]+'" target="_blank" rel="noopener noreferrer">down in the crypt</a>').replace('St Alfege','<button class="mapLink" data-lane="2" aria-haspopup="dialog">St Alfege</button>').replace('Lamb Lane','<button class="mapLink" data-lane="0" aria-haspopup="dialog">Lamb Lane</button>')
    if(c.id==='forty')p=p.replace('the house return','<a href="'+shelf.kildareRooms[3]+'" target="_blank" rel="noopener noreferrer">the house return</a>')
-   if(c.id==='cake')p=p.replace('Mrs Beeton’s','<button class="mapLink" type="button" data-recipe aria-haspopup="dialog">Mrs Beeton’s</button>').replace('one person’s ration for a week','<a href="'+shelf.ration[3]+'" target="_blank" rel="noopener noreferrer">one person’s ration for a week</a>').replace('little red book','<a href="'+shelf.cakes[3]+'" target="_blank" rel="noopener noreferrer">little red book</a>')
    if(c.id==='hut')p=p.replace('the plan','<a href="'+shelf.hut[3]+'" target="_blank" rel="noopener noreferrer">the plan</a>')
    if(c.id==='amy')p=p.replace('the fifth line','<a href="'+shelf.amyBirth[3]+'" target="_blank" rel="noopener noreferrer">the fifth line</a>')
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='bellstreet')p=p.replace('the council’s list','<a href="'+shelf.laneWorks[3]+'" target="_blank" rel="noopener noreferrer">the council’s list</a>')
-   if(c.id==='twobells')p=p.replace('a gold bell','<button class="mapLink" data-sign="1" aria-haspopup="dialog">a gold bell</button>').replace('a blue plaque','<button class="mapLink" data-sign="0" aria-haspopup="dialog">a blue plaque</button>').replace('number 28','<a href="'+shelf.oldBell[3]+'" target="_blank" rel="noopener noreferrer">number 28</a>')
-   if(c.id==='garden')p=p.replace('his notebook','<a href="'+shelf.lambGarden[3]+'" target="_blank" rel="noopener noreferrer">his notebook</a>')
-   if(c.id==='hughes')p=p.replace('Benbow Street','<a href="'+shelf.oldHughes[3]+'" target="_blank" rel="noopener noreferrer">Benbow Street</a>')
-   if(c.id==='corner')p=p.replace('an old map','<a href="'+shelf.ballardPlan[3]+'" target="_blank" rel="noopener noreferrer">an old map</a>')
    if(c.id==='frontage')p=p.replace('white KÖY sign', '<button class="mapLink" type="button" data-royal="0" aria-haspopup="dialog">white KÖY sign</button>').replace('driving a bus','<a data-go="bus" href="#bus">driving a bus</a>')
    if(c.id==='parade')p=p.replace('1906','<a href="'+shelf.roy06[3]+'" target="_blank" rel="noopener noreferrer">1906</a>')
-   if(c.id==='works')p=p.replace('a photograph of the works','<a href="'+shelf.works[3]+'" target="_blank" rel="noopener noreferrer">a photograph of the works</a>')
    if(c.id==='quaggy'||c.id==='meadow'){
      const labels={'old map of Lee':'all','Meadowcourt Road':'2','Aislibie Road':'0','Brightfield Road':'1'}
      p=p.replace(/old map of Lee|Meadowcourt Road|Aislibie Road|Brightfield Road/g,
@@ -5267,7 +4651,6 @@ function storyPage(c,i){
  const after=!i?chapterLinks():
    c.id==='charles'||c.id==='lamb'?'<div class="visitRow">'+show('siblings','Maud’s brothers and sisters','visit','list')+notes+'</div>':
    c.id==='creditors'?'<div class="visitRow">'+show('pence','8¾d in today’s money','visit','list')+notes+'</div>':
-   c.id==='eight'?'<div class="visitRow">'+show('compare','Compare the two lists','visit','list')+notes+'</div>':
    c.id==='river'?'<div class="visitRow"><button class="visit" data-river aria-haspopup="dialog">'+icon('map',18)+'Follow the river on the old map</button>'+notes+'</div>':
    c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
@@ -5281,7 +4664,6 @@ for(const img of document.querySelectorAll('[data-src]'))img.src=photographs[img
 const active=new Map()
 document.fonts.ready.then(()=>findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair)))
 const pauseDial=fitTelephone()
-const kitchen=fitKitchen()
 const adjustWalk=prepareWalk()
 adjustWalk()
 function finish(canvas){
@@ -5297,12 +4679,6 @@ function drawPicture(canvas,animate){
  if(active.has(canvas)||canvas.dataset.finished)return
  const name=canvas.dataset.draw
  const scale=innerWidth<600?1.1:1.6
- if(name==='kitchenScales'){
-   canvas.width=CW*scale;canvas.height=CH*scale
-   kitchen.paint()
-   canvas.dataset.finished='true'
-   return
- }
  const scene=makeScene(name,canvas,scale)
  const session={scene,id:0}
  active.set(canvas,session)
@@ -5325,7 +4701,6 @@ function setMotion(value){
  if(!motion){
    findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair))
    pauseDial()
-   kitchen.stop()
    markRoom(Number(document.querySelector('[data-room][aria-pressed=true]').dataset.room),false)
    if(trip)floatLeaf(false)
    for(const canvas of active.keys())finish(canvas)
@@ -5334,7 +4709,6 @@ function setMotion(value){
 }
 function printAll(){
  pauseDial()
- kitchen.stop()
  for(const canvas of pictures){finish(canvas);drawPicture(canvas,false)}
 }
 window.addEventListener('beforeprint',printAll)
@@ -5366,7 +4740,6 @@ function navigate(n,change=true){
  if(atlasDialog.open)atlasDialog.close()
  const article=spreads[n],c=chapters[n]
  if(c.id!=='dial')pauseDial()
- if(c.id!=='cake')kitchen.stop()
  for(const video of document.querySelectorAll('video'))if(!article.contains(video)&&!video.paused)video.pause()
  if(change){
    const hash=n?'#'+(editions[c.id]||c.id):''
@@ -5387,7 +4760,7 @@ function cite(k){
 function evidence(c){
  return '<h3>'+c.name+'</h3><p>'+c.note+'</p><h4>Follow the records</h4>'+
  (c.refs.some(k=>shelf[k][4]==='Ancestry')?'<small>Links open in a new tab. Ancestry may ask you to sign in or subscribe.</small>':'')+
- c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.photos.some(k=>mapNames[k])?'The map':c.id==='cake'?'The recipe':'Photographs')+'</h4>'+c.photos.concat(c.previousPhoto||[]).map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
+ c.refs.map(cite).join('')+(c.photos?'<h4>'+(c.photos.some(k=>mapNames[k])?'The map':'Photographs')+'</h4>'+c.photos.concat(c.previousPhoto||[]).map(photoCredits).join(''):'')+go(c.id,'Back to the story')+show('sources','All the sources','secondary','read')
 }
 
 // The diagram keeps the direct line compact. The other children get
@@ -5408,11 +4781,11 @@ const relationships=[
  {parents:[8,9],siblings:[1,11]},
  {partner:10,children:[0],family:ironFamily},
  ...[32,33,34,35].map(id=>({siblings:ironFamily.filter(i=>i!==id)})),
- {likely:[37,19],siblings:[38],half:[5]},
+ {likely:[37,19],partner:42,siblings:[38],half:[5]},
  {partner:19,younger:[38,36]},
  {likely:[37,19],siblings:[36],half:[5]},
  {parents:[18,19],siblings:cheeseChildren.filter(i=>i!==39)},
- {children:[18]}, {children:[19]}
+ {children:[18]}, {children:[19]}, {partner:36}
 ]
 function treeHome(){
  const couple=[6,7]
@@ -5438,14 +4811,14 @@ function treePanel(id){
  const second=(kinship.likely?'<h4>Likely parents</h4>'+group(kinship.likely):'')+
    (kinship.later?'<h4>Likely later marriage</h4>'+group(kinship.later):'')+
    (kinship.younger?'<h4>Likely children of Maud Emily and William</h4>'+group(kinship.younger):'')+
-   (kinship.half?'<h4>'+(id===5?'Likely half-brother and half-sister':'Likely half-sister')+'</h4>'+group(kinship.half):'')
+   (kinship.half?'<h4>'+(id===5?'Half-brother and half-sister':id===36?'Half-sister':'Likely half-sister')+'</h4>'+group(kinship.half):'')
  const more=kinship.family?'<h4>'+(kinship.family===ironFamily?'Others in the story':'The other children')+'</h4>'+kinGrid(kinship.family.filter(i=>!kinship.children.includes(i))):''
- const view=kinship.family===bellChildren||bellChildren.includes(id)?show('children','The Bell children in 1911 and 1921','secondary','list'):kinship.family===cheeseChildren||cheeseChildren.includes(id)?show('compare','The two households in 1921','secondary','list'):''
+ const view=kinship.family===bellChildren||bellChildren.includes(id)?show('children','The Bell children in 1911 and 1921','secondary','list'):''
  return '<div class="switches">'+[6,7].map(i=>'<button class="branch" data-person="'+i+'" aria-pressed="'+(id===i)+'">'+people[i][0]+'’s family</button>').join('')+'</div>'+
  '<small>Choose a name to follow that part of the family.</small>'+
  '<div class="people">'+route+group([id])+desc+'</div>'+
  '<div class="treeNote" aria-live="polite"><h3>'+name+'</h3><p>'+bio+'</p>'+go(chapter,chapters[indexOf(chapter)].name)+'</div>'+
- pair+home+kinLinks+second+more+([18,19,36,37,38,...cheeseChildren].includes(id)?show('siblings','Maud’s brothers and sisters','secondary','list'):'')+view+show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
+ pair+home+kinLinks+second+more+([18,19,36,37,38,42,...cheeseChildren].includes(id)?show('siblings','Maud’s brothers and sisters','secondary','list'):'')+view+show('years','Year by year','secondary','years')+show('index','All the chapters','secondary','list')
 }
 // Amounts on the Gazette page are old pence per pound. Keep farthings
 // as integers here. Only round the modern estimates at display time.
@@ -5468,10 +4841,10 @@ function cheesemanPanel(){
    [39,'Charles William','1914'],[24,'Harry','1916'],[5,'Maud Edith','1920']
  ].map(row=>child(...row)).join('')+'</ol>'+
  '<small>Thomas’s birth was registered early in 1913. His birthday in two later records falls in November 1912. Charles is the one missing from the 1921 form. At her baptism Maud Edith was entered as Edith Maud.</small>'+
- '<h3>William George Monk and Maud Emily</h3><p>I think Maud Emily married William in 1926. These two younger Monks were probably Maud Edith’s half-brother and half-sister.</p>'+
+ '<h3>William George Monk and Maud Emily</h3><p>I think Maud Emily married William in 1926. Violet was Maud Edith’s half-sister. George Edwin was probably their brother.</p>'+
  '<ol class="birthOrder">'+child(38,'George Edwin','c. 1927')+child(36,'Violet Lilian','c. 1930')+'</ol>'+
  '<small>The birth indexes give Brown for the mother’s maiden name. All four Monks appear at the same address on the 1951 voters’ list. The list doesn’t give relationships.</small>'+
- '<button class="secondary" data-records="charles">The Lamb Lane baptisms</button><button class="secondary" data-records="violet">The two younger Monks</button>'+show('compare','The two households in 1921','secondary','list')
+ '<button class="secondary" data-records="charles">The Lamb Lane baptisms</button><button class="secondary" data-records="violet">The two younger Monks</button>'
 }
 function pricePanel(){
  return '<h3>Less than 4p in the pound</h3><p>The creditors of John Bell, the Canning Town ironmonger, were offered eightpence three farthings out of every 240 old pennies he owed them. That’s 3.65% of the debt.</p>'+
@@ -5480,20 +4853,6 @@ function pricePanel(){
  '<p>In 1888 a pound was twenty shillings. There were twelve pennies in a shilling and a farthing was a quarter of a penny.</p>'+
  '<small>These are examples. The notice doesn’t give the sizes of the bills. I’ve estimated buying power using the <a target="_blank" rel="noopener noreferrer" href="'+shelf.oldPence[3]+'">Bank of England’s figures</a> for November 2026.</small>'+
  '<button class="secondary" data-records="creditors">The Gazette notices</button>'
-}
-function comparisonPanel(){
- const [left,right]=sunday1921
- const cell=row=>{
-   if(!row)return '<td>–</td>'
-   const [n,years,months]=row
-   const age=months?years+(years===1?' yr ':' yrs ')+months+(months===1?' mth':' mths'):censusAge(row)
-   return '<td><button data-person="'+n+'" aria-label="'+people[n][0]+', '+censusAge(row)+', '+people[n][1]+'"><span>'+censusName(n)+'<span class="age">'+age+'</span></span>'+icon('arrow',14)+'</button></td>'
- }
- return '<h3>Sunday 19 June 1921</h3><p>David’s dad, Victor Bell, and Pauline’s mum, Maud Cheeseman, both appear on line eight. Each father signed at the foot of his own sheet.</p>'+
- '<table class="clues compare"><caption>Lee and Greenwich</caption><thead><tr><th scope="col">Line</th><th scope="col">Bell</th><th scope="col">Cheeseman</th></tr></thead><tbody>'+
- left.map((n,i)=>'<tr'+(i===7?' class="chosen"':'')+'><th scope="row">'+(i+1)+'</th>'+cell(n)+cell(right[i])+'</tr>').join('')+
- '</tbody></table><small>Choose a name to find out more. James’s wife and daughter were both called Maud. I’ve kept the ages as written. Mary was 42. The later birthdays for Thomas and Harry would make them 8 years 7 months and 4 years 7 months.</small>'+
- '<button class="secondary" data-records="eight">'+icon('read')+'Census records</button>'
 }
 function householdPanel(){
  const years=[[8,18],[6,16],[4,15],[3,13],[null,8],[null,6],[null,3]]
@@ -5564,8 +4923,6 @@ function renderPanel(kind,source){
    title='Maud’s brothers and sisters';html=cheesemanPanel()
  }else if(kind==='pence'){
    title='Eightpence three farthings';html=pricePanel()
- }else if(kind==='compare'){
-   title='The two families';html=comparisonPanel()
  }else if(kind==='children'){
    title='Seven Bells'
    html=householdPanel()
@@ -5630,7 +4987,6 @@ document.addEventListener('click',e=>{
    el('oldDebt').innerHTML=dividendFor(Number(d.debt))
    return
  }
- if(d.recipe!==undefined){enlarge('sandwich');return}
  if(d.room!==undefined){markRoom(Number(d.room));return}
  if(d.film!==undefined){toMovie();return}
  if(d.atlas!==undefined){openMap();return}
@@ -5664,7 +5020,6 @@ document.addEventListener('click',e=>{
  if(d.pair!==undefined){findOldName(Number(d.pair),true);return}
  if(d.royal!==undefined){enlarge('royal',d.royal);return}
  if(d.older){enlarge(d.older);return}
- if(d.sign!==undefined){enlarge('haddo',d.sign);return}
  if(d.street!==undefined){selectedStreet=d.street;const [,x,y]=streetView[d.street];zoom(true,x,y,d.street);return}
  if(d.river!==undefined){enlarge('lee',null,true);return}
  if(d.lane){enlarge('lane',d.lane==='all'?null:d.lane);return}
@@ -5680,6 +5035,11 @@ document.addEventListener('keydown',e=>{
 })
 reduced.addEventListener?.('change',e=>{if(automatic)setMotion(!e.matches)})
 el('paper').style.backgroundImage='url('+paperGrain().toDataURL()+')'
+// Older chapter links still take readers to the relevant family or place.
+const previousChapter=new Map(Object.entries({
+ ninetyfour:'iron',busphoto:'bus',garden:'lane',hall:'dial',twobells:'bellstreet',
+ corner:'violet',ballard:'violet',phone:'dial',works:'dial',cake:'call',eight:'letter',hughes:'watergate'
+}))
 function addressChapter(){
  const hash=location.hash.slice(1)
  if(/^[A-Za-z0-9_-]{43}$/.test(hash)){
@@ -5691,7 +5051,7 @@ function addressChapter(){
  if(hash==='film')return -3
  if(hash==='years')return -4
  if(!hash)return 0
- return indexOf(Object.keys(editions).find(k=>editions[k]===hash)||hash)
+ return indexOf(Object.keys(editions).find(k=>editions[k]===hash)||previousChapter.get(hash)||hash)
 }
 function toMovie(change=true){
  const v=el('cinema').querySelector('video')
@@ -5714,7 +5074,7 @@ async function openAlbum(){
     const observer=new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries){
         if(isIntersecting){
-          const readable=!['kitchenScales','fourQuarters','oldLane','newLane','weddingWalk','exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
+          const readable=!['fourQuarters','oldLane','newLane','weddingWalk','exchangeDial','twoMarys','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
           drawPicture(target,motion&&readable)
         }else if(active.has(target))finish(target)
         if(target.dataset.finished)observer.unobserve(target)
