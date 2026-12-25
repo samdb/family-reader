@@ -10,6 +10,9 @@ This is a public reading copy. The site has no analytics or sign-in. External ma
 
 * [David’s family](https://bellfamilyhistory.co.uk/#david) starts with the four rooms at the cycle shop.
 * [Pauline’s family](https://bellfamilyhistory.co.uk/#pauline) starts with George and Maud and their two girls.
+* [The little turning](https://bellfamilyhistory.co.uk/#avenue) looks for number 13. The [photograph of Bloomfield Road School](https://commons.wikimedia.org/wiki/File:Bloomfield_Road_School_-_geograph.org.uk_-_3968371.jpg) is © Chris Martyn, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+* [Five hundred yards to church](https://bellfamilyhistory.co.uk/#walk) follows a possible route to St James’s in Plumstead. Choose a number on the sketch to see that part of the walk today. Street layout © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+* [The sixth child](https://bellfamilyhistory.co.uk/#eight) brings the two families together. Choose **Compare the two lists** to see the names and ages on the census forms.
 * [Year by year](https://bellfamilyhistory.co.uk/#years) follows the two families between 1873 and 1964.
 * [Mr Butcher’s sweet shop](https://bellfamilyhistory.co.uk/#ardgowan) takes us to Catford. The view of [Ardgowan Road](https://commons.wikimedia.org/wiki/File%3AArdgowan_Road%2C_Catford_-_geograph.org.uk_-_4625710.jpg) is © Chris Whippet, Geograph 4625710, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 * [A call to Greenwich](https://bellfamilyhistory.co.uk/#call) takes us to the night St Alfege caught fire. [Photograph of the church](https://commons.wikimedia.org/wiki/File%3ASt_Alfege_Church_2%2C_Greenwich%2C_London%2C_UK_-_Diliff.jpg) by DAVID ILIFF, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/.
