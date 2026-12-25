@@ -155,6 +155,11 @@ textarea{display:block;width:100%;resize:vertical;font:400 21px/1.5 var(--serif)
 #streets button[aria-pressed=true]{font-weight:680;text-decoration-color:currentColor}
 .copy .mapLink{display:inline;font:inherit;letter-spacing:inherit;text-align:left;min-height:0;border-radius:0;color:var(--red);text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px;text-decoration-color:#963c2b75}
 #chapter-quaggy .mount{transform:rotate(-.55deg)}
+.leeWalk{display:block;position:relative}
+.leeWalk svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.leeWalk.walking .walkLine{animation:along-street 3.8s ease-in-out}
+@keyframes along-street{to{stroke-dashoffset:-321}}
+#chapter-quaggy .mount:before{z-index:1}
 #chapter-quaggy .copy p:first-child{font-style:italic}
 @media(max-height:500px){
  #streets{gap:2px 13px;padding-block:0}
@@ -1940,6 +1945,16 @@ const ar=(db,id)=>'https://www.ancestry.co.uk/search/collections/'+db+'/records/
 const ir=(year,part,id)=>'https://www.irishgenealogy.ie/files/civil/birth_returns/births_'+year+'/'+part+'/'+id+'.pdf'
 const dir=(n,width='full')=>'https://cdm16445.contentdm.oclc.org/iiif/2/p16445coll4:'+n+'/full/'+width+'/0/default.jpg'
 const commons=name=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(name)
+// The dots are on the two roads. They don't locate particular front doors.
+function leeWalk(image){
+ const route='M185 394 Q203 464 216 526 L257 714 Q276 803 291 861 Q257 873 221 885 Q237 965 261 1042 L281 1118 Q353 1172 422 1218 Q439 1230 456 1222 Q529 1186 613 1135 Q655 1111 696 1102'
+ return '<span class="leeWalk">'+image+
+   '<svg aria-hidden="true" viewBox="0 0 1904 1376" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+   '<path d="'+route+'" stroke="#fff6d9" stroke-width="28"/>'+
+   '<path class="walkLine" d="'+route+'" stroke="#a1241d" stroke-width="15" stroke-dasharray="26 26 31 24"/>'+
+   '<g fill="#a1241d" stroke="#fff6d9" stroke-width="10"><circle cx="185" cy="394" r="28"/><circle cx="696" cy="1102" r="28"/></g>'+
+   '</svg></span>'
+}
 const shelf={
  londonMums:['A mother remembers the journey','Long Whatton village history · 1943','An account from a mother who attended the Woolwich clinic. She describes the train, tea in the village hall, the family she stayed with and the birth of her son at Whatton House.','https://longwhattonvillage.co.uk/other_pages/historypages/memories.html','Read the recollections'],
  whattonMums:['Having a baby away from London','University of Leicester · East Midlands Oral History Archive','The recording by Mrs Braisted is under Whatton House. The hospital took women from London during the war. We haven’t found a maternity record for Maud.','https://leicester.omeka.net/exhibits/show/ww2/home/evacuees','Hear the recording'],
@@ -2029,7 +2044,7 @@ const albumPhotos={
  neophone:['The dial of a Siemens Neophone','A black telephone has a metal dial and a paper label that asks the caller to listen before calling.','Science Museum Group Collection, object 1929-897. © The Board of Trustees of the Science Museum.','https://collection.sciencemuseumgroup.org.uk/objects/co33218/siemens-neophone-telephone-1929','CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/'],
  whatton:['Whatton House, Leicestershire','A large house with lawns and a flower bed below the windows.','© Jerry Evans, Geograph 482649, 1 July 2007.','https://www.geograph.org.uk/photo/482649','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
  marshall:['George and Maud with their daughters','A sepia photograph of George and Maud with Patricia in a flowered dress on the left and Pauline in a white dress on the right.','Marshall family photograph, shared by the family. The photographer and date are unknown.','','',''],
- lee:['Lee in 1898–99','On this old map, Aislibie Road runs down the left into Brightfield Road. Meadowcourt Road is on the right, just above the river.','Detail from Charles Booth’s map of London, sheet 119. LSE Library.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_119_-_Lewisham,_Ladywell,_Hither_Green_and_Lee.jpg'),'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
+ lee:['Lee in 1898–99','Follow Aislibie Road down to Lampmead Road, then Brightfield Road across the Quaggy. Meadowcourt Road is on the right, just above the river.','Detail from Charles Booth’s map of London, sheet 119. LSE Library.',commons('Hand_Coloured_Map_Descriptive_of_London_Poverty_1898-1899_Sheet_119_-_Lewisham,_Ladywell,_Hither_Green_and_Lee.jpg'),'Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  camp:['The Curragh Camp, Ireland, about 1860','A sentry stands beside his box on the right. Timber huts line the road to the left of the clock tower.','Robinson, The Curragh Camp, Ireland, about 1860. Albumen print. Robert O. Dougan Collection, gift of Warner Communications, Inc., x1982-338. Image courtesy of the Princeton University Art Museum.','https://artmuseum.princeton.edu/art/collections/objects/14808','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  church:['St James’s, Burrage Road, 2015','The former church framed by two trees, with an empty bell turret above the roof.','Former St James’s, Plumstead. © Kleon3, 30 July 2015.',commons('London-Woolwich-Plumstead,_Burrage_Road_04.jpg'),'CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
  tilling:['Tilling bus 935, photographed in 2014','The exposed steering wheel and open upper deck of a restored red Tilling bus.','Year of the Bus Cavalcade. © John Pannell, 22 June 2014.','https://www.flickr.com/photos/johnpannell/14294273840/','CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
@@ -2093,11 +2108,12 @@ const chapters=[
   note:'Mary was born on 16 January 1879. Her father registered the birth six days later. Ellen arrived on 31 August 1880. A plan of the married quarters shows how a hut could be divided up. We don’t know which quarters the Mansfields had.',refs:['mary','ellen','bell01','hut','campMap','nlihuts','campPost']},
 
  {id:'seven',name:'Victor turns six',title:'Six years <i>and a day</i>',when:'Lee, Sunday 19 June 1921',draw:'ledger',
+  visit:['See Aislibie Road',51.457606,.006023,74,7,90],
   copy:['Harold had a good four years as the baby of the Bell family before his brother Richard came along. Then, on 18 June 1915, Mary had another little boy.',
   'John and Mary gave him quite a name. David’s dad was Victor Wellesley Mansfield Bell, with his mum’s maiden name tucked in just before Bell.',
-  'By the summer of 1921 there were seven children at home in Lee. Little Doris was three, and on census night Victor had been six for exactly one day.'],
+  'By the summer of 1921 there were seven children at 13 Aislibie Road. Little Doris was three, and on census night Victor had been six for exactly one day.'],
   plate:'John, Mary and their seven children in Lee',alt:'A drawing of the list of names with a pencil circle round Victor’s age.',
-  note:'The family gave us Victor’s full name. His date of birth in the 1939 Register agrees with the family’s date. The census took place on 19 June 1921. The ages in the drawing are the ones John gave. He put Mary down as 39, though she’d turned 42 that January.',refs:['home11','home21','time','birth','wool39','family']},
+  note:'The family gave us Victor’s full name. His date of birth in the 1939 Register agrees with the family’s date. The census took place on 19 June 1921. The ages in the drawing are the ones John gave. He put Mary down as 39, though she’d turned 42 that January.',refs:['home11','home21','aislibie','time','birth','wool39','family']},
 
  {id:'bus',name:'John at the wheel',title:'John at <i>the wheel</i>',when:'Catford, 1921',draw:'street',
   copy:['For years John had worked at home. Now, at forty-nine, he drove a London bus for Tilling. His working day began over at the garage on Bromley Road in Catford.',
@@ -2111,11 +2127,12 @@ const chapters=[
   'Tilling sent this bus to the garage where John worked. I wonder if he ever had a turn at the wheel of number 935.'],
   note:'Tilling took delivery of number 935 at Catford in June 1922. John worked there in June 1921. Restorers rebuilt the body in the 1970s. The route board in the photograph belongs to the display.',refs:['home21','garage','busphoto']},
 
- {id:'quaggy',name:'Doris at five',title:'At the end of <i>Victor’s road</i>',when:'Lee, June 1921',photos:['lee'],
+ {id:'quaggy',name:'Doris at five',title:'Over the <i>Quaggy</i>',when:'Lee, June 1921',photos:['lee'],
+  visit:['See the bridge on Street View',51.456035,.006326,124,1,90],
   copy:['David, did your mum and dad ever say how old they were when they first met? I only ask because I’ve been looking at this old map of Lee.',
-  'On the left you’ll find Aislibie Road. Your dad lived at number 13 with his four brothers and two sisters. Run your finger down the road and you come straight into Brightfield Road.',
+  'Your dad lived at number 13 in Aislibie Road, over on the left. Run your finger down to Lampmead Road, then a little way to the left. Now follow Brightfield Road over the Quaggy and round the bend.',
   'At number 51, George and Agnes Pring lived with a little girl called Doris. She was five and already at school. I think she was your mum.'],
-  captions:['Lee in 1898–99. The blue line is the River Quaggy.'],
+  captions:['Lee in 1898–99. I’ve marked a walk between the two streets.'],
   note:'On his census form George listed Doris as his daughter and Agnes as his wife. It doesn’t tell us who was named on Doris’s birth certificate. The girl’s age is within a month of the birthday we know for David’s mum. Eighteen years later, George and Agnes shared a house with Victor and Doris Bell. We don’t know when the two children met.',refs:['pring21','pringRoll','home21','aislibie','pring39','wool39','oldLee','wed35']},
 
  {id:'doris',name:'Two Doris Bells',title:'Two <i>Doris Bells</i>',when:'Lewisham, 1935',draw:'wedding',
@@ -2125,6 +2142,7 @@ const chapters=[
   note:'Victor W Bell and Doris M A Pring married in the first three months of 1935. Their birthdays come from the page they share in the 1939 Register. Victor’s younger sister was born on 13 October 1917.',refs:['wed35','pring','wool39','reg39','family']},
 
  {id:'meadow',name:'Meadowcourt Road',title:'At home in <i>Lee</i>',when:'September 1939',draw:'nightStreet',
+  visit:['See Meadowcourt Road',51.45812,.01232,167,7,90],
   copy:['By the time war broke out, Victor and Doris had two little girls. All four lived at 35 Meadowcourt Road, over on the right of the map. Victor drove an electric truck for a living.',
   'Just above Victor’s name in the register is Agnes Pring. One line further up there’s George. All six of them gave the same address.',
   'Back at number 13, Richard and the younger Doris were still at home with John and Mary. At sixty-seven John had given up the buses and was working as a wireman for the RAF.'],
@@ -2736,8 +2754,9 @@ function albumPicture(c){
  }
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
+   const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
    return '<figure class="print"><button type="button" class="mount" data-photo="'+k+'" aria-label="Enlarge '+(mapNames[k]?'map':'photograph')+'. '+title+'" aria-haspopup="dialog">'+
-     '<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async"></button>'+
+     (k==='lee'?leeWalk(picture):picture)+'</button>'+
      '<figcaption>'+(c.captions?.[i]||title)+(i?'':otherViews(c.earlier))+'</figcaption></figure>'
  }).join('')
 }
@@ -2767,8 +2786,11 @@ function storyPage(c,i){
    }
    if(c.id==='parade')p=p.replace('page ten','<a href="'+shelf.theatre[3]+'" target="_blank" rel="noopener noreferrer">page ten</a>').replace('Julius Caesar','<i>Julius Caesar</i>').replace('Hamlet','<i>Hamlet</i>')
    if(c.id==='works')p=p.replace('a photograph of the works','<a href="'+shelf.works[3]+'" target="_blank" rel="noopener noreferrer">a photograph of the works</a>')
-   if(c.id==='quaggy'||c.id==='meadow')p=p.replace(c.id==='quaggy'?'old map of Lee':'the map',
-     phrase=>'<button class="mapLink" data-map="'+(c.id==='meadow'?'2':'all')+'" aria-haspopup="dialog">'+phrase+'</button>')
+   if(c.id==='quaggy'||c.id==='meadow'){
+     const labels={'old map of Lee':'all','the map':'2','Aislibie Road':'0','Brightfield Road':'1'}
+     p=p.replace(/old map of Lee|the map|Aislibie Road|Brightfield Road/g,
+       phrase=>'<button class="mapLink" data-map="'+labels[phrase]+'" aria-haspopup="dialog">'+phrase+'</button>')
+   }
    return '<p>'+p+'</p>'
  }).join('')
  const before=c.when?'<div class="kicker">'+(c.part?c.part+' · ':'')+c.when+'</div>':''
@@ -2815,7 +2837,10 @@ function drawPicture(canvas,animate){
 }
 function setMotion(value){
  motion=value
- if(!motion)for(const canvas of active.keys())finish(canvas)
+ if(!motion){
+   for(const canvas of active.keys())finish(canvas)
+   document.querySelector('.leeWalk')?.classList.remove('walking')
+ }
 }
 function printAll(){
  for(const canvas of pictures){finish(canvas);drawPicture(canvas,false)}
@@ -3087,6 +3112,15 @@ async function openAlbum(){
       }
     },{rootMargin:'30px 0px',threshold:0})
     pictures.forEach(c=>observer.observe(c))
+    const walk=document.querySelector('.leeWalk')
+    if(walk){
+      const travel=new IntersectionObserver(([e])=>{
+        if(!e.isIntersecting)return
+        if(motion)walk.classList.add('walking')
+        travel.disconnect()
+      },{threshold:.38})
+      travel.observe(walk)
+    }
  }else printAll()
  const first=addressChapter()
  if(first>0)navigate(first,false)
