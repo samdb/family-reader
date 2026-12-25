@@ -362,6 +362,11 @@ figcaption:empty{display:none}
 @media(max-width:352px){.cover .beginnings a{gap:1px;font-size:14.5px}.cover .beginnings svg{display:none}}
 
 
+#chapter-hughes{grid-template-areas:"words pictures" "words plan";row-gap:16px}
+#chapter-hughes .drawing{align-self:end}
+#chapter-hughes .mount img{max-height:clamp(255px,35svh,396px)}
+#chapter-hughes>.pencil{grid-area:plan;align-self:start;margin:0 auto;max-width:min(100%,52svh)}
+#chapter-hughes .pencil figcaption{margin-top:2px}
 #chapter-frontage{grid-template-areas:"pictures words" "movie words";row-gap:30px}
 #chapter-frontage .drawing{align-self:end}
 .movie{grid-area:movie;align-self:start;min-width:0;padding:0 6px}
@@ -369,13 +374,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
+ #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -2195,6 +2202,84 @@ function streetCard(p){
  })
 }
 
+// Street plan, looking north. The two ranges belong to separate wings.
+// The red arrow is the direction of the photograph, never a flat location.
+function hughesPlan(p){
+ p.at(4,-4,1,.008,q=>{
+   const west=[407,41,808,143,736,632,392,656,368,627,362,475,320,383,324,216]
+   q.fill(west,'#b3b899',.24)
+   q.hatch(west,7.3,-.88,1.2,.22,moss)
+   // A fork in the footpath and the grass between the branches.
+   const pathA=[299,118,363,175,466,310,522,333,506,349,444,320,347,194,292,145]
+   const pathB=[339,578,348,486,427,398,457,354,501,334,544,330,604,339,604,359,537,353,486,361,451,409,369,501,350,594]
+   for(const a of [pathA,pathB]){
+    q.fill(a,paper)
+    q.line(a,1.6,.53,lightInk)
+   }
+   const tree=(x,y,r)=>{
+     q.shade(x+6,y+r*.68,r*1.24,r*.34,53,moss)
+     const top=q.oval(x,y,r,r*.89)
+     for(let i=0;i<top.length;i++)top[i]+=q.around(4)
+     q.poly(top,'#c1c6a1',1.7,moss)
+     q.hatch(top,4.6,-.86,1.6,.48,moss)
+     for(let i=0;i<20;i++)q.chip(x+q.around(.72*r),y+q.around(.65*r),q.f(4,14),q.f(2,10),moss)
+     for(let i=0;i<7;i++){
+      const a=i*TAU/7
+      q.l(x,y,x+.82*r*Math.cos(a),y+.7*r*Math.sin(a),1.3,.57,moss)
+     }
+   }
+   tree(381,217,39);tree(503,418,34);tree(395,482,27)
+   // Pavement on the inside of the bend, then the far kerb.
+   for(const d of [0,21]){
+    q.line([327,27+d,494,68+d,797-d,146+d,731-d,612-d,722-d,631-d,692-d,637-d,322,662-d,87,679-d],d?1.8:3.2,d?.58:.78,graphite)
+   }
+   q.line([293,755,729,730,767,723,788,696,845,365,887,131,882,98,844,75,630,22],2.9,.72,graphite)
+   q.text(813,445,'Deptford Green',49,{rot:-1.426,style:'italic',weight:600})
+   q.text(442,708,'Benbow Street',53,{rot:-.064,style:'italic',weight:600,track:1.6})
+   const old=[440,620,435,540,573,532,583,456,663,467,646,605]
+   const later=[626,141,705,153,663,467,583,456]
+   function wing(shape,base,line){
+    q.at(11,10,1,0,g=>g.tone(shape,lightInk,.15,4,.72,1.45,.37,graphite))
+    q.poly(shape,base,3.8,line)
+    q.hatch(shape,6,-1.1,1.8,.48,line)
+    q.hatch(shape,12,1.27,1,.34,line)
+   }
+   wing(later,'#d6d3c1',graphite)
+   for(let f of [.21,.78]){
+     let x=626-43*f,y=141+315*f
+     q.l(x,y,x+80,y+11,2.6,.83,graphite)
+     q.line([x+1,y-9,x-10,y-10,x-13,y+14,x-2,y+16],2,.9,graphite)
+   }
+   wing(old,'#eca886',russet)
+   q.line([439,622,648,609,662,474],2.4,.85,russet)
+   q.line([477,539,477,551,510,549,510,536],2,.85,russet)
+   q.line([202,387,285,382,416,362,554,318],3.1,.83,graphite)
+   q.line([535,314,558,317,545,334],3.2,.9,graphite)
+   q.line([218,596,286,595,395,579],3.3,.95,russet)
+   q.line([375,571,404,578,381,591],3.5,.96,russet)
+   q.text(217,294,'The later flats',45,{style:'italic',rot:-.04})
+   q.text(207,356,'21 to 44',60,{weight:590,rot:-.04})
+   q.text(214,502,'The older flats',45,{style:'italic',rot:-.03,col:'#7d301e'})
+   q.text(207,565,'1 to 20',63,{weight:640,rot:-.03,col:'#7d301e'})
+   // Steve Daniels, Geograph 3475929, camera north-west of the later wing.
+   q.text(238,150,'Steve stood here',46,{style:'italic',rot:-.07})
+   q.bez(382,117,419,113,434,106,455,99,2.5,.87,graphite)
+   q.at(492,95,1,-.081,g=>{
+     g.rect(-38,-28,81,55,'#454641',2.8,ink)
+     g.rect(-36,-27,77,11,stone,1.8,ink)
+     g.rect(-30,-34,14,6,graphite,2,ink)
+     g.poly([-7,-28,-3,-39,18,-39,22,-28],graphite,2,ink)
+     g.disk(6,3,23,23,paper,2.8,ink)
+     g.disk(6,3,18,18,stone,2,graphite)
+     g.disk(6,3,13,13,soot,2,graphite)
+     g.disk(2,-1,4,4,white,1.5,ink)
+     g.l(-30,-12,-30,22,3,.86,ink)
+   })
+   for(let j=0;j<5;j++)q.l(510+j*10,136+j*23,516+j*10,150+j*23,5.6,.96,russet)
+   q.line([535,232,563,259,562,222],5,.97,russet)
+ })
+}
+
 /* Facts and credits for the illustrated edition. The private research file is built separately. */
 const ar=(db,id)=>'https://www.ancestry.co.uk/search/collections/'+db+'/records/'+id
 const ir=(year,part,id)=>'https://www.irishgenealogy.ie/files/civil/birth_returns/births_'+year+'/'+part+'/'+id+'.pdf'
@@ -2305,6 +2390,9 @@ const shelf={
  ballard:['61 Ballard House','1939 Register · Greenwich','The National Archives, RG 101/0171F, AHNJ, schedule 143. The three Cheesemans are on lines three to five. The later hand used blue ink for Marshall.',ar(61596,6730226),'Ancestry'],
  dial:['Inside a telephone dial','Siemens Brothers · Standard Dial, pages 4 to 7','A small flat spring drove the dial back. The governor controlled its speed as the telephone sent the pulses.','https://www.britishtelephones.com/documents/sb_dial_switch18.pdf','See the drawings'],
  houses:['8 Hughes House','Greenwich electoral register · 1945','St Nicholas ward, polling district A, page 6, third column, number 1143. Read down past Grove Street to the heading Hughes House. Maud E Marshall appears between the voters at 7 and 9.',ar(1795,121653990),'Ancestry'],
+ oldHughes:['The older flats','Ordnance Survey · post-war London','Look just above Benbow Street, towards the bottom of the map. Hughes House is the little L on the right. The block across the street has the same numbers. National Library of Scotland.','https://mapseries-tilesets.s3.amazonaws.com/london_1940s/17/65527/43598.png','The old map'],
+ newHughes:['The two wings','Thames Tideway Tunnel · 2013','On page 5, enlarge the area near the top of the plan, just left of centre. The numbers 1 to 20 overlap the name Hughes House. The long wing running north has the numbers 21 to 44. Ordnance Survey, 2012.','https://www.tideway.london/media/1218/site-plan_deptford-church-street.pdf#page=5','The newer plan'],
+ twoWings:['Where Steve stood','OpenStreetMap contributors · Deptford','Steve Daniels gave the position of his camera and the direction he was looking. From there the long wing along Deptford Green is nearest. The sketch gives a rough idea of the view.','https://www.openstreetmap.org/way/372116673','See the street plan'],
  blocks:['Hughes House, Deptford','Historic England · PSA01/04/H00872','This collection places Hughes House on the Hughesfield Estate together with Benbow and Oxenham Houses. The 1945 roll also lists Oxenham House.','https://historicengland.org.uk/images-books/photos/volume/PSA01/04/H00872','Historic England'],
  field:['The flats in 1932','The London Archives · SC_PHL_02_0813_A8712','The London County Council kept a photograph of Hughes Houses on the Hughes Fields Estate. Look under the collection’s older spelling, Hughes Fields.','https://www.londonpicturearchive.org.uk/view-item?i=263341','London Picture Archive'],
  lamb:['Where Lamb Lane ran','Barbara Ludlow · Greenwich Historical Society','The local historian describes the cottages along the north side of the lane. The road now goes by the name of Bardsley Lane.','https://www.ghsoc.co.uk/2021/04/greenwich-town-centre-walk/','Read the walk'],
@@ -2334,7 +2422,7 @@ const albumPhotos={
  village:['Blackheath, posted in 1906','A horse and carriage and a row of shop blinds. The postmark is in the sky at the right.','Blackheath Village, S.E. Postcard 186, P. S. & V., Lewisham. Scan from Mark Crombie.','https://www.flickr.com/photos/147645911@N08/50272893897/','Public domain','https://creativecommons.org/publicdomain/mark/1.0/'],
  parade:['Royal Parade in 2012','A row of red-brick buildings. On the left, the three black shopfronts share one restaurant sign. Number 11 is the middle one of those three.','Royal Parade, Blackheath. © Ben Sutherland, 13 May 2012.',commons('Royal_parade,_blackheath.jpg'),'CC BY 2.0','https://creativecommons.org/licenses/by/2.0/'],
  hall:['Greenwich Town Hall, about 1900','The old Town Hall on Greenwich High Road with its dome and columns.','West Greenwich House with original dome and portico. Photographer unknown. Wikimedia Commons.',commons('West_Greenwich_House_with_original_dome_and_portico.jpg'),'CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],
- hughes:['Hughes House, 2012','The flats at Hughes House on the Hughesfield Estate in Deptford.','Hughes House in Deptford. © Steve Daniels, 25 June 2012, Geograph 3475929.',commons('Hughes_House_in_Deptford_-_geograph.org.uk_-_3475929.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/']
+ hughes:['Hughes House, 2012','A lawn flanked by trees. Bright red washing hangs on a ground-floor balcony of the long brick wing at Hughes House.','Hughes House in Deptford. © Steve Daniels, 25 June 2012, Geograph 3475929.',commons('Hughes_House_in_Deptford_-_geograph.org.uk_-_3475929.jpg'),'CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/']
 }
 const chapters=[
  {id:'cover',name:'The Bell family',title:'The Bell <i>family</i>',when:'',draw:'shop',
@@ -2553,9 +2641,15 @@ const chapters=[
   note:'The two index entries and the family photograph make a good case for Patricia. Her birth certificate should say where she was born. We can’t tell from the index whether Maud went to Whatton House or stayed elsewhere.',refs:['lough','wed41','marshallPhoto','whattonMums','londonMums']},
 
  {id:'hughes',name:'A flat in Deptford',title:'Number 8, <i>Hughes House</i>',when:'Deptford, 1945',photos:['hughes'],
-  copy:['Pauline, I wonder if you recognise these flats. When you were about two, someone called Maud Marshall lived at number 8.',
-  'She had the same middle initial as your mum. I wish I could find your dad’s name there too, just to be sure.'],
-  note:'This might be a different Maud. On the original page Maud E Marshall is under Hughes House. The online index puts her in Grove Street by mistake. We haven’t yet found George at the flat.',refs:['houses','blocks','field','family']},
+  visit:['Look from Benbow Street',51.48330,-.023495,33,10,94],
+  copy:['I went looking for 8 Grove Street. That’s where the index said Maud E Marshall lived in 1945.',
+  'When I looked at the page itself, Grove Street had finished several lines up. There was a new heading, Hughes House.',
+  'Pauline, you’d have been about two. I wonder if that was your mum. I was hoping to see your dad’s name underneath hers, but the list goes straight on to number 9.',
+  'See the red washing on the balcony? On the old map there’s open ground where those flats stand. The first twenty are round the corner in Benbow Street.'],
+  draw:'hughesPlan',plate:'Number 8 was somewhere in the little L.',
+  alt:'A sketch of Hughes House. Steve looked across the lawn towards flats 21 to 44. The older L-shaped block, marked 1 to 20, turns the corner into Benbow Street.',
+  captions:['Steve Daniels took this from the lawn in June 2012.'],
+  note:'Only one voter appears at number 8. We don’t know who else lived there or whether this was Pauline’s mum. The two plans tell us which flats to look at. Neither shows the door to number 8.',refs:['houses','oldHughes','newHughes','twoWings','blocks','field','family']},
 
  {id:'eight',part:'David and Pauline',name:'The sixth child',title:'Sixth in <i>the family</i>',when:'Lee and Greenwich, 1921',draw:'doubleReturn',
   copy:['Victor Bell and Maud Cheeseman each had five older brothers and sisters. For the census one Sunday in June, their dads made a list of everyone at home. Each put himself first, his wife second and the children in order of age.',
@@ -2972,7 +3066,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -3120,10 +3214,11 @@ function otherViews(views){
  })
  return '<span class="archives"><span>Earlier photographs</span>'+links.join('')+'</span>'
 }
+function pencilPlate(c){
+ return '<figure class="pencil"><canvas width="1000" height="770" data-draw="'+c.draw+'" role="img" aria-label="'+c.alt+'"></canvas><figcaption>'+c.plate+'</figcaption></figure>'
+}
 function albumPicture(c){
- if(!c.photos){
-   return '<figure class="pencil"><canvas width="1000" height="770" data-draw="'+c.draw+'" role="img" aria-label="'+c.alt+'"></canvas><figcaption>'+c.plate+'</figcaption></figure>'
- }
+ if(!c.photos)return pencilPlate(c)
  return c.photos.map((k,i)=>{
    const [title,alt]=albumPhotos[k],[w,h]=photoSize[k]
    const picture='<img loading="lazy" alt="'+alt+'" data-src="'+k+'" width="'+w+'" height="'+h+'" decoding="async">'
@@ -3160,6 +3255,7 @@ function storyPage(c,i){
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='quaggy')p=p.replace('the directory','<a href="'+shelf.leeWomen[3]+'" target="_blank" rel="noopener noreferrer">the directory</a>')
    if(c.id==='garden')p=p.replace('his notebook','<a href="'+shelf.lambGarden[3]+'" target="_blank" rel="noopener noreferrer">his notebook</a>')
+   if(c.id==='hughes')p=p.replace('the old map','<a href="'+shelf.oldHughes[3]+'" target="_blank" rel="noopener noreferrer">the old map</a>')
    if(c.id==='corner')p=p.replace('an old map','<a href="'+shelf.ballardPlan[3]+'" target="_blank" rel="noopener noreferrer">an old map</a>')
    if(c.id==='parade')p=p.replace('page ten','<a href="'+shelf.theatre[3]+'" target="_blank" rel="noopener noreferrer">page ten</a>').replace('Julius Caesar','<i>Julius Caesar</i>').replace('Hamlet','<i>Hamlet</i>')
    if(c.id==='works')p=p.replace('a photograph of the works','<a href="'+shelf.works[3]+'" target="_blank" rel="noopener noreferrer">a photograph of the works</a>')
@@ -3177,7 +3273,7 @@ function storyPage(c,i){
    c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+'<div class="copy">'+content+'</div>'+after+'</div>'+
-   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+movie(c)+'</article>'
+   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
 }
 el('story').innerHTML=chapters.map(storyPage).join('')
 const spreads=Array.from(document.querySelectorAll('.spread'))
