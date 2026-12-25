@@ -374,15 +374,15 @@ figcaption:empty{display:none}
 .movie figcaption{margin-top:13px}
 #filmTitle{font-weight:640}
 @media(max-width:820px){
- #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
+ #chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources";row-gap:0}
  #chapter-hughes{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "plan" "sources"}
  #chapter-hughes>.pencil{max-width:476px;margin-top:15px}
  #chapter-frontage{grid-template-areas:"eyebrow" "headline" "pictures" "copy" "sources" "movie"}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .prose{display:contents}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
- :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose{display:contents}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .kicker{grid-area:eyebrow}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) h2{grid-area:headline;margin-bottom:16px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .copy{grid-area:copy;margin-top:12px}
+ :is(#chapter-portrait,#chapter-frontage,#chapter-river,#chapter-corner,#chapter-amy,#chapter-forty,#chapter-dial,#chapter-hughes,#chapter-windows) .prose>:last-child{grid-area:sources;justify-self:start}
  .movie{margin-top:20px;padding:0}
 }
 @media print{.movie{display:none}}
@@ -436,6 +436,31 @@ figcaption:empty{display:none}
 
 .movie video:focus-visible{outline:3px solid #24564f;outline-offset:4px}
 @media(max-height:520px){.movie video{max-height:69svh;object-fit:contain}}
+
+#chapter-dial h2 i{font-style:normal;font-weight:600;color:#26574e}
+#chapter-dial .telephone{max-width:min(100%,60svh,515px);width:100%}
+.dialCrop{overflow:hidden}
+.dialFace{position:relative;width:124%;margin-inline:-12%;user-select:none;-webkit-user-select:none}
+.dialFace button{position:absolute;width:12.8%;aspect-ratio:1;min-height:0;translate:-50% -50%;border-radius:50%;touch-action:none;cursor:grab}
+.dialFace button:active{cursor:grabbing}
+.dialFace button:focus-visible{outline-offset:0;outline:3px solid #1e5c51}
+@media(hover:hover){
+ .telephone:not(.turning) .dialFace button:hover{box-shadow:inset 0 0 0 2px #8d301d;background:#a350161a}
+}
+.dialControls{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;column-gap:clamp(6px,1.6vw,24px);margin-top:5px}
+.dialControls button{font-size:16px;padding-inline:3px;text-underline-offset:4px}
+.dialControls output{font:560 23px/1.2 var(--serif);letter-spacing:.045em;color:#234e40;font-variant-numeric:tabular-nums;min-width:5.1em;white-space:pre;padding-top:5px}
+.dialControls [data-clear-dial]{color:var(--warm);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule)}
+.dialControls [data-demonstrate]{min-width:7em}
+@media(max-width:820px){
+ #chapter-dial .telephone{max-width:min(100%,465px)}
+ .telephone figcaption{margin-top:8px}
+}
+@media(max-width:360px){
+ .dialControls button{font-size:15px}
+ .dialControls output{font-size:21px;min-width:4.8em}
+}
+@media print{.dialControls,.dialFace button,.telephone figcaption{display:none}}
 </style>
 </head>
 <body>
@@ -2280,6 +2305,182 @@ function hughesPlan(p){
  })
 }
 
+function twoMarys(p){
+ // Two pencilled notes on a desk, with the counts inked in by hand.
+ function slip(x,y,tilt,place,mary,forty){
+   p.at(x,y,1,tilt,q=>{
+     q.shade(35,135,376,22,128)
+     const edge=[-376,-116,378,-116,378,68,312,126,-377,125]
+     q.tone(edge,stone,.56,4.7,-1,.55,1.5,wood)
+     q.poly([-384,-125,368,-123,368,61,305,117,-384,117],forty?'#eee4cf':'#fff8e8',2.4,lightInk)
+     q.line([-366,-100,347,-100,347,55],1.4,.67,wood)
+     for(let i=0;i<4;i++)q.l(-382,-48+i*53,362-(i===3?62:0),-48+i*53,1.45,.52,blue)
+     q.l(-326,-124,-326,116,1.66,.68,brick)
+     q.l(-322,-124,-322,116,1,.47,brick)
+     q.line([108,-95,108,105],1.7,.65,wood)
+     q.line([102,-96,102,103],1,.51,wood)
+     for(const v of [-48,57]){
+       q.disk(-353,v,10,10,'#857b67',1.85,wood)
+       q.arc(-353,v,12,12,2.54,.9,white,.17,3.1)
+       q.arc(-353,v,8,8,2.2,.82,graphite,3,6.3)
+     }
+     for(let i=0;i<24;i++)q.chip(q.f(-319,299),q.f(-83,90),q.f(3,28),q.f(2,6),stone)
+     q.poly([305,117,320,57,369,60],'#ead7ad',1.8,wood)
+     q.hatch([305,117,322,60,335,59],4,-.6,1.3,.65,wood)
+     q.text(-111,-24,place,47,{weight:545})
+     q.text(-110,49,mary,43,{style:'italic',col:blue,weight:455})
+     q.at(forty?184:228,-11,.95,-.07,v=>{
+       v.bez(27,-78,12,-52,-19,-18,-43,17,9,.95,russet)
+       v.bez(-43,17,-34,22,35,14,55,14,6,.97,russet)
+       v.bez(20,-39,12,-13,13,33,7,68,11,.94,russet)
+       v.l(24,-29,17,57,2.5,.76,russet)
+       if(forty)v.at(108,0,1,.21,o=>{
+         o.bez(5,-66,-37,-79,-57,68,0,65,9,.93,russet)
+         o.bez(0,65,41,61,49,-63,6,-67,7.5,.97,russet)
+         o.bez(-7,-64,-30,-51,-36,-9,-29,29,2.6,.78,russet)
+       })
+     })
+   })
+ }
+ slip(465,209,-.092,'Blackheath','Mary Bell',false)
+ slip(545,448,.038,'Morristown Lattin','Mary Mansfield',true)
+ // A steel nib, a wooden holder and the hexagonal shoulders of an inkwell.
+ p.at(532,660,1,-.055,q=>{
+   q.shade(29,15,310,10,118)
+   const body=q.poly([-193,-18,113,-16,319,-7,333,-3,338,2,324,9,102,16,-192,18],moss,2.8)
+   q.hatch(body,4.5,-.7,1.56,.62,soot)
+   q.line([-188,-13,113,-12,318,-4],4,.74,stone)
+   q.line([-188,11,101,11,308,6],4,.95,soot)
+   for(let x=-193;x<-110;x+=4)q.l(x,-17,x+4,16,2,.8,lightInk)
+   q.rect(-208,-19,31,38,bronze,2)
+   q.box(-207,1,29,17,ink,.32,3,-.57,.75,1.16)
+   q.l(-206,-12,-178,-12,3,.92,white)
+   q.poly([-209,-14,-239,-15,-245,-23,-270,-19,-316,0,-269,19,-245,22,-239,14,-209,14],'#d0b575',2.55)
+   q.l(-315,0,-261,0,3,.93)
+   q.disk(-260,0,6,5,ink)
+   q.hatch([-303,7,-273,17,-241,20,-209,12,-209,4,-272,7],3,.77,1.26,.73)
+   q.l(-258,-14,-220,-8,2.95,.93,white)
+   q.l(-244,12,-214,8,1.36)
+   q.chip(-317,1,7,3,ink)
+ })
+ p.at(137,570,.92,-.12,q=>{
+   q.shade(0,73,122,27,78)
+   const outer=q.poly([-75,-23,-40,-52,41,-52,83,-21,93,45,53,87,-39,87,-88,53],'#abada4',2.5)
+   q.hatch(outer,5,.8,1.4,.52)
+   q.poly([-72,-4,-36,16,41,16,79,-6,83,38,48,73,-38,73,-77,45],soot,2.2)
+   q.box(-34,20,72,47,blue,.69,3,-1.2,.62,1.1,ink)
+   for(let x of [-45,-38,43,48])q.l(x,19,x,79,2.6,.78,white)
+   q.poly([-74,-26,-40,-62,36,-65,81,-24,42,21,-36,21],'#d6cfb7',2.35)
+   q.disk(0,-23,56,35,blue,3.7)
+   q.rect(-44,-63,88,43,'#84765f',2)
+   for(let x=-40;x<45;x+=5)q.l(x,-58,x,-25,2,.6)
+   q.disk(0,-61,48,26,stone,3.2)
+   q.disk(0,-61,38,18,ink,1.8)
+   q.arc(-3,-65,31,16,2.7,.9,white,.74,2.27)
+   q.arc(-1,-21,43,19,2.88,.85,ink,0,3.19)
+ })
+}
+
+
+// The printed enamel stays put. Only the metal finger plate turns.
+const phoneHoles=['','ABC','DEF','GHI','JKL','MN','PRS','TUV','WXY','O'].map((letters,i)=>{
+ const a=(-50-28.5*i)*TAU/360
+ return {letters,digit:(i+1)%10,x:267*Math.cos(a),y:267*Math.sin(a),travel:19.5*TAU/360-a}
+})
+function dialBase(p){
+ p.at(500,385,1,0,q=>{
+   q.shade(14,286,305,82,242,graphite)
+   q.disk(0,4,369,369,soot,4.8)
+   for(let i=0;i<9;i++){
+     q.arc(0,2,364-i*3,364-i*3,q.f(.8,3.6),q.f(.37,.99),i%4===0?stone:lightInk,2.2+q.around(.3),5.88+q.around(.47))
+   }
+   for(let i=0;i<360;i++){
+    const a=i/360*TAU,r=q.f(345,369)
+    q.l(r*Math.cos(a),r*Math.sin(a),343*Math.cos(a-.036),343*Math.sin(a-.036),q.f(.8,2.5),q.f(.15,.64),a<2.2?ink:stone)
+   }
+   for(const [a,b] of [[3.65,3.89],[4,4.65],[5.75,6.07],[1.3,1.5]]){
+    q.arc(0,3,361,362,5.2,.82,white,a,b)
+    q.arc(0,3,357,358,1.8,.72,white,a-.04,b-.01)
+   }
+   q.disk(0,3,343,343,'#d0b791',5,graphite)
+   q.disk(0,0,337,337,white,3,ink)
+   for(const {x,y,letters,digit} of phoneHoles){
+     q.text(x,y+(letters?8:22),digit,letters?64:68,{face:'DM Sans',weight:735,col:ink,alpha:1})
+     if(letters)q.text(x,y+40,letters,31,{face:'DM Sans',weight:730,col:'#8a251a',alpha:1})
+   }
+   q.disk(0,0,206,206,soot,4)
+   q.arc(0,0,197,197,3.4,.83,stone)
+   q.arc(0,1,192,192,2,.67,lightInk)
+   q.arc(0,0,190,190,2.6,.82,white,3.75,5.14)
+   q.disk(0,0,179,179,'#f4e2bc',4.5)
+   q.arc(0,0,168,168,1.75,.86,wood)
+   for(let i=0;i<68;i++){
+     const a=q.f(0,TAU),r=q.f(146,173)
+     q.chip(r*Math.cos(a),r*Math.sin(a),q.f(1,9),q.f(1,4),wood)
+   }
+   q.text(0,-84,'OLD TOWN HALL',26,{weight:660,track:1.25,face:'DM Sans'})
+   q.l(-133,-61,133,-61,1.3,.81,wood)
+   q.text(0,-8,'GREenwich',52,{weight:565})
+   q.text(-2,69,'4311',78,{weight:575,col:russet,track:4})
+   q.l(-134,84,134,84,1.48,.8,wood)
+   q.text(0,125,'Housing',35,{style:'italic',weight:495})
+ })
+}
+function fingerPlate(p){
+ p.at(500,385,1,0,q=>{
+   const ring=new Path2D()
+   ring.arc(0,0,338,0,TAU);ring.closePath()
+   function cutHole(x,y,r){
+     ring.moveTo(x+r,y);ring.arc(x,y,r,0,-TAU,true);ring.closePath()
+   }
+   cutHole(0,0,199)
+   for(const {x,y} of phoneHoles)cutHole(x,y,58)
+   q.put({shape:ring,col:'#bfbaa6',alpha:1},120)
+   q.arc(0,0,338,338,5.3,.92,ink)
+   q.arc(0,0,333,333,4.3,.93,white,2.88,5.9)
+   q.arc(0,0,331,331,2.2,.9,graphite,-.56,2.76)
+   q.arc(0,0,199,199,5,.91,graphite)
+   q.arc(0,0,205,205,3.6,.91,white,-.65,2.6)
+   for(let i=0;i<9;i++){
+     const a=(-64.25-28.5*i)*TAU/360
+     for(let j=-3;j<=3;j++){
+       const h=a+j*.008,r=q.f(207,267),s=q.f(273,332)
+       q.l(r*Math.cos(h-.012),r*Math.sin(h-.012),s*Math.cos(h+.012),s*Math.sin(h+.012),q.f(.8,2.1),q.f(.42,.75),j<0?lightInk:white)
+     }
+   }
+   for(let i=0;i<152;i++){
+     const a=(-35+.47*i)*TAU/360,r=q.f(208,250),s=q.f(260,332)
+     q.l(r*Math.cos(a),r*Math.sin(a),s*Math.cos(a+.018),s*Math.sin(a+.018),q.f(.85,2.5),q.f(.28,.8),i>55&&i<90?white:lightInk)
+   }
+   for(const {x,y} of phoneHoles){
+     q.arc(x,y,58,58,4.2,.97,ink)
+     q.arc(x+1,y+1.8,56,56,3.6,.91,lightInk,2.84,5.5)
+     q.arc(x,y,62,62,4.9,.91,white,-.66,2.55)
+     q.arc(x,y,63,63,1.58,.81,wood,2.7,5.77)
+     q.arc(x,y,59,59,1.2,.72,ink,.25,1.8)
+   }
+ })
+}
+function dialStop(p){
+ p.at(500,385,1,34.5*TAU/360,q=>{
+   const arm=[200,-16,224,-22,344,-24,363,-16,367,21,346,30,231,26,204,18]
+   q.fill(arm.map((v,i)=>i%2?v+6:v+5),ink,.65)
+   q.poly(arm,stone,3.4,ink)
+   q.hatch(arm,3.6,-1.1,1.6,.67)
+   q.poly([201,-14,233,-20,339,-20,342,-8,224,-1],white,2,graphite)
+   q.line([207,13,228,19,332,22,360,18],5,.83,graphite)
+   q.line([214,8,238,11,321,11],2.8,.96,white)
+   q.disk(345,2,15,15,lightInk,2.91)
+   q.arc(345,2,12,12,2.9,.92,white,3.07,4.87)
+   q.l(335,11,354,-7,4,.9,ink)
+ })
+}
+function exchangeDial(p){
+ dialBase(p)
+ fingerPlate(p)
+ dialStop(p)
+}
+
 /* Facts and credits for the illustrated edition. The private research file is built separately. */
 const ar=(db,id)=>'https://www.ancestry.co.uk/search/collections/'+db+'/records/'+id
 const ir=(year,part,id)=>'https://www.irishgenealogy.ie/files/civil/birth_returns/births_'+year+'/'+part+'/'+id+'.pdf'
@@ -2296,6 +2497,16 @@ function leeWalk(image){
    '</svg></span>'
 }
 const shelf={
+ kildareRooms:['Twenty-five windows','Census of Ireland · 2 April 1911','Take the top line across to George Mansfield’s name. On the right, column 14 gives the forty rooms his household occupied. The twenty-five in column 9 is the count of windows at the front.','https://nationalarchives.ie/collections/search-the-census/view-pdf/?doc=nai002586683','The house return'],
+ kildareFamily:['The butler and the footman','Census of Ireland · Morristown Lower, County Kildare','George and Alice Mansfield’s daughter Mary was thirty-two and single. George signed at the bottom of the page. There were fifteen people in the house that night.','https://nationalarchives.ie/collections/search-the-census/view-pdf/?doc=nai002586687','The household'],
+ countRooms:['Did the shop count?','The National Archives · RG 14','Look at the instructions at the foot of this example of an English census form. A kitchen counted. A shop didn’t. Ireland had its own forms.','https://cdn.nationalarchives.gov.uk/documents/rg-14.pdf#page=2','See the small print'],
+ kildareMary:['Mary Alice Philomena Mansfield','Births in Newbridge · entry 446','At Morristown Lattin on 5 July 1878. George gave his occupation as gentleman. Six months later the same district registered our Mary’s birth.',ir(1878,'02955',2082527),'Irish civil register'],
+ kildareWed:['A wedding in Newbridge','Marriages in Newbridge · entry 96','On 30 September 1913 Mary Alice Philomena of Morristown Lattin married Thomas Esmonde. Her father was George Mansfield. John and Mary Bell had been married nearly twelve years by then.','https://www.irishgenealogy.ie/files/civil/marriage_returns/marriages_1913/09898/5596782.pdf','Irish civil register'],
+ kildarePapers:['A lock of Mary’s hair','National Library of Ireland · Mansfield Papers','The library lists a lock of hair dated 1888, a vaccination certificate and eight cuttings about her wedding. The catalogue puts the wedding in December. The register says September.','https://www.nli.ie/sites/default/files/2022-12/mansfield.pdf#page=211','See the catalogue'],
+ housingNumber:['The housing office','Greenwich Municipal Tenants’ Handbook · 1953','The number is at the foot of the chairman’s message in the second edition. Michael Peplar reproduced the page in his thesis on the family in post-war Britain. Look at figure 5.','https://gala.gre.ac.uk/id/eprint/8698/1/Michael_Peplar_1998.pdf#page=114','Read the handbook page'],
+ bigLetters:['Which letters did you dial?','Telephony · 1938, page 300','A page of directory entries shows the three letters in heavy type. Look for the riverside works under Dorman Long. They had a different Greenwich number.','https://www.telephonecollectors.info/index.php/browse/bruce-crawford-library/miscellaneous-textbooks-and-publications/242-telephony-book-1938-ch-vii-multi-exchange-areas/file#page=13','See figure 197'],
+ dialLetters:['O for nought','British Telephones · Post Office dials','On a British dial you’ll find M and N on the six. The O is over on the nought. There’s no Q between P and R.','https://britishtelephones.com/dials/diallett.html','Compare the dials'],
+ dialSpeed:['On the way back','British Telephones · how a dial works','A spring pulled the dial back. A little governor kept it running at ten pulses a second. A nought sent ten pulses. A one sent just one.','https://britishtelephones.com/howdial.htm','Inside the dial'],
  waterloo:['18 June 1815','National Army Museum','The battle took place on a Sunday. Wellington and the Prussian commander Blücher led the armies that defeated Napoleon.','https://www.nam.ac.uk/explore/battle-waterloo','Read about Waterloo'],
  wellesley:['Arthur Wellesley','National Army Museum','The Duke of Wellington was born in Dublin in 1769. Here are his full name and the date of the battle.','https://www.nam.ac.uk/explore/duke-wellington','The Duke of Wellington'],
  roseCorner:['Behind the old pub','Planning Inspectorate · 23 August 2017','Richard Aston visited 95 Thames Street that July. In paragraphs 4 and 5 he gives the names of the streets at the corner and identifies the five-storey building behind the pub as Ballard House.','https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=22999391#page=1','Read the inspector’s account'],
@@ -2484,6 +2695,15 @@ const chapters=[
   captions:['The camp about 1860. Two little windows propped open and a tent in front of the clock tower.'],
   note:'Amy was born on 5 December 1873. Look for 231 in the left margin and read across. We haven’t found her again in the records yet. The photograph was taken about thirteen years before her birth. We don’t know which hut the family lived in.',refs:['amyBirth','mary','ellen','bell01','hut']},
 
+ {id:'forty',name:'The other Mary Mansfield',title:'The other <i>Mary Mansfield</i>',when:'Census night, 2 April 1911',draw:'twoMarys',
+  copy:['It would have been very easy to give David’s granny a butler.',
+  'Two little girls called Mary Mansfield were born six months apart in the same bit of County Kildare. One was the sergeant’s daughter at the Curragh. The other lived at Morristown Lattin with her father George, a landowner.',
+  'Remember the four rooms John Bell put down for the six of them in Blackheath? He had to count the kitchen and leave out the shop.',
+  'That same night the other Mary was at home with her parents, the butler, the footman and ten more people. Find George’s name on the house return and there’s a nought after the four.',
+  'Forty rooms. They had twenty-five windows just at the front.'],
+  plate:'Rooms occupied on census night, 2 April 1911',alt:'Two slips of paper side by side. Four rooms in Blackheath and forty at Morristown Lattin.',
+  note:'Our Mary married John Bell in 1901. Mary Alice Philomena Mansfield married Thomas Esmonde in 1913. Somebody kept a lock of her hair. It’s still listed among the family papers in Dublin.',refs:['kildareRooms','kildareFamily','home11','countRooms','kildareMary','mary','bell01','kildareWed','kildarePapers']},
+
  {id:'waterloo',name:'Victor’s middle name',title:'Where did <i>Wellesley</i> come from?',when:'Lewisham, Friday 18 June 1915',draw:'calendar',
   copy:['David’s dad was Victor Wellesley Mansfield Bell. I knew where the Mansfield came from. It was his mum’s maiden name. Wellesley had me stumped until I wrote down his birthday.',
   'Victor was born on 18 June 1915. A hundred years to the day before that, the Duke of Wellington and his allies won the Battle of Waterloo.',
@@ -2623,6 +2843,14 @@ const chapters=[
   'At the end of the line about Maud’s job there’s a word I think says Siemens. She was eleven when the factory photograph was taken. I’d love to know whether she ended up at one of those benches herself.'],
   captions:['The Science Museum’s Siemens Neophone. The little line at the bottom was for your own number.'],
   note:'The 1939 Register gives Maud’s work on telephone mechanisms. The handwriting is difficult to read and we can’t be sure who employed her. The telephone in the museum dates from ten years earlier.',refs:['ballard','dial29','siemens','works']},
+
+ {id:'dial',name:'GREenwich 4311',title:'<i>GRE</i>enwich 4311',when:'Greenwich High Road, 1953',draw:'exchangeDial',
+  copy:['Pauline, what was the first phone number you knew off by heart?',
+  'I’ve found the number for the old Town Hall in a little book the council gave its tenants. Remember the address your grandad put down for work? By 1953 the housing office was there. You rang GREenwich 4311.',
+  'You put your finger in the G, pulled it round to the stop and let go. By the time you’d done the same for the R and the E, you’d dialled 473. Then you started on the 4311.',
+  'M and N had the six to themselves. If you wanted an O you had to go all the way round with the nought.'],
+  plate:'The three big letters and the four figures you dialled',alt:'A British telephone dial. G is on 4, R on 7, E on 3 and O on the nought.',
+  note:'The handbook gives GREenwich 4311–3. We’ve used the first number. James Cheeseman gave the Town Hall as his work address in 1921. By 1953 the housing office was in the old building. We don’t know if the family ever rang it.',refs:['housingNumber','bigLetters','dialLetters','dialSpeed','height21','hallNow']},
 
  {id:'greenwich',name:'George and Maud’s wedding',title:'George <i>and Maud</i>',when:'Greenwich, spring 1941',draw:'meridian',
   copy:['Maud had just turned twenty-one when she married George Edward Marshall in Greenwich. George was twenty-four. Patricia came along the following year and Pauline the year after that.',
@@ -3029,6 +3257,150 @@ function mapCanvas(canvas){
  canvas.dataset.drawn='1'
 }
 
+/* A local model of a Post Office dial. There is no telephone link or network activity. */
+function dialMarkup(c){
+ const buttons=phoneHoles.map(({x,y,digit,letters},i)=>
+   '<button type="button" data-hole="'+i+'" aria-label="Dial '+digit+(letters?', '+letters.split('').join(' '):'')+'" style="left:'+((x+500)/10)+'%;top:'+((y+385)/7.7)+'%"></button>').join('')
+ return '<figure class="pencil telephone" aria-labelledby="title-dial">'+
+   '<div class="dialCrop"><div class="dialFace" role="group" aria-label="Telephone dial" aria-describedby="dialHelp">'+
+   '<canvas width="1000" height="770" data-draw="exchangeDial" role="img" aria-label="'+c.alt+'"></canvas>'+buttons+'</div></div>'+
+   '<figcaption id="dialHelp">Tap a hole or turn the dial to the stop.</figcaption>'+
+   '<div class="dialControls"><button type="button" class="secondary" data-demonstrate>Dial GRE 4311</button>'+
+   '<output id="dialResult" aria-live="polite" aria-atomic="true"></output>'+
+   '<button type="button" data-clear-dial>Clear</button></div></figure>'
+}
+function fitTelephone(){
+ const root=document.querySelector('.telephone')
+ const face=root.querySelector('.dialFace'),canvas=face.querySelector('canvas')
+ const demo=root.querySelector('[data-demonstrate]'),clear=root.querySelector('[data-clear-dial]'),result=root.querySelector('output')
+ const matches='4734311'
+ let digits='',queue=[],auto=false,turning=false,drag=null,frame=0,timer=0,paint=null
+ function show(){
+   const s=digits.padEnd(7,'·')
+   result.dataset.number=digits
+   result.innerHTML='<span aria-hidden="true">'+s.slice(0,3)+' '+s.slice(3)+'</span><span class="sr">'+
+     (digits?(digits===matches?'GREenwich 4311. ':'')+'Dialled '+digits.split('').join(', '):'Ready to dial')+'</span>'
+   demo.textContent=auto?'Stop':'Dial GRE 4311'
+   root.classList.toggle('turning',turning||!!drag)
+   clear.disabled=!digits&&!turning&&!drag
+ }
+ // Prepare two transparent sheets on the first turn. The dial stop is fixed above both.
+ function prepare(){
+   drawPicture(canvas,false)
+   const w=canvas.width,h=canvas.height,k=w/CW,pen=new Pencil(755)
+   function layer(fn){
+     const sheet=canv(w,h),ctx=sheet.getContext('2d'),start=pen.ops.length
+     ctx.scale(k,k);fn(pen);pen.paint(ctx,start)
+     return sheet
+   }
+   const base=layer(dialBase),plate=layer(fingerPlate),start=pen.ops.length
+   dialStop(pen)
+   const ctx=canvas.getContext('2d')
+   return angle=>{
+     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0)
+     ctx.translate(w/2,h/2);ctx.rotate(angle);ctx.drawImage(plate,-w/2,-h/2)
+     ctx.setTransform(k,0,0,k,0,0);pen.paint(ctx,start)
+   }
+ }
+ function rotate(a){
+   if(!paint)paint=prepare()
+   paint(a)
+ }
+ function stop(reset=false){
+   cancelAnimationFrame(frame);clearTimeout(timer)
+   auto=false;turning=false;queue=[]
+   const held=drag;drag=null
+   if(held?.button.hasPointerCapture(held.id))held.button.releasePointerCapture(held.id)
+   if(paint)paint(0)
+   if(reset)digits=''
+   show()
+ }
+ function next(initial=0){
+   if(!queue.length){auto=false;turning=false;show();return}
+   const i=queue.shift(),{digit,travel}=phoneHoles[i]
+   if(digits.length===7)digits=''
+   digits+=digit
+   if(!motion){next();return}
+   turning=true;show()
+   // The finger pulls clockwise. Pulsing starts on the return, nominally ten pulses a second.
+   const wind=(travel-initial)/travel*(180+26*i),back=220+100*(i+1)
+   const start=performance.now()
+   function tick(now){
+     const t=Math.max(0,now-start)
+     if(t>=wind+back){
+       rotate(0)
+       if(!queue.length)next()
+       else timer=setTimeout(()=>next(),auto?180:35)
+       return
+     }
+     const u=wind?clamp(t/wind):1
+     rotate(t<wind?mix(initial,travel,u*u*(3-2*u)):travel*(1-(t-wind)/back))
+     frame=requestAnimationFrame(tick)
+   }
+   tick(start)
+ }
+ function choose(i,initial=0){
+   if(auto)stop(true)
+   if(queue.length+digits.length>=7&&turning)return
+   queue.push(i)
+   if(!turning)next(initial)
+ }
+ const angle=e=>{
+   const b=canvas.getBoundingClientRect()
+   return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)
+ }
+ face.addEventListener('pointerdown',e=>{
+   const b=e.target.closest('[data-hole]')
+   if(!b||e.button!==0||!e.isPrimary||drag)return
+   if(auto)stop(true)
+   b.setPointerCapture(e.pointerId)
+   drag={button:b,id:e.pointerId,i:Number(b.dataset.hole),start:angle(e),turn:0,free:!turning}
+ })
+ function move(e){
+   if(!drag||drag.id!==e.pointerId||!drag.free)return
+   const a=angle(e),d=a-drag.start
+   drag.start=a
+   drag.turn=clamp(drag.turn+Math.atan2(Math.sin(d),Math.cos(d)),0,phoneHoles[drag.i].travel)
+   if(motion&&drag.turn>.01){root.classList.add('turning');rotate(drag.turn)}
+ }
+ face.addEventListener('pointermove',move)
+ face.addEventListener('pointerup',e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   move(e)
+   const {i,turn}=drag;drag=null
+   choose(i,turn)
+ })
+ function release(e){if(drag&&drag.id===e.pointerId){drag=null;if(!turning)stop()}}
+ face.addEventListener('pointercancel',release)
+ face.addEventListener('lostpointercapture',release)
+ face.addEventListener('click',e=>{
+   const b=e.target.closest('[data-hole]')
+   if(b&&e.detail===0&&!drag)choose(Number(b.dataset.hole))
+ })
+ face.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||drag)return
+   if(e.key==='Escape'){stop(true);return}
+   if(!/^[a-z0-9]$/i.test(e.key))return
+   const i=phoneHoles.findIndex(h=>String(h.digit)===e.key||h.letters.includes(e.key.toUpperCase()))
+   if(i!==-1){e.preventDefault();choose(i)}
+ })
+ demo.addEventListener('click',()=>{
+   if(auto){stop();return}
+   stop(true)
+   auto=true
+   queue=[...matches].map(d=>(Number(d)+9)%10)
+   next()
+ })
+ clear.addEventListener('click',()=>stop(true))
+ const pause=()=>{if(drag||turning||auto)stop()}
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()}).observe(face)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ window.addEventListener('pagehide',pause)
+ window.addEventListener('blur',pause)
+ show()
+ return pause
+}
+
 /* The reading room. All navigation stays inside this document. */
 const el=id=>document.getElementById(id)
 const atlasDialog=el("places")
@@ -3051,7 +3423,7 @@ const drawer=el('drawer'), detail=el('detail'), loupe=el('lightbox'), full=el('f
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel='',focusPerson=2
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,24,5]
-const familyFocus={amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
+const familyFocus={forty:1,dial:5,amy:30,windows:1,garden:5,corner:5,river:3,waterloo:2,lane:5,ballard:5,works:5,whatton:7,cover:2,portrait:7,frontage:0,eight:2,lamb:5,hall:18,camp:1,plumstead:1,quaggy:3,doris:3,iron:10,sisters:11,parade:0,workshop:0,bus:0,busphoto:0,phone:5,greenwich:5,meadow:2,seven:2,hughes:5,letter:6}
 const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
@@ -3066,7 +3438,7 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const draw={twoMarys,exchangeDial,hughesPlan,streetCard,calendar,flowers,doubleReturn,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  if(name==="meridian")signalBall(layer,0)
@@ -3179,6 +3551,7 @@ full.addEventListener('click',e=>{
 window.addEventListener('resize',()=>{if(loupe.open)zoom(false)})
 let selectedStreet=null
 function enlarge(k,street=null,river=false){
+ pauseDial()
  endTrip()
  el('riverCourse')?.remove()
  if(river)el('photoBoard').insertAdjacentHTML('beforeend',riverDrawing())
@@ -3215,6 +3588,7 @@ function otherViews(views){
  return '<span class="archives"><span>Earlier photographs</span>'+links.join('')+'</span>'
 }
 function pencilPlate(c){
+ if(c.id==='dial')return dialMarkup(c)
  return '<figure class="pencil"><canvas width="1000" height="770" data-draw="'+c.draw+'" role="img" aria-label="'+c.alt+'"></canvas><figcaption>'+c.plate+'</figcaption></figure>'
 }
 function albumPicture(c){
@@ -3251,6 +3625,7 @@ function storyPage(c,i){
        return '<button class="mapLink" data-lane="'+k+'" aria-haspopup="dialog">'+s+'</button>'+w.slice(s.length)
      })
    }
+   if(c.id==='forty')p=p.replace('the house return','<a href="'+shelf.kildareRooms[3]+'" target="_blank" rel="noopener noreferrer">the house return</a>')
    if(c.id==='amy')p=p.replace('the fifth line','<a href="'+shelf.amyBirth[3]+'" target="_blank" rel="noopener noreferrer">the fifth line</a>')
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='quaggy')p=p.replace('the directory','<a href="'+shelf.leeWomen[3]+'" target="_blank" rel="noopener noreferrer">the directory</a>')
@@ -3280,6 +3655,7 @@ const spreads=Array.from(document.querySelectorAll('.spread'))
 const pictures=Array.from(document.querySelectorAll('[data-draw]'))
 for(const img of document.querySelectorAll('[data-src]'))img.src=photographs[img.dataset.src]
 const active=new Map()
+const pauseDial=fitTelephone()
 function finish(canvas){
  const session=active.get(canvas)
  if(!session)return
@@ -3312,12 +3688,14 @@ function drawPicture(canvas,animate){
 function setMotion(value){
  motion=value
  if(!motion){
+   pauseDial()
    if(trip)floatLeaf(false)
    for(const canvas of active.keys())finish(canvas)
    document.querySelector('.leeWalk')?.classList.remove('walking')
  }
 }
 function printAll(){
+ pauseDial()
  for(const canvas of pictures){finish(canvas);drawPicture(canvas,false)}
 }
 window.addEventListener('beforeprint',printAll)
@@ -3347,6 +3725,7 @@ function navigate(n,change=true){
  if(loupe.open)loupe.close()
  if(atlasDialog.open)atlasDialog.close()
  const article=spreads[n],c=chapters[n]
+ if(c.id!=='dial')pauseDial()
  for(const video of document.querySelectorAll('video'))if(!article.contains(video)&&!video.paused)video.pause()
  if(change){
    const hash=n?'#'+(editions[c.id]||c.id):''
@@ -3434,6 +3813,7 @@ function writePanel(){
  '<button class="solid" id="save" '+(draft.trim()?'':'disabled')+'>Save a copy</button><p class="muted" id="saveNote" aria-live="polite">Save your story before you close the album. It stays on this device.</p>'
 }
 function renderPanel(kind,source){
+ pauseDial()
  let html,title
  const c=chapters[page]
  if(kind==='index'){
@@ -3483,6 +3863,7 @@ function saveDraft(){
 }
 let mapReturn=''
 function openMap(change=true){
+ pauseDial()
  if(drawer.open)drawer.close()
  if(loupe.open)loupe.close()
  if(atlasDialog.open)return
@@ -3582,7 +3963,7 @@ async function openAlbum(){
     const observer=new IntersectionObserver(entries=>{
       for(const {target,isIntersecting} of entries){
         if(isIntersecting){
-          const readable=!['doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
+          const readable=!['exchangeDial','twoMarys','doubleReturn','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
           drawPicture(target,motion&&readable)
         }else if(active.has(target))finish(target)
         if(target.dataset.finished)observer.unobserve(target)
