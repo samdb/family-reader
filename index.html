@@ -895,6 +895,48 @@ html.large #familyExplorer{--ft-scale:1.16}
 #familyExplorer .ft-compare [data-ft-choose]{flex:1}
 #familyExplorer .ft-top :focus:not(:focus-visible){outline:0}
 .treeExpand{margin:0 0 14px}
+/* A family can share the same link and each begin with their own name. */
+#familyExplorer .ft-tabs{margin-bottom:0}
+.ft-reader{display:flex;justify-content:center;align-items:center;margin:3px auto 7px}
+#familyExplorer [data-ft-choose="me"]{color:var(--ft-green);font-size:calc(15px * var(--ft-scale));font-weight:630}
+#familyExplorer [data-ft-choose="me"] .ft-icon:last-child{width:15px}
+#familyExplorer .ft-info .ft-personal,.treeAnswer{color:#285347;font-weight:570;margin:0 0 12px;text-wrap:pretty}
+#ft-finder.ft-me{height:fit-content;max-height:min(92dvh,805px);width:min(560px,95vw)}
+#ft-find-title:focus{outline:none}
+@media(min-width:901px){#familyExplorer .ft-info .ft-personal{display:none}}
+#ft-finder.ft-me .ft-find-head{padding-bottom:6px}
+#ft-finder.ft-me .ft-results{padding-bottom:10px}
+#familyExplorer .ft-invite{font:460 calc(16px * var(--ft-scale))/1.45 var(--sans);color:var(--ft-muted);margin:0 0 12px;text-wrap:pretty}
+.ft-house{border-top:1px solid var(--ft-line);padding:8px 0 12px}
+.ft-house:first-of-type{border:0;padding-top:2px}
+.ft-couple,.ft-children{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ft-couple{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin-bottom:3px}
+.ft-couple i{color:#897358;font:italic 19px var(--serif)}
+.ft-children[data-number="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ft-children[data-number="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#familyExplorer .ft-results [data-ft-reader]{display:flex;justify-content:center;text-align:center;width:100%;padding:7px 3px 5px;border-radius:7px;border:1px solid var(--ft-line);color:var(--ft-green);font:560 calc(19px * var(--ft-scale))/1.12 var(--serif);background:#fffdf8}
+#familyExplorer .ft-couple [data-ft-reader]{background:none;border-color:transparent;color:var(--ft-red);font-size:calc(21px * var(--ft-scale))}
+#familyExplorer .ft-couple [data-ft-reader]:first-child{justify-content:flex-end}
+#familyExplorer .ft-couple [data-ft-reader]:last-child{justify-content:flex-start}
+#familyExplorer .ft-results [data-ft-reader=""]{border-color:transparent;background:none;color:var(--ft-muted);font:560 calc(15px * var(--ft-scale))/1.25 var(--sans)}
+#familyExplorer .ft-results [data-ft-reader][aria-pressed=true]{border-color:var(--ft-green);background:#e3eee4;color:var(--ft-green)}
+@media(hover:hover){
+ #familyExplorer .ft-results [data-ft-reader]:hover{background:#efe7d7}
+}
+@media(max-width:620px){
+ #ft-finder.ft-me{width:100%;height:100dvh;max-height:none}
+ #ft-finder.ft-me:has(.ft-house:only-of-type){height:fit-content;max-height:95dvh;width:95%;border-radius:14px}
+ #ft-finder.ft-me .ft-results{padding-inline:13px}
+ #familyExplorer .ft-invite{font-size:calc(15px * var(--ft-scale))}
+ #familyExplorer .ft-children [data-ft-reader]{font-size:calc(min(4.6vw,20px) * var(--ft-scale));letter-spacing:-.025em}
+ #familyExplorer .ft-couple [data-ft-reader]{font-size:calc(19px * var(--ft-scale))}
+ .ft-reader{margin:1px auto 3px}
+ .ft-children{gap:5px}
+}
+@media(max-width:370px){
+ .ft-children[data-number="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #familyExplorer .ft-children [data-ft-reader]{font-size:calc(17px * var(--ft-scale))}
+}
 @media(max-width:620px){
  #familyExplorer .ft-pile [data-size="1"] .ft-node{padding:9px 11px}
  #familyExplorer .ft-pile [data-size="1"] .ft-node small{max-width:90px;overflow-wrap:anywhere}
@@ -3103,7 +3145,7 @@ const shelf={
  lamb:['Where Lamb Lane ran','Barbara Ludlow · Greenwich Historical Society','The local historian describes the cottages along the north side of the lane. The road now goes by the name of Bardsley Lane.','https://www.ghsoc.co.uk/2021/04/greenwich-town-centre-walk/','Read the walk'],
  oldHall:['The old Town Hall','Greenwich High Road · 1937','The photograph shows the old Town Hall with its dome, before the council moved into the building with the clock tower.','https://ideal-homes.gre.ac.uk/greenwich/assets/galleries/central-greenwich/greenwich-high-road-1937.html','University of Greenwich'],
  shop12:['Finding number 11','Lewisham Council · retail survey, 2011','The council listed numbers 10 to 12 together under Cactus Pit. The photograph dates from the following year.','https://lewisham.gov.uk/-/media/archive/files/imported/majoranddistrictcentresretailsurvey2011.pdf?sc_lang=en#page=35','Read the survey'],
- family:['The family’s account','David, Pauline and their parents','The family supplied the names of David’s and Pauline’s parents. Their own wedding appears in the Lewisham marriage index for the spring of 1964.']
+ family:['The family’s account','David and Pauline’s family','The family supplied the names of David’s and Pauline’s parents, children and grandchildren. David and Pauline’s wedding appears in the Lewisham marriage index for the spring of 1964.']
 }
 
 
@@ -3426,7 +3468,8 @@ const chapters=[
   captions:['The flats behind the Thames pub are Ballard House, where Violet and Len lived.']},
 
  {id:'letter',name:'David and Pauline',title:'David <i>and Pauline</i>',when:'Lewisham, 1964',draw:'letter',
-  copy:['In the spring of 1964 David and Pauline married in Lewisham.'],
+  copy:['In the spring of 1964 David and Pauline married in Lewisham.',
+  'They had four children, Gary, Simon, Matthew and Nancy. Now they have fourteen grandchildren.'],
   alt:'A pencil beside a card that begins “Dear David and Pauline”.',
   plate:'A letter to David and Pauline',
   note:'The names of David’s and Pauline’s parents came from the family. The wedding appears in the Lewisham marriage index for the spring of 1964.',
@@ -4939,8 +4982,12 @@ function familyGraph({persons,families,links=[],statements={},roles={}}){
    add(a,b,kind);add(b,a,({U:'D',D:'U'})[kind]||kind)
  }
  // Parentage, siblinghood and marriage can have different levels of support.
- for(const {adults,kids=[],uncertain={},union='',siblings='',note=''} of families){
-   pairs(adults,(a,b)=>join(a,b,'P',union,union?note:''))
+ for(const {adults,kids=[],uncertain={},union='',siblings='',note='',partners=false} of families){
+   pairs(adults,(a,b)=>{
+     join(a,b,'P',union,union?note:'')
+     // A couple and their children can be known without a marriage record.
+     if(partners)edge(a,b).partners=edge(b,a).partners=true
+   })
    for(const child of kids)for(const parent of adults){
      const grade=uncertain[child+'/'+parent]||uncertain[parent]||uncertain[child]||''
      join(child,parent,'U',grade,grade?note:'')
@@ -5000,10 +5047,10 @@ function familyGraph({persons,families,links=[],statements={},roles={}}){
  const great=n=>n<3?'great-'.repeat(n):n+'× great-'
  const title=id=>persons[id].label||persons[id].name
  const familiar=id=>persons[id].short||title(id)
- const direct=({type,b})=>({
+ const direct=({type,b,partners})=>({
    U:gender(b,'dad','mum'),D:gender(b,'son','daughter'),S:gender(b,'brother','sister'),
    T:gender(b,'twin brother','twin sister'),H:gender(b,'half-brother','half-sister'),
-   P:gender(b,'husband','wife'),C:'cousin',R:'in the same household'
+   P:partners?'partner':gender(b,'husband','wife'),C:'cousin',R:'in the same household'
  })[type]
  const qualifier=grade=>grade==='likely'?'Likely ':grade==='possible'?'Possible ':''
  const upcase=s=>s.charAt(0).toUpperCase()+s.slice(1)
@@ -5022,14 +5069,14 @@ function familyGraph({persons,families,links=[],statements={},roles={}}){
      const u=s.search(/[SH]/),d=s.length-1-u,n=Math.min(u,d),diff=Math.abs(u-d)
      return (s.includes('H')?'half ':'')+(['','first','second','third','fourth','fifth'][n]||n+'th')+' cousin'+(diff?' '+(diff===1?'once':diff===2?'twice':diff+' times')+' removed':'')
    }
-   if(['SP','PS','HP','PH'].includes(s))return one('brother-in-law','sister-in-law')
+   if(['SP','PS','HP','PH'].includes(s)&&!edges.some(e=>e.partners))return one('brother-in-law','sister-in-law')
    if(s==='PU')return one('father-in-law','mother-in-law')
-   if(s==='DP')return one('son-in-law','daughter-in-law')
+   if(s==='DP')return edges[1].partners?direct(edges[0])+'’s partner':one('son-in-law','daughter-in-law')
    if(s==='UP')return direct(edges[0])+'’s '+direct(edges[1])
    if(s==='PD')return direct(edges[0])+'’s '+direct(edges[1])
    if(s==='PP')return 'linked by marriage'
-   if(/^U+[SH]P$/.test(s))return great(s.length-3)+one('uncle','aunt')+' by marriage'
-   if(/^P[SH]D+$/.test(s))return great(s.length-3)+one('nephew','niece')+' by marriage'
+   if(/^U+[SH]P$/.test(s))return great(s.length-3)+one('uncle','aunt')+(edges.at(-1).partners?'':' by marriage')
+   if(/^P[SH]D+$/.test(s))return great(s.length-3)+one('nephew','niece')+(edges[0].partners?'':' by marriage')
    if(s.startsWith('P'))return direct(edges[0])+'’s '+describe(edges.slice(1))
    if(s.endsWith('P'))return describe(edges.slice(0,-1))+'’s '+direct(edges.at(-1))
    if(s.includes('P'))return 'linked by marriage'
@@ -5057,6 +5104,7 @@ function familyGraph({persons,families,links=[],statements={},roles={}}){
    const path=trace(a,b)
    if(!path)return 'The album doesn’t give a link between these two people.'
    if(statements[a+'/'+b])return statements[a+'/'+b]
+   if(roles[a+'/'+b])return title(b)+' is '+familiar(a)+'’s '+roles[a+'/'+b].toLowerCase()+'.'
    const {edges,grade,code}=path
    if(grade==='household'||code.includes('C')&&code.length>1)return edges.find(e=>e.type==='R'||e.type==='C').note
    const label=describe(edges),pivot=edges.find(e=>e.type==='P')
@@ -5064,21 +5112,32 @@ function familyGraph({persons,families,links=[],statements={},roles={}}){
      const parts=[],middle=edges.indexOf(pivot)
      const left=reverse(edges.slice(0,middle)),right=edges.slice(middle+1)
      if(left.length&&!/link/.test(describe(left)))parts.push(sentence(left))
-     parts.push(familiar(pivot.a)+' and '+familiar(pivot.b)+(pivot.grade?' probably married.':' married.'))
+     parts.push(familiar(pivot.a)+' and '+familiar(pivot.b)+(pivot.partners?' are partners.':pivot.grade?' probably married.':' married.'))
      if(right.length&&!/link/.test(describe(right)))parts.push(sentence(right))
      return parts.join(' ')
    }
    if(label.includes('family link'))return edges.map(e=>sentence([e])).join(' ')
    return sentence(edges)
  }
- return {has,edge,neighbours,trace,role,title,familiar,statement,direct,qualifier,upcase}
+ function personal(a,b){
+   if(a===b)return 'Choose a relative to see how you’re connected.'
+   if(b==='mum'&&edge(a,b)?.type==='U')return 'You’re one of Mum’s four children.'
+   const path=trace(a,b)
+   if(!path)return statement(a,b)
+   const {edges,grade,code}=path
+   if(grade==='household'||code.includes('C')&&code.length>1)return statement(a,b)
+   const rel=roles[a+'/'+b]?.toLowerCase()||describe(edges)
+   if(rel.includes('link')||rel.length>50)return statement(a,b)
+   return title(b)+verb(grade)+'your '+rel+'.'
+ }
+ return {has,edge,neighbours,trace,role,title,familiar,statement,personal,direct,qualifier,upcase}
 }
 
 // One reader for both books. The book supplies its own people, evidence
 // and chapter navigation. No separate requests, storage or account needed.
 function makeFamilyTree(book){
  const {persons,stories,views}=book
- const {has,edge,neighbours,trace,role,title,familiar,statement,direct,qualifier}=familyGraph(book)
+ const {has,edge,neighbours,trace,role,title,familiar,statement,personal,direct,qualifier}=familyGraph(book)
  const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const glyphs={
   search:'M16 16l5 5M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 1 0-15 0',
@@ -5112,6 +5171,7 @@ function makeFamilyTree(book){
    '<div class="ft-shell"><div class="ft-stage" role="region" aria-label="Explore the family" tabindex="-1">'+
    '<div class="ft-tabs" role="group" aria-label="Family branches">'+presets+
    '<button data-ft-choose="branches" aria-label="More branches">More<span> branches</span>'+icon('down')+'</button></div>'+
+   '<div class="ft-reader"><button data-ft-choose="me" aria-haspopup="dialog"></button></div>'+
    '<div class="ft-compare"><div><span>Show relatives of</span><button data-ft-choose="start"></button></div>'+
    '<button data-ft-swap title="Swap the two people" aria-label="Swap the two people">'+icon('swap')+'</button>'+
    '<div><span>Compare with</span><button data-ft-choose="end"></button></div></div>'+
@@ -5122,7 +5182,7 @@ function makeFamilyTree(book){
    '<button data-ft-choose="branches">'+icon('tree')+'All branches</button><button data-ft-list>'+icon('list')+esc(book.listLabel)+'</button></div>'+
    '</div><div class="ft-profile" role="region" aria-label="About this person"><button data-ft-return>'+icon('back')+'Back to the tree</button><div class="ft-info"></div></div></div>'+
    '<div role="status" class="ft-feedback" hidden></div>'+
-   '<dialog id="ft-finder" aria-labelledby="ft-find-title"><div class="ft-find-head"><h3 id="ft-find-title"></h3><button data-ft-cancel aria-label="Close search">'+icon('close')+'</button></div>'+
+   '<dialog id="ft-finder" aria-labelledby="ft-find-title"><div class="ft-find-head"><h3 id="ft-find-title" tabindex="-1"></h3><button data-ft-cancel aria-label="Close search">'+icon('close')+'</button></div>'+
    '<label class="ft-search">'+icon('search')+'<input type="search" aria-label="Search by name" placeholder="First name or surname" autocomplete="off" autocapitalize="words" spellcheck="false"></label>'+
    '<div class="ft-count" aria-live="polite"></div><div class="ft-results"></div></dialog>'
  document.body.append(root)
@@ -5131,6 +5191,10 @@ function makeFamilyTree(book){
  const profile=one('.ft-profile'),info=one('.ft-info'),finder=one('#ft-finder'),input=one('input'),results=one('.ft-results')
  const small=matchMedia('(max-width: 900px)')
  let a,b,v,showPath=false,path,chooser='',returnHash='',returnFocus=null,lastCard=null,messageTimer,frame
+ // “You” is local to the open album. A shared comparison names both
+ // people without making the recipient take the sender's place.
+ let reader=''
+ const answer=()=>reader===a?personal(a,b):statement(a,b)
  const focus=el=>el?.focus({preventScroll:true})
  const defaultPair=views[0].slice(1,3)
  const selected=id=>id===b?' current':id===a?' ft-reference':path?.ids.includes(id)?' on-line':''
@@ -5192,6 +5256,12 @@ function makeFamilyTree(book){
  function followURL(){
    if(!isTreeHash()){close(true);return false}
    const [,x,y,mode]=location.hash.split('/')
+   if(x==='me'&&!y){
+     if(!root.open)open(...defaultPair,true)
+     if(!finder.open||chooser!=='me')choose('me')
+     return true
+   }
+   if(finder.open)finder.close()
    if(root.open&&location.hash===url())return true
    open(x,y,true,mode)
    return true
@@ -5231,7 +5301,7 @@ function makeFamilyTree(book){
  const listLink=(id,label)=>'<button data-ft-pick="'+id+'"><span>'+esc(title(id))+'</span><small>'+esc(label)+'</small>'+icon('next')+'</button>'
  function about(){
    const person=persons[b]
-   const unique=[...new Set((path?.edges||[]).map(e=>e.note).filter(note=>note&&note!==person.bio&&note!==statement(a,b)))]
+   const unique=[...new Set((path?.edges||[]).map(e=>e.note).filter(note=>note&&note!==person.bio&&note!==answer()))]
    const family=neighbours(b)
    const chaptersHere=person.stories.map(slug=>{
      const c=stories[slug]
@@ -5249,6 +5319,7 @@ function makeFamilyTree(book){
    const next=home===-1?diagram.findIndex(d=>d.ids.includes(b)):home
    const quick=views.map(([label,x,y],i)=>i>2&&(x===b||y===b)&&!same(i,a,b)?'<button data-ft-view="'+i+'">'+esc(label)+icon('next')+'</button>':'').join('')
    info.innerHTML='<div class="ft-eyebrow">'+esc(person.hint||book.section)+'</div><h3 tabindex="-1">'+esc(name)+'</h3>'+
+     (reader===a&&a!==b?'<p class="ft-personal">'+esc(answer())+'</p>':'')+
      (person.bio?'<p>'+esc(person.bio)+'</p>':'')+
      (unique.length?'<details class="ft-note"><summary>What we know about this link</summary>'+unique.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'')+
      '<button data-ft-centre="'+next+'">'+icon('focus')+'Start here</button>'+
@@ -5260,14 +5331,16 @@ function makeFamilyTree(book){
    const home=v===0&&(a===defaultPair[0]||a===defaultPair[1])
    const tag=home&&book.homeLabels?.[id]||rel
    const twin=neighbours(id).some(e=>e.type==='T')&&!/twin/i.test(tag)
+   const label=id===a?'Starting point':tag
+   const name=person.node||title(id)
    return '<button data-ft-node="'+id+'" class="ft-node'+selected(id)+'" aria-pressed="'+(b===id)+'" aria-label="'+esc(title(id)+', '+tag)+'">'+
-    '<small>'+esc(id===a?'Starting point':tag)+(twin?' · twin':'')+'</small><strong>'+esc(person.node||title(id))+'</strong></button>'
+    (name===label?'':'<small>'+esc(label)+(twin?' · twin':'')+'</small>')+'<strong>'+esc(name)+'</strong></button>'
  }
  function family(){
    return diagram[v].rows.map(row=>'<div class="ft-level" data-count="'+row.length+'">'+row.map(group=>{
      const union=group.map((id,j)=>{
        const e=j?edge(group[j-1],id):null
-       return (e?'<span class="ft-pair'+(e.grade?' ft-doubt':'')+(path?.edges.includes(e)||path?.edges.includes(edge(id,e.a))?' ft-hot':'')+'" title="'+esc(qualifier(e.grade)+'Marriage')+'">'+icon('rings')+'</span>':'')+card(id)
+       return (e?'<span class="ft-pair'+(e.grade?' ft-doubt':'')+(path?.edges.includes(e)||path?.edges.includes(edge(id,e.a))?' ft-hot':'')+'" title="'+esc(qualifier(e.grade)+(e.partners?'Partners':'Marriage'))+'">'+icon('rings')+'</span>':'')+card(id)
      }).join('')
      return '<div class="ft-group" data-size="'+group.length+'">'+union+'</div>'
    }).join('')+'</div>').join('')
@@ -5280,6 +5353,10 @@ function makeFamilyTree(book){
    }).join('')+'</ol>'
  }
  function render(){
+   const mine=one('[data-ft-choose="me"]')
+   mine.innerHTML=icon('focus')+(reader===a?'Reading as '+esc(familiar(reader))+icon('down'):'Choose your name')
+   mine.setAttribute('aria-label',reader===a?'Reading as '+title(reader)+'. Change your name':'Choose your name')
+   one('.ft-compare>div>span').textContent=a===reader?'Your name':'Show relatives of'
    for(const btn of all('.ft-compare [data-ft-choose]')){
      const first=btn.dataset.ftChoose==='start',id=first?a:b
      btn.innerHTML='<span>'+esc(title(id))+'</span>'+icon('down')
@@ -5288,14 +5365,14 @@ function makeFamilyTree(book){
    one('[data-ft-swap]').disabled=a===b
    for(const btn of all('.ft-tabs [data-ft-view]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.ftView)===v&&!showPath))
    one('.ft-tabs [data-ft-choose]').setAttribute('aria-pressed',String(v>2&&!showPath))
-   one('.ft-sentence').textContent=statement(a,b)
+   one('.ft-sentence').textContent=answer()
    const mode=one('[data-ft-mode]')
    mode.hidden=!path?.edges.length
    mode.innerHTML=showPath?icon('tree')+'Show family':icon('line')+'Trace the line'
    one('[data-ft-about]').innerHTML='About '+esc(familiar(b))+icon('next')
    const context=one('.ft-context')
    context.hidden=showPath||path?.ids.every(id=>diagram[v].ids.includes(id))
-   context.textContent=context.hidden?'':'Showing '+familiar(b)+'’s branch. Trace the line to see both people.'
+   context.textContent=context.hidden?'':reader===a?'Choose anyone on this branch to see how you’re related.':'Showing '+familiar(b)+'’s branch. Trace the line to see both people.'
    chart.innerHTML=showPath?line():family()
    ink.innerHTML=''
    const doubts=path?.grade||(!showPath&&diagram[v].ids.some(id=>neighbours(id).some(e=>e.grade&&diagram[v].ids.includes(e.b))))
@@ -5343,7 +5420,7 @@ function makeFamilyTree(book){
    function point(x,y){return 'M'+x+' '+y}
    function target(node,rail=10){
      const row=rows[node.n]
-     if(row.pile)return {x:rail,d:'V'+node.y+'H'+node.l}
+     if(row.pile)return {x:rail,d:'V'+node.y+'H'+(rail>node.x?node.r:node.l)}
      if(row.cols&&node.el!==node.group.firstElementChild){
        const x=node.r+7
        return {x,d:'V'+node.y+'H'+node.r}
@@ -5376,7 +5453,8 @@ function makeFamilyTree(book){
      const branches=[...new Set(connections.filter(d=>d.upper===upper).map(d=>d.source))].sort((a,b)=>a-b)
      const index=branches.indexOf(c.source),offset=index-(branches.length-1)/2
      const arm=(upper.b+below.t)/2+offset*7
-     const end=target(child,10+index*6)
+     // Separate the two sets of parent lines on a narrow screen.
+     const end=target(child,branches.length===2&&index===1?box.width-10:10+index*6)
      wire(start+'V'+arm+'H'+end.x+end.d,hot,doubt)
    }
    // A sibling path joins the two people directly. It needn't pass through
@@ -5436,6 +5514,25 @@ function makeFamilyTree(book){
  }
  function choose(type){
    chooser=type
+   const me=type==='me'
+   one('[data-ft-cancel]').setAttribute('aria-label',me?'Close name choices':'Close search')
+   finder.classList.toggle('ft-me',me)
+   one('.ft-search').hidden=one('.ft-count').hidden=me
+   if(me){
+     one('#ft-find-title').textContent='Choose your name'
+     const button=id=>'<button data-ft-reader="'+id+'" aria-pressed="'+(id===reader)+'">'+esc(familiar(id))+'</button>'
+     results.innerHTML='<p class="ft-invite">Then tap anyone in the tree to see how you’re related.</p>'+
+       book.readerGroups.map(group=>{
+         const parents=group.length>4?2:0
+         return '<div class="ft-house">'+(parents?'<div class="ft-couple">'+button(group[0])+'<i aria-hidden="true">&amp;</i>'+button(group[1])+'</div>':'')+
+          '<div class="ft-children" data-number="'+(group.length-parents)+'">'+group.slice(parents).map(button).join('')+'</div></div>'
+       }).join('')+
+       '<button data-ft-reader="">'+(reader?'Clear my choice':'Browse without choosing')+'</button>'
+     if(!finder.open)finder.showModal()
+     results.scrollTop=0
+     focus(one('#ft-find-title'))
+     return
+   }
    const branches=type==='branches'
    one('#ft-find-title').textContent=branches?'Family branches':type==='start'?'Start with…':'Find someone'
    input.placeholder=branches?'Branch or name':'First name or surname'
@@ -5447,9 +5544,13 @@ function makeFamilyTree(book){
    else input.focus()
  }
  input.addEventListener('input',find)
+ finder.addEventListener('close',()=>{
+   if(root.open&&location.hash==='#tree/me'&&!finder.open)remember()
+ })
  finder.addEventListener('keydown',e=>{
    if(e.isComposing)return
    if(e.key==='Escape'){e.preventDefault();finder.close();return}
+   if(chooser==='me')return
    if(e.target===input&&e.key==='Enter'){e.preventDefault();results.firstElementChild?.click();return}
    const next=e.key==='ArrowDown',prev=e.key==='ArrowUp'
    if(!next&&!prev)return
@@ -5499,6 +5600,16 @@ function makeFamilyTree(book){
    const d=button.dataset
    if(d.ftCancel!==undefined){finder.close();return}
    if(d.ftChoose){choose(d.ftChoose);return}
+   if(d.ftReader!==undefined){
+     reader=d.ftReader
+     finder.close()
+     closeProfile()
+     if(!reader)select(...defaultPair,0,false,true)
+     else select(reader,b!==reader?b:a!==reader?a:defaultPair.find(id=>id!==reader),undefined,false,true)
+     stage.scrollTop=0
+     focus(one('.ft-compare [data-ft-choose="end"]'))
+     return
+   }
    if(d.ftClose!==undefined){close();return}
    if(d.ftCopy!==undefined){copy();return}
    if(d.ftReturn!==undefined){closeProfile(true);return}
@@ -5521,7 +5632,13 @@ function makeFamilyTree(book){
      const index=Number(d.ftView)
      if(finder.open)finder.close()
      closeProfile()
-     select(views[index][1],views[index][2],index,false,true)
+     const [,start,end]=views[index]
+     if(reader&&a===reader){
+       const target=reader===end?start:end
+       select(reader,target,index,false)
+       if(showPath||v!==index){v=index;showPath=false;render()}
+       remember()
+     }else select(start,end,index,false,true)
      stage.scrollTop=0
      focus(one('.ft-tabs '+(index<3?'[data-ft-view="'+index+'"]':'[data-ft-choose]')))
      return
@@ -5543,7 +5660,22 @@ function makeFamilyTree(book){
      focus(one('.ft-compare [data-ft-choose="start"]'))
    }
  })
- return {open(id){open(...book.opening(id))},followURL}
+ return {
+   chooseReader(){
+     open(...defaultPair)
+     choose('me')
+   },
+   open(id){
+     if(!reader){open(...book.opening(id));return}
+     const who=book.idFor(id)||defaultPair.find(x=>x!==reader)
+     open(reader,who)
+   },
+   relation(id){
+     const who=book.idFor(id)
+     return reader&&has(who)&&who!==reader?personal(reader,who):''
+   },
+   followURL
+ }
 }
 
 // Album-specific names and links. The order here follows the existing
@@ -5578,11 +5710,44 @@ function albumBranches(){
    return [ids[i],{name,label:label[i],short:short[i]||kinNames[i]||name.split(' ')[0],hint,bio,stories,
       female:women.has(i),aliases:aliases[i]||'',index:i}]
  }))
+ // These family-supplied names belong to the tree, not the historical roll
+ // of people in the chapters. Keep the ids in existing shared links intact.
+ const households=[
+   {parents:['gary','jane'],children:['samuel','joseph','rosie-gary','eleanor']},
+   {parents:['simon','jackie'],children:['thomas-simon','hannah','harry-simon']},
+   {parents:['matthew','siobhan'],children:['emily-matthew','lucy','maisie']},
+   {parents:['nancy','daniel'],children:['aaron','george-nancy','bethany','ben']}
+ ]
+ const recent=(name,female,hint,bio,aliases='')=>({name,short:name.split(' ')[0],female,hint,bio,aliases,stories:['letter','portrait','workshop']})
+ Object.assign(persons,{
+   gary:recent('Gary',false,'David and Pauline’s son','Gary and Jane have four children, Samuel, Joseph, Rosie and Eleanor.'),
+   jane:recent('Jane',true,'Gary’s wife','Jane and Gary are Samuel, Joseph, Rosie and Eleanor’s parents.'),
+   simon:recent('Simon',false,'David and Pauline’s son','Simon and Jackie have three children, Thomas, Hannah and Harry.'),
+   jackie:recent('Jackie',true,'Simon’s partner','Jackie and Simon are Thomas, Hannah and Harry’s parents.'),
+   matthew:recent('Matthew',false,'David and Pauline’s son','Matt and Siobhan have three daughters, Emily, Lucy and Maisie.','Matt'),
+   siobhan:recent('Siobhan',true,'Matthew’s partner','Siobhan and Matt are Emily, Lucy and Maisie’s parents.'),
+   nancy:recent('Nancy Baker',true,'David and Pauline’s daughter','Nancy is married to Daniel. Her children are Aaron, George, Bethany and Ben.'),
+   daniel:recent('Daniel',false,'Nancy’s husband','Daniel is married to Nancy, David and Pauline’s daughter.')
+ })
+ const girls=new Set(['rosie-gary','eleanor','hannah','emily-matthew','lucy','maisie','bethany'])
+ for(const {parents:[parent],children} of households){
+   for(const id of children){
+     const name=id[0].toUpperCase()+id.split('-')[0].slice(1)
+     const female=girls.has(id),side=persons[parent].short
+     const hint=side+'’s '+(female?'daughter':'son')
+     const family=parent==='nancy'?'mum':'dad'
+     persons[id]=recent(name,female,hint,'David and Pauline are '+name+'’s grandparents. '+side+' is '+(female?'her':'his')+' '+family+'.',id==='samuel'?'Sam':'')
+   }
+ }
+ const readerGroups=[['david','pauline'],...households.map(h=>[...h.parents,...h.children])]
  const ironNote='John Sidney named his father as John Bell, an ironmonger. The Sidney at home with John and Eliza Ann in 1891 is probably him.'
  const monkNote='A Maud E Cheeseman married William Monk in 1926. The marriage, the birth entries and the voters’ lists point to this family.'
  const leeNote='In 1921 George Pring called the Doris living with him and Agnes his daughter. We think she grew up to marry Victor, but we haven’t seen her birth certificate.'
  const families=[
-   {adults:['david','pauline']},
+   {adults:['david','pauline'],kids:households.map(h=>h.parents[0])},
+   ...households.slice(0,3).map(({parents,children})=>({adults:parents,kids:children,partners:parents[0]!=='gary'})),
+   {adults:['nancy'],kids:['aaron','george-nancy']},
+   {adults:['nancy','daniel'],kids:['bethany','ben']},
    {adults:['victor','doris'],kids:['david']},
    {adults:['george','maud'],kids:['patricia','pauline']},
    {adults:['john-sidney','mary'],kids:bellChildren.map(i=>ids[i])},
@@ -5600,11 +5765,17 @@ function albumBranches(){
    {adults:['violet','len']}
  ]
  const links=[
+   ...['aaron','george-nancy'].flatMap(x=>['bethany','ben'].map(y=>[x,y,'H'])),
    ...['lavinia','emily','arthur'].map(x=>['john-sidney',x,'S','likely',ironNote]),
    ['john-sidney','catherine','S'],
    ['maud','violet','H'],
    ['doris','george-pring','R','household',leeNote],['doris','agnes','R','household',leeNote]
  ]
+ const roles={}
+ for(const child of ['aaron','george-nancy']){
+   roles[child+'/daniel']='Stepdad'
+   roles['daniel/'+child]='Stepson'
+ }
  const statements={
    'david/pauline':'David and Pauline married in Lewisham in the spring of 1964.',
    'pauline/david':'Pauline and David married in Lewisham in the spring of 1964.',
@@ -5636,7 +5807,10 @@ function albumBranches(){
    ['The Prings in Lee','doris','george-pring','george-pring+agnes / victor+doris / david'],
    ['The Cheesemans','maud','charles','james+maud-emily / rosie lena james-frederick thomas charles harry maud+george / patricia pauline'],
    ['The two Mauds','maud','maud-emily','william-cheeseman charles-brown / james+maud-emily / maud+george / pauline'],
-   ['Maud & Violet','maud','violet',monks]
+   ['Maud & Violet','maud','violet',monks],
+   ['David & Pauline’s children','david','gary','david+pauline / '+households.map(h=>h.parents.join('+')).join(' ')],
+   ...households.map(({parents,children})=>[persons[parents[0]].short+'’s family',parents[0],children[0],
+     'david+pauline / '+parents.join('+')+' / '+children.join(' ')])
  ]
  const stories=Object.fromEntries(chapters.map(c=>[c.id,{title:c.name,when:c.when}]))
  const homeLabels={
@@ -5644,7 +5818,8 @@ function albumBranches(){
    'george-senior':'Probably Pauline’s grandad','emily-hassall':'Probably Pauline’s granny',
    george:'Pauline’s dad',maud:'Pauline’s mum',james:'Pauline’s grandad','maud-emily':'Pauline’s granny'
  }
- return {persons,families,links,statements,views,stories,homeLabels,
+ return {persons,families,links,statements,roles,views,stories,homeLabels,readerGroups,
+   idFor:i=>ids[i],
    mark:document.querySelector('.emblem'),section:'David and Pauline',listLabel:'Short profiles',web:'https://bellfamilyhistory.co.uk/',
    opening(i){
      if(i===undefined)return []
@@ -5920,7 +6095,7 @@ function storyPage(c,i){
    c.id==='charles'||c.id==='lamb'?'<div class="visitRow">'+show('siblings','Maud’s brothers and sisters','visit','list')+notes+'</div>':
    c.id==='creditors'?'<div class="visitRow">'+show('pence','8¾d in today’s money','visit','list')+notes+'</div>':
    c.id==='river'?'<div class="visitRow"><button class="visit" data-river aria-haspopup="dialog">'+icon('map',18)+'Follow the river on the old map</button>'+notes+'</div>':
-   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+notes+'</div>':notes
+   c.id==='letter'?'<div class="endLinks"><button class="secondary" data-find-me aria-haspopup="dialog">'+icon('tree')+'Find yourself in the tree</button>'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+(content?'<div class="copy">'+content+'</div>':'')+after+'</div>'+
    '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+(c.id==='call'?greenwichPlan():'')+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
@@ -6263,7 +6438,9 @@ function renderPanel(kind,source){
    title='Family tree'
    const shared=c.id==='cover'||c.id==='letter'
    const selected=shared&&source===undefined?undefined:source??linePerson(c.id)
-   html='<button class="secondary treeExpand" data-expand-tree="'+(selected??'')+'" aria-haspopup="dialog">'+icon('tree')+'Explore the full tree</button>'+
+   const relation=familyExplorer.relation(selected)
+   html=(relation?'<p class="treeAnswer">'+relation+'</p>':'')+
+        '<button class="secondary treeExpand" data-expand-tree="'+(selected??'')+'" aria-haspopup="dialog">'+icon('tree')+(relation?'See how you’re related':'Explore the full tree')+'</button>'+
         (selected===undefined?treeHome():treePanel(selected))
  }else if(kind==='siblings'){
    title='Maud’s brothers and sisters';html=cheesemanPanel()
@@ -6345,6 +6522,7 @@ document.addEventListener('click',e=>{
    for(const row of detail.querySelectorAll('[data-family]'))row.hidden=d.side!=='all'&&row.dataset.family!==d.side&&row.dataset.family!=='both'
    return
  }
+ if(d.findMe!==undefined){familyExplorer.chooseReader();return}
  if(d.expandTree!==undefined||b.id==='tree'){
    const id=chapters[page].id
    const who=d.expandTree!==undefined?(d.expandTree===''?undefined:Number(d.expandTree)):
