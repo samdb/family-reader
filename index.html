@@ -1506,20 +1506,95 @@ function shopWindow(p,x,y,w,h,upper=false){
  p.rect(x-12,y+h,w+24,8,paper,1.62)
  p.l(x-9,y+h+10,x+w+9,y+h+10,3.25,.72)
 }
-function shop(p){
- p.at(84,154,.833,0,p=>shopFront(p))
+function shop(p,mark){
+ p.at(84,154,.833,0,p=>shopFront(p,mark))
 }
-function shopFront(p){
+// The illustrator works up from the pavement. On the finished page the
+// shop signs still have to sit in front of the brickwork drawn afterwards.
+function shopSketch(p,ctx,scale){
+ const cuts=[],sheets=new Map()
+ shop(p,(key,from,to)=>cuts.push({key,from,to,start:p.ops.length}))
+ const ease=t=>clamp(t)**2*(3-2*clamp(t))
+ for(const [i,cut] of cuts.entries()){
+   cut.end=cuts[i+1]?.start??p.ops.length
+   cut.next=cut.start
+   cut.low=p.ops[cut.start-1]?.end||0
+   cut.high=p.ops[cut.end-1].end
+ }
+ // Allocate just the area used by each part of the drawing. A still
+ // cover or a printed page skips the temporary sheets altogether.
+ function sheet(key,x,y,w,h,fade=0){
+   x=Math.floor(x*scale);y=Math.floor(y*scale)
+   const page=canv(Math.ceil(w*scale),Math.ceil(h*scale)),pen=page.getContext('2d')
+   pen.setTransform(scale,0,0,scale,-x,-y)
+   sheets.set(key,{page,pen,x,y,fade,begin:cuts.find(c=>c.key===key)?.from||0})
+ }
+ function prepare(){
+   sheet('sky',0,0,850,160,.045)
+   sheet('paving',0,630,CW,140)
+   sheet('guide',0,420,CW,300)
+   sheet('roof',0,50,CW,95,.055)
+   sheet('walls',0,75,CW,440,.155)
+   sheet('front0',0,420,370,300,.106)
+   sheet('front2',630,420,370,300,.106)
+   sheet('front1',300,420,400,300,.115)
+   sheet('edges',0,80,CW,635,.12)
+   sheet('detail',170,395,650,375)
+   // Borrow the actual outlines of the doors and windows for the first
+   // faint sketch. The coloured pencil follows the same lines.
+   const guide=new Pencil()
+   for(const c of cuts.filter(c=>c.key.startsWith('front')&&c.from<.2)){
+     for(let i=c.start;i<c.end;i++){
+       const o=p.ops[i]
+       if(o.path&&o.w>1.75&&o.col!==white)guide.ops.push(o)
+     }
+   }
+   guide.paint(sheets.get('guide').pen)
+ }
+ function dispose(){
+   for(const {page} of sheets.values())page.width=page.height=1
+   sheets.clear()
+ }
+ let last=0
+ function frame(t){
+   ctx.clearRect(0,0,CW,CH)
+   if(t>=1){p.paint(ctx);return}
+   if(t<last){dispose();for(const c of cuts)c.next=c.start}
+   last=t
+   if(!sheets.size)prepare()
+   for(const c of cuts){
+     if(t<c.from||c.next>=c.end)continue
+     const mass=mix(c.low,c.high,clamp((t-c.from)/(c.to-c.from)))
+     const start=c.next
+     while(c.next<c.end&&p.ops[c.next].end<=mass)c.next++
+     if(c.next>start)p.paint(sheets.get(c.key).pen,start,c.next)
+   }
+   ctx.save()
+   ctx.resetTransform()
+   for(const [key,{page,x,y,begin,fade}] of sheets){
+     const alpha=key==='guide'?.44*(1-ease((t-.06)/.2)):fade?ease((t-begin)/fade):1
+     if(t<begin||!alpha)continue
+     ctx.globalAlpha=alpha
+     ctx.drawImage(page,x,y)
+   }
+   ctx.restore()
+ }
+ return {name:'shop',frame,dispose}
+}
+function shopFront(p,mark=()=>{}){
  // Three adjoining shops under one roofline. Above each fascia there
  // are three pairs of sash windows, as in the photograph of the parade.
+ mark('sky',.76,.9)
  clouds(p,105,-77,.61)
  birds(p,115,-89,.65,3)
+ mark('paving',-.05,.035)
  paving(p,493,645,1025,6)
  p.shade(493,644,489,23,165)
  p.at(500,316,1,.021,p=>p.at(-500,-316,1,0,q=>{
    const left=-43,w=362
    // The chimney stacks rise at the party walls, not in the middle
    // of the shop windows. The roof runs on beyond the page.
+   mark('sky',.76,.86)
    for(const x of [left+w-14,left+2*w-16]){
      q.poly([x-11,-69,x-46,-128,x-12,-133,x+26,-91,x+26,-66],paper,2)
      q.tone([x-11,-69,x-46,-128,x-12,-133,x+26,-91,x+26,-66],brick,.29,3,-1,.48,1.4)
@@ -1532,15 +1607,19 @@ function shopFront(p){
      for(let j=0;j<5;j++)q.l(x-4,-103+9*j,x+26,-103+9*j,1.1,.75,graphite)
      q.rect(x-8,-113,39,7,stone,1.7)
    }
+   mark('roof',.665,.765)
    q.poly([left,-54,left+13,-85,left+3*w-20,-85,left+3*w,-54],paper,1.9)
    q.box(left+8,-84,3*w-16,34,blue,.19,4,-1.28,.39,1.3)
    for(let j=0;j<4;j++)q.l(left+9,-79+7*j,left+3*w-18,-79+7*j,1.4,.83)
    for(let bay=0;bay<3;bay++){
      const x=left+w*bay
+     mark('walls',.26,.405)
      q.rect(x,-53,w,437,paper,1.8)
      q.box(x,-52,w,436,brick,bay===1?.265:.157,7,-1.04,.16,1.35,russet)
      bricks(q,x+2,-50,w-4,432,brick)
      for(let i=0;i<3;i++){
+       const start=.395+(2-i)*.092+[.022,0,.044][bay]
+       mark('walls',start,start+.087)
        const y=[-17,97,234][i],height=[76,101,115][i]
        for(let j=0;j<2;j++){
          const a=x+53+j*162,width=91
@@ -1566,6 +1645,7 @@ function shopFront(p){
        }
      }
    }
+   mark('walls',.72,.81)
    q.rect(left-5,-58,w*3+10,13,paper,1.8)
    q.l(left-4,-54,left+3*w+3,-54,2.4,.96)
    q.l(left,-42,left+3*w,-42,4.4,.85)
@@ -1576,6 +1656,8 @@ function shopFront(p){
      for(let j=0;j<4;j++)q.l(x-7,4+j*107,x+7,4+j*107,2.5,.9)
    }
    for(const [i,sign,tone] of [[0,'L. JONES','#874939'],[2,'L. FRANCIS','#526374'],[1,'J. S. BELL','#364d42']]){
+     const start=[.095,.025,.14][i]
+     mark('front'+i,start,start+(i===1?.22:.16))
      q.at(left+i*w,0,1,0,s=>{
        const centre=i===1,door=i===0?263:16,display=i===0?14:103
        s.rect(0,375,w,259,tone,2.25,graphite,.94,.89)
@@ -1650,6 +1732,7 @@ function shopFront(p){
      })
    }
    // Scalloped blind on the same green shopfront as the film.
+   mark('front1',.25,.355)
    q.at(340,435,1,0,s=>{
      for(let i=0;i<17;i++){
        const l=i*18.65,r=l+18.65
@@ -1663,12 +1746,16 @@ function shopFront(p){
      for(const x of [0,317])s.l(x,91,6+x*1.046,49,2.4,.92)
    })
    // Let the edges of the row soften into the page.
+   mark('edges',.335,.355)
    for(const x of [left,left+2*w])q.rect(x,-46,w,682,paper,0,paper,0,.23)
  }))
+ mark('detail',.705,.82)
  lamp(p,249,668,1.13)
+ mark('detail',.825,.985)
  p.shade(542,682,178,14,125)
  for(const x of [470.6,631.4])p.arc(x,629,52,52,6,.72,white)
  cycle(p,551,629,.522,2.55,soot,true)
+ mark('detail',.88,.975)
  p.shade(754,661,63,10,29)
  p.poly([728,600,784,600,775,655,738,655],paper,1.9)
  p.box(737,610,38,44,wood,.37,4,-.83,.63)
@@ -5890,14 +5977,16 @@ function movingLayer(name,t=0){
 }
 function makeScene(name,canvas,scale){
  const layer=new Pencil(755)
- const draw={gazetteSheet,sixRooms,lambRegister,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,streetCard,calendar,flowers,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
+ const w=CW*scale,h=CH*scale
+ canvas.width=w;canvas.height=h
+ const ctx=canvas.getContext('2d')
+ ctx.setTransform(scale,0,0,scale,0,0)
+ if(name==='shop')return shopSketch(layer,ctx,scale)
+ const draw={gazetteSheet,sixRooms,lambRegister,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,streetCard,calendar,flowers,correction,dialPhone,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
  const extra=moveTime[name]?movingLayer(name):null
- const w=CW*scale,h=CH*scale
- canvas.width=w;canvas.height=h
- const ctx=canvas.getContext('2d'),base=extra?canv(w,h):canvas,bg=base.getContext('2d')
- ctx.setTransform(scale,0,0,scale,0,0)
+ const base=extra?canv(w,h):canvas,bg=base.getContext('2d')
  bg.setTransform(scale,0,0,scale,0,0)
  let done=0
  function frame(fraction,movement=0){
@@ -6200,7 +6289,8 @@ function drawPicture(canvas,animate,repeat=false){
      return
    }
    const q=sketch?clamp(elapsed/sketch):1
-   scene.frame(q===1?1:.22+.78*(q*(1.4-.4*q)),journey?clamp((elapsed-sketch)/journey):0)
+   const progress=name==='shop'||q===1?q:.22+.78*(q*(1.4-.4*q))
+   scene.frame(progress,journey?clamp((elapsed-sketch)/journey):0)
    session.id=requestAnimationFrame(tick)
  }
  tick(start)
