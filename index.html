@@ -617,6 +617,14 @@ figcaption:empty{display:none}
 #detail .birthOrder small{margin:0;font:560 calc(15px * var(--text))/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
 #detail .birthOrder button:hover span{text-decoration:underline}
 #detail .birthOrder+small+h3{margin-top:28px}
+
+.line-echo{z-index:8;pointer-events:none;transition:opacity 105ms ease-out,translate 115ms ease-out}
+.line-echo>button{width:100%;height:100%;min-height:0;max-width:none;margin:0}
+.line-echo .kinStep:before{display:none}
+.kinStep:after,#line button:before{transition:background-color 140ms ease-out,border-color 140ms ease-out,box-shadow 140ms ease-out}
+.kinStep b,#line b{transition:font-weight 140ms ease-out}
+@media(prefers-reduced-motion:reduce){.line-echo{display:none}.kinStep:after,#line button:before,.kinStep b,#line b{transition:none}}
+@media print{.line-echo{display:none}}
 </style>
 </head>
 <body>
@@ -4295,6 +4303,83 @@ function fitTelephone(){
  return pause
 }
 
+// Measure the names, not their slots. Each comparison starts at the current
+// on-screen position, including when a reader changes direction mid-move.
+function refreshLine(host,attribute,animate,render){
+ const selector='button['+attribute+']'
+ const find=()=>Array.from(host.querySelectorAll(selector))
+ const key=button=>button.getAttribute(attribute)
+ const previous=document.activeElement?.getAttribute(attribute)
+ const move=animate&&!host.hidden&&host.childElementCount&&document.visibilityState==='visible'
+ const before=new Map()
+ if(move){
+   for(const button of find()){
+     const rect=button.getBoundingClientRect(),style=getComputedStyle(button)
+     before.set(key(button),{button,rect,color:style.color,opacity:style.opacity})
+   }
+ }
+ host._lineCleanup?.()
+ render()
+ const after=find()
+ if(previous!=null) (after.find(b=>key(b)===previous)||after[0])?.focus({preventScroll:true})
+ if(!move||!before.size)return
+ const exits=[],changes=[]
+ const bounds=host.getBoundingClientRect()
+ for(const button of after){
+   const rect=button.getBoundingClientRect(),old=before.get(key(button))
+   const dx=old?old.rect.left-rect.left+(old.rect.width-rect.width)/2:0
+   const dy=old?old.rect.top-rect.top+(old.rect.height-rect.height)/2:0
+   const label=button.querySelector('small')
+   const rel=old&&old.button.querySelector('small')?.textContent!==label?.textContent
+   changes.push({button,label,old,dx,dy,rel})
+   before.delete(key(button))
+ }
+ // A departing name occupies no space and is never focusable. Its old
+ // position is fixed until it fades. No duplicate person IDs are left behind.
+ for(const {button,rect,opacity} of before.values()){
+   const echo=document.createElement('div')
+   echo.inert=true
+   echo.setAttribute('aria-hidden','true')
+   echo.className='line-echo'
+   button.removeAttribute(attribute)
+   button.removeAttribute('aria-current')
+   button.tabIndex=-1
+   const inset=host.id==='line'
+   Object.assign(echo.style,{position:inset?'absolute':'fixed',left:(rect.left-(inset?bounds.left:0))+'px',top:(rect.top-(inset?bounds.top:0))+'px',width:rect.width+'px',height:rect.height+'px',opacity})
+   echo.append(button)
+   ;(inset?host:document.body).append(echo)
+   exits.push(echo)
+ }
+ for(const {button,label,old,dx,dy,rel} of changes){
+   button.style.transition='none'
+   button.style.translate=dx+'px '+dy+'px'
+   button.style.opacity=old?old.opacity:'0'
+   if(old)button.style.color=old.color
+   if(rel)label.style.opacity='.28'
+ }
+ // Commit the starting positions once, before releasing the new layout.
+ void host.offsetWidth
+ for(const {button,label,old,rel} of changes){
+   button.style.transition='translate 260ms cubic-bezier(.2,0,0,1),color 145ms ease-out,opacity 145ms ease-out '+(old?'0':'65')+'ms'
+   button.style.translate=''
+   button.style.opacity=''
+   button.style.color=''
+   if(rel){label.style.transition='opacity 145ms ease-out';label.style.opacity=''}
+ }
+ for(const echo of exits){echo.style.opacity='0';echo.style.translate='0 -3px'}
+ const cleanup=()=>{
+   clearTimeout(timer)
+   for(const el of exits)el.remove()
+   for(const {button,label,rel} of changes){
+     button.style.transition=''
+     if(rel)label.style.transition=''
+   }
+   delete host._lineCleanup
+ }
+ const timer=setTimeout(cleanup,290)
+ host._lineCleanup=cleanup
+}
+
 // The outside margin always starts with David or Pauline. A dotted line
 // branches off to a sibling or partner. 'new' starts the other family.
 const familyLine=document.getElementById('familyLine')
@@ -4343,6 +4428,7 @@ function followFamily(id,mark){
  let route=kinFor[id]
  const start=familyLine.dataset.chapter!==id
  if(!route){
+   familyLine._lineCleanup?.()
    familyLine.hidden=true
    if(start){
      familyLine.dataset.chapter=id
@@ -4368,13 +4454,16 @@ function followFamily(id,mark){
  if(id==='workshop'&&current.includes(12))route='walter'
  const state=current.join(',')
  if(!start&&familyLine.dataset.focus===state)return
- familyLine.hidden=false
  familyLine.dataset.chapter=id
  familyLine.dataset.focus=state
+ const highlight=()=>{
+   for(const step of familyLine.children){
+     if(current.includes(Number(step.dataset.kin)))step.setAttribute('aria-current','true')
+     else step.removeAttribute('aria-current')
+   }
+ }
  if(familyLine.dataset.route!==route){
-   const previous=document.activeElement?.dataset.kin
-   familyLine.dataset.route=route
-   familyLine.innerHTML=kinRoutes[route].map(([i,label,kind='parent'])=>{
+   const content=kinRoutes[route].map(([i,label,kind='parent'])=>{
      let name=kinNames[i],full=people[i][0]
      if(i===5&&(route==='mauds'||route==='parents')){name='Maud Edith';full=name+' Cheeseman'}
      if(route==='doris')name=i===3?'Doris P.':i===17?'Doris B.':name
@@ -4385,12 +4474,13 @@ function followFamily(id,mark){
      const caption=short?'<span>'+relation+'</span><em>'+short+'</em>':label
      return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+display+'</b><span>'+surname+'</span></button>'
    }).join('')
-   if(previous!==undefined)(familyLine.querySelector('[data-kin="'+previous+'"]')||familyLine.firstElementChild).focus({preventScroll:true})
- }
- for(const step of familyLine.children){
-   if(current.includes(Number(step.dataset.kin)))step.setAttribute('aria-current','true')
-   else step.removeAttribute('aria-current')
- }
+   refreshLine(familyLine,'data-kin',motion&&!reduced.matches,()=>{
+     familyLine.hidden=false
+     familyLine.dataset.route=route
+     familyLine.innerHTML=content
+     highlight()
+   })
+ }else{familyLine.hidden=false;highlight()}
 }
 
 /* The reading room. All navigation stays inside this document. */

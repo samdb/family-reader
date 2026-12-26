@@ -462,6 +462,14 @@ dialog::backdrop{background:#201c16a8}
  .twohomes,.ages{margin:3mm 0;padding:2mm 0 1mm}
  .twohomes b,.ages b{font-size:15pt}
 }
+
+.line-echo{z-index:8;pointer-events:none;transition:opacity 105ms ease-out,translate 115ms ease-out}
+.line-echo>button{width:100%;height:100%;min-height:0;max-width:none;margin:0}
+.line-echo .kinStep:before{display:none}
+.kinStep:after,#line button:before{transition:background-color 140ms ease-out,border-color 140ms ease-out,box-shadow 140ms ease-out}
+.kinStep b,#line b{transition:font-weight 140ms ease-out}
+@media(prefers-reduced-motion:reduce){.line-echo{display:none}.kinStep:after,#line button:before,.kinStep b,#line b{transition:none}}
+@media print{.line-echo{display:none}}
 </style>
 </head>
 <body>
@@ -2935,6 +2943,83 @@ drawings.riveter=p=>{
  p.text(512,706,'Cardiff docks',41,{style:'italic',col:blue})
 }
 
+// Measure the names, not their slots. Each comparison starts at the current
+// on-screen position, including when a reader changes direction mid-move.
+function refreshLine(host,attribute,animate,render){
+ const selector='button['+attribute+']'
+ const find=()=>Array.from(host.querySelectorAll(selector))
+ const key=button=>button.getAttribute(attribute)
+ const previous=document.activeElement?.getAttribute(attribute)
+ const move=animate&&!host.hidden&&host.childElementCount&&document.visibilityState==='visible'
+ const before=new Map()
+ if(move){
+   for(const button of find()){
+     const rect=button.getBoundingClientRect(),style=getComputedStyle(button)
+     before.set(key(button),{button,rect,color:style.color,opacity:style.opacity})
+   }
+ }
+ host._lineCleanup?.()
+ render()
+ const after=find()
+ if(previous!=null) (after.find(b=>key(b)===previous)||after[0])?.focus({preventScroll:true})
+ if(!move||!before.size)return
+ const exits=[],changes=[]
+ const bounds=host.getBoundingClientRect()
+ for(const button of after){
+   const rect=button.getBoundingClientRect(),old=before.get(key(button))
+   const dx=old?old.rect.left-rect.left+(old.rect.width-rect.width)/2:0
+   const dy=old?old.rect.top-rect.top+(old.rect.height-rect.height)/2:0
+   const label=button.querySelector('small')
+   const rel=old&&old.button.querySelector('small')?.textContent!==label?.textContent
+   changes.push({button,label,old,dx,dy,rel})
+   before.delete(key(button))
+ }
+ // A departing name occupies no space and is never focusable. Its old
+ // position is fixed until it fades. No duplicate person IDs are left behind.
+ for(const {button,rect,opacity} of before.values()){
+   const echo=document.createElement('div')
+   echo.inert=true
+   echo.setAttribute('aria-hidden','true')
+   echo.className='line-echo'
+   button.removeAttribute(attribute)
+   button.removeAttribute('aria-current')
+   button.tabIndex=-1
+   const inset=host.id==='line'
+   Object.assign(echo.style,{position:inset?'absolute':'fixed',left:(rect.left-(inset?bounds.left:0))+'px',top:(rect.top-(inset?bounds.top:0))+'px',width:rect.width+'px',height:rect.height+'px',opacity})
+   echo.append(button)
+   ;(inset?host:document.body).append(echo)
+   exits.push(echo)
+ }
+ for(const {button,label,old,dx,dy,rel} of changes){
+   button.style.transition='none'
+   button.style.translate=dx+'px '+dy+'px'
+   button.style.opacity=old?old.opacity:'0'
+   if(old)button.style.color=old.color
+   if(rel)label.style.opacity='.28'
+ }
+ // Commit the starting positions once, before releasing the new layout.
+ void host.offsetWidth
+ for(const {button,label,old,rel} of changes){
+   button.style.transition='translate 260ms cubic-bezier(.2,0,0,1),color 145ms ease-out,opacity 145ms ease-out '+(old?'0':'65')+'ms'
+   button.style.translate=''
+   button.style.opacity=''
+   button.style.color=''
+   if(rel){label.style.transition='opacity 145ms ease-out';label.style.opacity=''}
+ }
+ for(const echo of exits){echo.style.opacity='0';echo.style.translate='0 -3px'}
+ const cleanup=()=>{
+   clearTimeout(timer)
+   for(const el of exits)el.remove()
+   for(const {button,label,rel} of changes){
+     button.style.transition=''
+     if(rel)label.style.transition=''
+   }
+   delete host._lineCleanup
+ }
+ const timer=setTimeout(cleanup,290)
+ host._lineCleanup=cleanup
+}
+
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>Array.from(e.querySelectorAll(s))
 const icons={
  arrow:'M3 12h17m-7-7 7 7-7 7',left:'M21 12H4m7-7-7 7 7 7',down:'M12 3v17m-7-7 7 7 7-7',up:'M12 21V4m-7 7 7-7 7 7',
@@ -3052,10 +3137,17 @@ function update(){
  }
  if(n!==current){
    current=n
-   kin.hidden=n<0
+   if(n<0){kin._lineCleanup?.();kin.hidden=true}
    if(n>=0){
      const k=chapters[n].person
-     if(k!==highlighted){highlighted=k;kin.innerHTML=trail(k)}
+     if(k!==highlighted){
+       highlighted=k
+       refreshLine(kin,'data-person',!motion.matches&&!root.classList.contains('still'),()=>{
+         kin.hidden=false
+         kin.innerHTML=trail(k)
+       })
+     }
+     kin.hidden=false
      kin.dataset.chapter=chapters[n].slug
    }
  }
