@@ -470,6 +470,226 @@ dialog::backdrop{background:#201c16a8}
 .kinStep b,#line b{transition:font-weight 140ms ease-out}
 @media(prefers-reduced-motion:reduce){.line-echo{display:none}.kinStep:after,#line button:before,.kinStep b,#line b{transition:none}}
 @media print{.line-echo{display:none}}
+
+/* Full-page family tree. The main reading page stays at the same place beneath it. */
+#familyExplorer{
+ --ft-red:#923924;--ft-green:#295449;--ft-ink:#292923;--ft-muted:#645a4b;--ft-line:#cdbfa9;
+ --ft-paper:#f8f3e8;--ft-light:#fffaf1;--ft-gap:clamp(12px,2.3vw,38px);
+ --ft-scale:var(--text,1);
+ position:fixed;inset:0;margin:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);border:0;border-radius:0;
+ color:var(--ft-ink);background:var(--ft-paper);overflow:hidden;scrollbar-gutter:auto;
+ font:475 16px/1.38 var(--sans);text-align:left;letter-spacing:0
+}
+html.large #familyExplorer{--ft-scale:1.16}
+#familyExplorer[open],#ft-finder[open]{display:flex;flex-direction:column}
+#familyExplorer [hidden]{display:none!important}
+#familyExplorer :is(h2,h3,h4,p,ol){margin:0;padding:0}
+#familyExplorer button{
+ margin:0;color:inherit;font:560 calc(15px * var(--ft-scale))/1.28 var(--sans);letter-spacing:0;
+ background:transparent;border:0;border-radius:7px;min-width:0;min-height:44px;
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 10px;
+ text-decoration:none;cursor:pointer;overflow-wrap:anywhere;
+ transition:background-color 130ms cubic-bezier(.2,0,0,1),color 130ms cubic-bezier(.2,0,0,1),scale 120ms cubic-bezier(.2,0,0,1)
+}
+#familyExplorer button:disabled{opacity:.4;cursor:default}
+#familyExplorer button:active:not(:disabled){scale:.96}
+#familyExplorer :is(button,summary,input):focus-visible{outline:3px solid #246255;outline-offset:2px}
+#familyExplorer .ft-icon{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+.ft-top,.ft-actions,.ft-tabs,.ft-compare,.ft-tools,.ft-key,.ft-bottom,.ft-key span,.ft-find-head,.ft-search{display:flex;align-items:center}
+.ft-top{flex:none;border-bottom:1px solid var(--ft-line);justify-content:space-between;gap:7px;padding:10px var(--ft-gap)}
+#ft-heading{display:flex;align-items:center;gap:10px;font:560 clamp(29px,2.65vw,40px)/1.1 var(--serif);letter-spacing:-.04em}
+#ft-heading>svg{color:var(--ft-red);width:34px;height:36px}
+#ft-heading span{padding-top:5px}
+#ft-heading em{color:var(--ft-red);font-weight:460}
+.ft-actions{gap:clamp(0px,.8vw,16px)}
+#familyExplorer .ft-actions button{min-width:44px}
+#familyExplorer :is([data-ft-close],[data-ft-cancel],[data-ft-swap]){width:44px;height:44px;flex:none;border:1px solid var(--ft-line);border-radius:50%}
+#familyExplorer [data-ft-close]{margin-left:clamp(2px,.5vw,13px)}
+.ft-shell{flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(305px,25vw,430px);min-height:0}
+.ft-stage,.ft-profile,.ft-results{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9e8d7659 transparent}
+.ft-stage{padding:0 var(--ft-gap) calc(24px + env(safe-area-inset-bottom));text-align:center;background:radial-gradient(ellipse at 35% 43%,#fffdf873,transparent 75%)}
+.ft-tabs{justify-content:center;margin:0 auto 18px;border-bottom:1px solid var(--rule);gap:clamp(4px,1vw,25px);max-width:1380px}
+#familyExplorer .ft-tabs button{border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ft-muted);font-size:calc(14.5px * var(--ft-scale));padding:9px 7px;min-height:52px}
+#familyExplorer .ft-tabs button[aria-pressed=true]{color:var(--ft-red);border-bottom-color:currentColor}
+#familyExplorer .ft-tabs button:last-child{gap:4px}
+#familyExplorer .ft-tabs .ft-icon{width:15px}
+.ft-compare{justify-content:center;gap:clamp(7px,1.3vw,20px);margin:0 auto;max-width:700px}
+.ft-compare>div{flex:1;min-width:0;text-align:left}
+.ft-compare>div>span,.ft-eyebrow,#familyExplorer h4,.ft-count{display:block;font:640 calc(12px * var(--ft-scale))/1.35 var(--sans);text-transform:uppercase;letter-spacing:.085em;color:var(--ft-muted)}
+.ft-compare>div>span{padding:0 3px 4px}
+#familyExplorer .ft-compare [data-ft-choose]{width:100%;justify-content:space-between;background:#fffaf2;border:1px solid var(--ft-line);font:530 calc(22px * var(--ft-scale))/1.08 var(--serif);text-align:left;min-height:49px;padding:9px 13px 6px;color:var(--ft-green)}
+#familyExplorer .ft-compare [data-ft-choose=end]{color:var(--ft-red)}
+#familyExplorer [data-ft-swap]{margin-top:20px}
+#familyExplorer .ft-compare [data-ft-choose] .ft-icon{width:15px}
+.ft-sentence{font:470 calc(clamp(22px,1.91vw,30px) * var(--ft-scale))/1.22 var(--serif);max-width:55ch;margin:20px auto 0;letter-spacing:-.018em;text-wrap:balance;overflow-wrap:anywhere}
+.ft-tools{justify-content:center;gap:8px;flex-wrap:wrap}
+#familyExplorer :is(.ft-tools,.ft-bottom) button,#familyExplorer [data-ft-return]{color:var(--ft-red);font-weight:600}
+#familyExplorer [data-ft-about],#familyExplorer [data-ft-return]{display:none}
+.ft-paper{position:relative;isolation:isolate;margin:0 auto;width:100%;max-width:1370px}
+.ft-ink{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#998a75;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;z-index:-1}
+.ft-ink .ft-on{stroke:var(--ft-red);stroke-width:2.5}
+.ft-ink .ft-dash{stroke-dasharray:4 5}
+.ft-diagram{display:flex;flex-direction:column;align-items:center;gap:clamp(39px,5.7vh,65px);padding:20px 0 8px}
+.ft-level,.ft-group,.ft-pair{display:flex;justify-content:center;align-items:stretch;min-width:0}
+.ft-level{width:100%;gap:clamp(13px,1.4vw,22px)}
+.ft-group{flex:1 1 0;max-width:188px}
+.ft-group[data-size="2"]{flex-grow:2.16;max-width:396px}
+.ft-group[data-size="3"]{flex-grow:3.32;max-width:600px}
+.ft-pair{flex:none;width:24px;align-items:center;color:#887760;position:relative}
+#familyExplorer .ft-pair .ft-icon{width:20px;height:20px;background:var(--ft-paper);border-radius:50%;position:relative}
+.ft-pair.ft-hot{color:var(--ft-red)}
+.ft-pair:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1.4px solid currentColor}
+.ft-pair.ft-hot:before{border-width:2px}
+.ft-pair.ft-doubt:before{border-style:dashed}
+#familyExplorer .ft-node{display:flex;flex:1 1 0;flex-direction:column;gap:5px;padding:12px 6px 10px;min-height:77px;background:#fffbf4;border:1px solid #c2b49e;border-radius:7px;box-shadow:0 2px 1px #84674809}
+.ft-node strong,.ft-node small{display:block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+.ft-node strong{font:535 calc(clamp(17px,1.44vw,22px) * var(--ft-scale))/1.09 var(--serif);letter-spacing:-.012em}
+.ft-node small{font:540 calc(13px * var(--ft-scale))/1.19 var(--sans);color:var(--ft-muted)}
+#familyExplorer .ft-node:is(.on-line,.current){border-color:var(--ft-red);color:var(--ft-red);background:#faeee2}
+#familyExplorer .ft-node.ft-reference{border-color:var(--ft-green);color:var(--ft-green);background:#e3eee4}
+#familyExplorer .ft-node.current{box-shadow:inset 0 0 0 1px var(--ft-red);background:#f7e0d2}
+.ft-node:is(.current,.on-line,.ft-reference) small{color:inherit}
+.ft-level.ft-columns{gap:18px}
+.ft-columns .ft-group{flex:1;flex-direction:column;justify-content:flex-start;max-width:180px}
+#familyExplorer .ft-columns .ft-node{flex:1 0 auto}
+.ft-columns .ft-pair{margin:auto;height:21px}
+.ft-columns .ft-pair:before{transform:rotate(90deg)}
+.ft-pile{flex-direction:column;gap:17px;align-items:center;padding-inline:28px}
+.ft-pile .ft-group{width:100%;max-width:625px;flex:0 0 auto}
+#familyExplorer .ft-pile .ft-node{padding:10px;min-height:56px}
+#familyExplorer .ft-pile [data-size="1"] .ft-node{flex-direction:row-reverse;justify-content:space-between;text-align:left;padding-inline:16px;gap:12px}
+.ft-pile [data-size="1"] .ft-node small{text-align:right}
+#familyExplorer .ft-close .ft-node{padding-inline:3px}
+.ft-close .ft-node strong{font-size:calc(16px * var(--ft-scale))}
+.ft-close .ft-node small{font-size:calc(12px * var(--ft-scale))}
+.ft-close .ft-pair{width:18px}
+#familyExplorer .ft-close .ft-pair svg{width:16px}
+#familyExplorer .ft-trail{list-style:none;width:min(425px,100%);padding:0 8px}
+.ft-trail li+li:before{content:'';display:block;margin:auto;width:0;height:22px;border-left:2px solid var(--ft-red)}
+.ft-trail li.ft-doubt:before{border-left-style:dashed}
+#familyExplorer .ft-trail .ft-node{width:100%;min-height:65px;padding:9px 12px}
+.ft-trail .ft-node strong{font-size:calc(22px * var(--ft-scale))}
+.ft-trail .ft-node small{font-size:calc(14px * var(--ft-scale))}
+.ft-key,.ft-bottom{flex-wrap:wrap;justify-content:center;gap:10px 22px}
+.ft-key{color:var(--ft-muted);font:490 calc(13px * var(--ft-scale))/1.3 var(--sans);margin:17px auto 0}
+.ft-key span{gap:6px}
+.ft-key i{display:block;width:23px;border-top:1.5px solid #998a75}
+.ft-key .ft-dotted{border-top-style:dashed}
+.ft-key .ft-example{border-color:var(--ft-red);border-width:2.5px}
+.ft-bottom{width:fit-content;border-top:1px solid var(--rule);margin:18px auto 0;padding-top:5px}
+#familyExplorer .ft-bottom button{padding:7px 4px}
+
+.ft-profile{padding:clamp(22px,2.3vw,35px) clamp(18px,1.8vw,32px) calc(32px + env(safe-area-inset-bottom));background:#fcf8ef;border-left:1px solid var(--ft-line)}
+.ft-info,.ft-story,.ft-family,.ft-results{overflow-wrap:anywhere}
+.ft-info{max-width:590px;margin:auto}
+#familyExplorer .ft-eyebrow{color:var(--ft-red);text-wrap:balance}
+#familyExplorer .ft-info h3{font:535 calc(clamp(31px,2.52vw,41px) * var(--ft-scale))/1.06 var(--serif);margin:8px 0 11px;letter-spacing:-.025em;text-wrap:balance}
+#familyExplorer .ft-info p{font:425 calc(20px * var(--ft-scale))/1.4 var(--serif);text-wrap:pretty}
+#familyExplorer h4{color:var(--ft-red);margin:27px 0 3px}
+.ft-note summary{cursor:pointer;padding:12px 0;color:var(--ft-green);font-size:calc(15px * var(--ft-scale))}
+#familyExplorer .ft-note p{font-size:calc(18px * var(--ft-scale));margin-bottom:4px}
+#familyExplorer [data-ft-centre]{margin-top:12px;border:1px solid var(--ft-green);color:var(--ft-green);border-radius:24px;padding:6px 16px}
+#familyExplorer .ft-quick button{display:flex;width:100%;justify-content:space-between;color:var(--ft-red);padding-inline:0}
+.ft-story{display:flex;align-items:center;justify-content:space-between;gap:3px;border-bottom:1px solid var(--rule)}
+#familyExplorer [data-ft-story]{justify-content:start;text-align:left;padding:11px 2px;gap:9px;font:520 calc(19px * var(--ft-scale))/1.13 var(--serif)}
+#familyExplorer [data-ft-story] svg{width:17px;color:var(--ft-green)}
+.ft-story small,.ft-family small,.ft-results small{font:470 calc(13.5px * var(--ft-scale))/1.33 var(--sans);color:var(--ft-muted);display:block;margin-top:3px}
+#familyExplorer [data-ft-source]{color:var(--ft-red);font-size:calc(13.5px * var(--ft-scale));flex:none;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+#familyExplorer :is(.ft-family,.ft-results) button{display:grid;grid-template-columns:minmax(0,1fr) 20px;justify-items:start;width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--rule);padding:10px 2px;gap:0 10px;font:535 calc(20px * var(--ft-scale))/1.13 var(--serif)}
+:is(.ft-family,.ft-results) button svg{grid-area:1/2/3/3;color:var(--ft-muted)}
+#ft-finder{inset:0;margin:auto;overflow:hidden;width:min(545px,95vw);height:min(720px,90dvh);max-width:none;max-height:none;border-radius:14px;background:var(--ft-light);color:var(--ft-ink);padding:0;scrollbar-gutter:auto}
+#ft-finder::backdrop{background:#33291f68}
+.ft-find-head{justify-content:space-between;gap:10px;padding:16px 22px 12px}
+#ft-find-title{font:540 31px/1.1 var(--serif);letter-spacing:-.035em}
+.ft-search{margin:0 23px 17px;background:white;border:1px solid #ad9b84;border-radius:8px;padding:0 13px;gap:12px;color:var(--ft-muted)}
+.ft-search:focus-within{outline:2px solid var(--ft-green)}
+#familyExplorer .ft-search input{appearance:none;font:460 calc(18px * var(--ft-scale))/1.2 var(--sans);width:100%;min-width:0;min-height:49px;color:var(--ft-ink);background:transparent;border:0;outline:0;padding:0}
+.ft-count{margin:0 23px 4px}
+.ft-results{margin:0 12px;padding:0 11px 16px}
+#familyExplorer .ft-results button{padding:13px 6px}
+#familyExplorer .ft-results button:focus-visible{outline-offset:-3px}
+.ft-feedback,.ft-link-field{position:absolute;z-index:3;bottom:calc(20px + env(safe-area-inset-bottom));max-width:90vw;left:50%;transform:translateX(-50%);color:#fff9ea;background:#2b463d;font-size:16px;padding:10px 20px;border-radius:12px}
+.ft-link-field{bottom:90px;color:var(--ft-ink);background:white;width:600px}
+@media (hover:hover){
+ #familyExplorer button:not(:disabled):hover{background-color:#7548120c;color:var(--ft-red)}
+ #familyExplorer .ft-node:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--ft-red);background-color:#fcf1df}
+}
+@media(max-width:1070px){
+ #familyExplorer .ft-tabs button:last-child span{display:none}
+ #familyExplorer .ft-tabs button{font-size:calc(14px * var(--ft-scale));padding-inline:4px}
+ .ft-tabs{gap:8px}
+}
+@media(max-width:900px){
+ .ft-shell{display:flex;position:relative}
+ .ft-stage{width:100%}
+ .ft-profile{display:none;position:absolute;inset:0;border:0;padding:0 6vw calc(32px + env(safe-area-inset-bottom))}
+ #familyExplorer.ft-reading .ft-profile{display:block}
+ #familyExplorer [data-ft-return]{display:flex;width:100%;justify-content:start;position:sticky;top:0;background:#fcf8ef;border-radius:0;max-width:590px;margin:0 auto 20px;padding-left:0;border-bottom:1px solid var(--ft-line);z-index:1}
+ #familyExplorer [data-ft-about]{display:inline-flex;color:var(--ft-green)}
+ .ft-sentence{font-size:calc(23px * var(--ft-scale))}
+ #familyExplorer .ft-info h3{font-size:calc(34px * var(--ft-scale))}
+}
+@media(max-width:620px){
+ .ft-top{padding-block:6px}
+ #ft-heading{font-size:28px;gap:6px}
+ #ft-heading>svg{width:26px;height:29px}
+ #familyExplorer .ft-actions span{display:none}
+ .ft-tabs{gap:3px;justify-content:space-between;max-width:450px;margin-bottom:14px}
+ #familyExplorer .ft-tabs button{font-size:calc(13.5px * var(--ft-scale));line-height:1.2;flex:1;max-width:96px}
+ #familyExplorer .ft-tabs button:last-child{flex:0 0 auto;gap:0}
+ #familyExplorer .ft-tabs button:last-child .ft-icon{width:14px}
+ .ft-compare{align-items:stretch;gap:5px}
+ .ft-compare>div{display:flex;flex-direction:column}
+ .ft-compare>div>span{display:flex;align-items:end;min-height:22px;flex:1;padding:0 2px 5px;font-size:calc(12px * var(--ft-scale));text-transform:none;letter-spacing:.01em}
+ #familyExplorer .ft-compare [data-ft-choose]{font-size:calc(18px * var(--ft-scale));gap:3px;padding:8px 7px 6px;line-height:1.13}
+ #familyExplorer [data-ft-swap]{align-self:center}
+ .ft-sentence{margin-top:16px;font-size:calc(21.5px * var(--ft-scale))}
+ #familyExplorer .ft-tools button{font-size:calc(14px * var(--ft-scale));padding:5px;gap:6px}
+ .ft-diagram{gap:38px;padding-top:16px}
+ .ft-compare [data-ft-choose] span{overflow-wrap:break-word}
+ .ft-key,.ft-bottom{gap:6px 15px}
+ .ft-key{font-size:12.5px}
+ .ft-bottom{margin:16px auto}
+ .ft-level:not(.ft-columns,.ft-pile){gap:9px}
+ #familyExplorer .ft-node{padding:10px 5px 8px}
+ #ft-finder{width:100%;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .ft-find-head{padding:9px 16px}
+ .ft-search,.ft-count{margin-inline:15px}
+ .ft-results{margin-inline:3px}
+}
+@media(max-width:355px){
+ #ft-heading{font-size:25px}
+ #ft-heading>svg{width:22px}
+ #familyExplorer .ft-tabs button{font-size:calc(12.5px * var(--ft-scale));padding-inline:1px}
+ #familyExplorer .ft-compare [data-ft-choose]{font-size:calc(16px * var(--ft-scale))}
+ .ft-key,.ft-bottom{column-gap:10px}
+}
+@media(prefers-reduced-motion:reduce){#familyExplorer button{transition:none}#familyExplorer button:active:not(:disabled){scale:1}}
+@media print{#familyExplorer[open]{display:none!important}}
+
+
+.ft-context{font:500 calc(14px * var(--ft-scale))/1.45 var(--sans);color:var(--ft-muted);max-width:52ch;margin:4px auto 7px}
+#familyExplorer .ft-pile [data-size="1"] .ft-node small{flex:0 0 34%;overflow-wrap:normal}
+#familyExplorer .ft-pile [data-size="1"] .ft-node strong{flex:1 1 auto}
+#familyExplorer .ft-node small{hyphens:auto}
+#familyExplorer .ft-node strong{hyphens:manual}
+#familyExplorer .ft-diagram:has(.ft-trail){padding-top:10px}
+#familyExplorer .ft-compare>div{align-self:stretch;display:flex;flex-direction:column}
+#familyExplorer .ft-compare>div>span{flex:none}
+#familyExplorer .ft-compare [data-ft-choose]{flex:1}
+#familyExplorer .ft-top :focus:not(:focus-visible){outline:0}
+.treeExpand{margin:0 0 14px}
+@media(max-width:620px){
+ #familyExplorer .ft-pile [data-size="1"] .ft-node{padding:9px 11px}
+ #familyExplorer .ft-pile [data-size="1"] .ft-node small{max-width:90px;overflow-wrap:anywhere}
+ #familyExplorer .ft-level.ft-columns{gap:14px}
+ #familyExplorer .ft-level.ft-close:not(.ft-pile) .ft-node{padding:9px 3px}
+ #familyExplorer .ft-level.ft-close .ft-pair{width:17px}
+ #familyExplorer .ft-level.ft-close .ft-group[data-size="3"] .ft-node strong{font-size:clamp(14px,4.35vw,17px)}
+ #familyExplorer .ft-level.ft-close.ft-columns[data-count="3"] .ft-node strong{font-size:clamp(14px,4.4vw,17px)}
+}
+
 </style>
 </head>
 <body>
@@ -480,7 +700,7 @@ dialog::backdrop{background:#201c16a8}
     <a href="#home" id="brand" aria-label="Mum’s side, cover"><svg viewBox="0 0 54 58" class="twig" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M9 53Q25 34 40 8M12 50Q26 33 37 15M19 39L17 30M25 31L34 28M28 24L26 13M14 46L27 43"/><path d="M17 34Q4 30 8 14Q21 22 17 34M16 32L10 20M26 21Q18 11 25 3Q32 11 26 21L25 9M29 30Q34 17 49 21Q42 32 29 30L43 23M18 45Q26 34 39 39Q32 48 18 45L34 40M37 14Q38 4 49 3Q48 13 37 14L45 7"/><path d="M34 19L44 14M13 44L8 39"/><g fill="currentColor"><circle cx="46" cy="13" r="2.3"/><circle cx="7" cy="38" r="2.4"/></g></svg><span>Mum’s <i>side</i></span></a>
     <div class="tools">
       <button data-open="contents" aria-haspopup="dialog"><i data-i="list"></i><span>Chapters</span></button>
-      <button data-open="people" aria-haspopup="dialog"><i data-i="tree"></i><span>Family</span></button>
+      <button data-open="tree" aria-haspopup="dialog" aria-label="Family tree"><i data-i="tree"></i><span>Family</span></button>
       <button data-open="atlas" aria-haspopup="dialog"><i data-i="map"></i><span>Places</span></button>
       <button data-open="settings" aria-haspopup="dialog" aria-label="Reading settings" class="aa">Aa</button>
     </div>
@@ -522,8 +742,8 @@ dialog::backdrop{background:#201c16a8}
             <div class="prose"><p>Mum’s dad, John Riches, had stopped in northern Rwanda for ten minutes to say hello to two women he knew.</p><p>They were Simon Guillebaud’s aunt and grandmother. Simon was there too, learning the language. He’d rather like to see Burundi, he said. Any chance of a lift?</p><p>Simon was joking. John gave him three minutes to pack.</p><p>The Land Rover was already full of things John had picked up in Uganda for friends back in Burundi. There was a civil war on in Burundi, and an embargo made ordinary supplies hard to come by. As they drove, John pointed out the places where he’d had narrow escapes on earlier trips.</p><p>It was the first day of a friendship that lasted twenty-four years.</p></div>
 
             <div class="more"><a class="go" href="https://simonguillebaud.com/the-death-of-a-friend-in-burundi/" target="_blank" rel="noopener noreferrer">Simon’s photograph of John <i data-i="out"></i></a></div>
-            <div class="paperRefs"><b>Sources  </b><a class="" href="https://simonguillebaud.com/the-death-of-a-friend-in-burundi/" target="_blank" rel="noopener noreferrer">Simon Guillebaud remembers John <i data-i="out"></i></a> · <a class="" href="https://amategeko.gov.bi/wp-content/uploads/2019/12/BOB_No12-2013.pdf#page=50" target="_blank" rel="noopener noreferrer">Burundi’s official bulletin <i data-i="out"></i></a><p class="reason">Simon told the story in 2021. He put their first meeting twenty-four years earlier, which gives us the approximate date. The drawing is an impression of the journey.</p></div>
-            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">Simon told the story in 2021. He put their first meeting twenty-four years earlier, which gives us the approximate date. The drawing is an impression of the journey.</p><ul><li><b><a class="" href="https://simonguillebaud.com/the-death-of-a-friend-in-burundi/" target="_blank" rel="noopener noreferrer">Simon Guillebaud remembers John <i data-i="out"></i></a></b><p>22 February 2021. Simon tells how they met, describes the accident and includes a photograph of John.</p></li><li><b><a class="" href="https://amategeko.gov.bi/wp-content/uploads/2019/12/BOB_No12-2013.pdf#page=50" target="_blank" rel="noopener noreferrer">Burundi’s official bulletin <i data-i="out"></i></a></b><p>Decree 100/293 of 18 December 2013, article 1, first entry, printed pages 1785–86. It gives John’s birthplace and the names of both his parents.</p></li></ul></details>
+            <div class="paperRefs"><b>Sources  </b><a class="" href="https://simonguillebaud.com/the-death-of-a-friend-in-burundi/" target="_blank" rel="noopener noreferrer">Simon Guillebaud remembers John <i data-i="out"></i></a> · <a class="" href="https://amategeko.gov.bi/wp-content/uploads/2019/12/BOB_No12-2013.pdf#page=50" target="_blank" rel="noopener noreferrer">Burundi’s official bulletin <i data-i="out"></i></a> · John and Gillian’s children<p class="reason">Simon told the story in 2021. He put their first meeting twenty-four years earlier, which gives us the approximate date. The drawing is an impression of the journey.</p></div>
+            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">Simon told the story in 2021. He put their first meeting twenty-four years earlier, which gives us the approximate date. The drawing is an impression of the journey.</p><ul><li><b><a class="" href="https://simonguillebaud.com/the-death-of-a-friend-in-burundi/" target="_blank" rel="noopener noreferrer">Simon Guillebaud remembers John <i data-i="out"></i></a></b><p>22 February 2021. Simon tells how they met, describes the accident and includes a photograph of John.</p></li><li><b><a class="" href="https://amategeko.gov.bi/wp-content/uploads/2019/12/BOB_No12-2013.pdf#page=50" target="_blank" rel="noopener noreferrer">Burundi’s official bulletin <i data-i="out"></i></a></b><p>Decree 100/293 of 18 December 2013, article 1, first entry, printed pages 1785–86. It gives John’s birthplace and the names of both his parents.</p></li><li><b>John and Gillian’s children</b><p>The family gives the birth order and identifies the younger two as twins. Their entries in the Greenwich birth index give the same volume and page. Simon Guillebaud’s tribute mentions John’s six children in Burundi.</p></li></ul></details>
             <nav class="next" aria-label="Chapter 01"><a href="#home" aria-label="Previous, Cover"><i data-i="left"></i></a>
             <a href="#the-ceiling"><span>The hole in the ceiling</span> <i data-i="arrow"></i></a></nav>
           </div>
@@ -588,8 +808,8 @@ dialog::backdrop{background:#201c16a8}
             <div class="prose"><p>John’s dad, Alexander Riches, was eleven when his big brother Frederick signed the census form for their home in Peckham. Frederick was twenty. His name comes first, followed by his two sisters and three brothers in order of age.</p><p>For each child under sixteen, the census asked whether both parents were still alive. Beside all five names someone has written <em>Father Dead</em>.</p><p>Their dad was also called Frederick. He’d worked as a surveyor for a firm that laid asphalt in streets and buildings. His eldest son had gone into the same trade.</p><p>Turn the form over and you’ll find <em>31 Bellwood Rd, Peckham S.E.</em> Sixteen years later, when Alexander married Winifred, he gave the very same house number and street, only he called it Nunhead.</p></div>
 
             <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=31%20Bellwood%20Road%2C%20Nunhead%2C%20London%2C%20UK" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
-            <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0391?pId=5625308" target="_blank" rel="noopener noreferrer">Frederick’s census form <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0392" target="_blank" rel="noopener noreferrer">The address on the back <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_09647_0851_03?pId=52771919" target="_blank" rel="noopener noreferrer">The children in Leyton <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/62126/images/par_452-1-3-12_124?pId=91501738" target="_blank" rel="noopener noreferrer">The wedding at St Peter’s <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/61596/images/tna_r39_0103_0103j_007?pId=6350589" target="_blank" rel="noopener noreferrer">Back at number 31 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/7579/images/ons_d19212az-0747?pId=20456478" target="_blank" rel="noopener noreferrer">A death in Camberwell <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/7579/records/8621767" target="_blank" rel="noopener noreferrer">Alexander’s death registration <i data-i="out"></i></a><p class="reason">Frederick signed as F J Riches. The four eldest children’s ages and birthplaces match the family in Leyton. In 1939 Alexander, Frederick and Lionel were all at number 31 with a widow called Isabella J Riches. We think she was the Isabel in Leyton, their mum.</p></div>
-            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">Frederick signed as F J Riches. The four eldest children’s ages and birthplaces match the family in Leyton. In 1939 Alexander, Frederick and Lionel were all at number 31 with a widow called Isabella J Riches. We think she was the Isabel in Leyton, their mum.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0391?pId=5625308" target="_blank" rel="noopener noreferrer">Frederick’s census form <i data-i="out"></i></a></b><p>1921 census, RG 15/2672, schedule 196. F J Riches, aged twenty years and three months, signed the form. The fourth child listed is A F Riches, aged eleven years and four months, born in Leyton. The form also lists three visitors.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0392" target="_blank" rel="noopener noreferrer">The address on the back <i data-i="out"></i></a></b><p>The back of the same form gives the name Mr Riches and the address 31 Bellwood Rd, Peckham S.E.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_09647_0851_03?pId=52771919" target="_blank" rel="noopener noreferrer">The children in Leyton <i data-i="out"></i></a></b><p>1911 census, RG 14/9647. Frederick Riches signed for 6 Goldsmith Road. He was a surveyor for a firm that laid asphalt. His wife Isabel was 27. Their four children at home were Frederick, Winnifred, Lionel and Alexander.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/62126/images/par_452-1-3-12_124?pId=91501738" target="_blank" rel="noopener noreferrer">The wedding at St Peter’s <i data-i="out"></i></a></b><p>Preston, Sussex, 5 June 1937, page 120, entry 240. Alexander Francis Riches, 27, and Winifred Lilian Nuthall, 31. Their fathers were Frederick Riches, deceased, and Harry Sidney Nuthall.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/61596/images/tna_r39_0103_0103j_007?pId=6350589" target="_blank" rel="noopener noreferrer">Back at number 31 <i data-i="out"></i></a></b><p>1939 Register, RG 101/103J, schedule 102. Bellwood Road is at the top of the page. The four names at number 31 are Isabella J, Frederick, Lionel J and Alexander. Lionel’s occupation reads “Milk rounds man”. Alexander’s birthday on line 32 is 19 February 1910. His job looks like clerk and salesman in provisions. The last word is hard to read.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/7579/images/ons_d19212az-0747?pId=20456478" target="_blank" rel="noopener noreferrer">A death in Camberwell <i data-i="out"></i></a></b><p>A Frederick Riches aged 39 appears in the index for April to June 1921, volume 1d, page 807. The age and district fit Alexander’s father. The index gives no address.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/7579/records/8621767" target="_blank" rel="noopener noreferrer">Alexander’s death registration <i data-i="out"></i></a></b><p>The Bromley entry for Alexander Francis Riches, aged 80, gives the same birthday as the 1939 Register. His death was registered in August 1990, volume 11, page 879.</p><small>Ancestry · A subscription may be needed</small></li></ul></details>
+            <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0391?pId=5625308" target="_blank" rel="noopener noreferrer">Frederick’s census form <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5625309" target="_blank" rel="noopener noreferrer">Alexander’s younger sister <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0392" target="_blank" rel="noopener noreferrer">The address on the back <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_09647_0851_03?pId=52771919" target="_blank" rel="noopener noreferrer">The children in Leyton <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/62126/images/par_452-1-3-12_124?pId=91501738" target="_blank" rel="noopener noreferrer">The wedding at St Peter’s <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/61596/images/tna_r39_0103_0103j_007?pId=6350589" target="_blank" rel="noopener noreferrer">Back at number 31 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/7579/images/ons_d19212az-0747?pId=20456478" target="_blank" rel="noopener noreferrer">A death in Camberwell <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/7579/records/8621767" target="_blank" rel="noopener noreferrer">Alexander’s death registration <i data-i="out"></i></a><p class="reason">Frederick signed as F J Riches. The four eldest children’s ages and birthplaces match the family in Leyton. In 1939 Alexander, Frederick and Lionel were all at number 31 with a widow called Isabella J Riches. We think she was the Isabel in Leyton, their mum.</p></div>
+            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">Frederick signed as F J Riches. The four eldest children’s ages and birthplaces match the family in Leyton. In 1939 Alexander, Frederick and Lionel were all at number 31 with a widow called Isabella J Riches. We think she was the Isabel in Leyton, their mum.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0391?pId=5625308" target="_blank" rel="noopener noreferrer">Frederick’s census form <i data-i="out"></i></a></b><p>1921 census, RG 15/2672, schedule 196. F J Riches, aged twenty years and three months, signed the form. The fourth child listed is A F Riches, aged eleven years and four months, born in Leyton. The form also lists three visitors.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/5625309" target="_blank" rel="noopener noreferrer">Alexander’s younger sister <i data-i="out"></i></a></b><p>1921 census index, RG 15/2672, schedule 196. The entry between Alexander and Gordon gives the initials J M, aged nine years and four months.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/63150/images/2672_0392" target="_blank" rel="noopener noreferrer">The address on the back <i data-i="out"></i></a></b><p>The back of the same form gives the name Mr Riches and the address 31 Bellwood Rd, Peckham S.E.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_09647_0851_03?pId=52771919" target="_blank" rel="noopener noreferrer">The children in Leyton <i data-i="out"></i></a></b><p>1911 census, RG 14/9647. Frederick Riches signed for 6 Goldsmith Road. He was a surveyor for a firm that laid asphalt. His wife Isabel was 27. Their four children at home were Frederick, Winnifred, Lionel and Alexander.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/62126/images/par_452-1-3-12_124?pId=91501738" target="_blank" rel="noopener noreferrer">The wedding at St Peter’s <i data-i="out"></i></a></b><p>Preston, Sussex, 5 June 1937, page 120, entry 240. Alexander Francis Riches, 27, and Winifred Lilian Nuthall, 31. Their fathers were Frederick Riches, deceased, and Harry Sidney Nuthall.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/61596/images/tna_r39_0103_0103j_007?pId=6350589" target="_blank" rel="noopener noreferrer">Back at number 31 <i data-i="out"></i></a></b><p>1939 Register, RG 101/103J, schedule 102. Bellwood Road is at the top of the page. The four names at number 31 are Isabella J, Frederick, Lionel J and Alexander. Lionel’s occupation reads “Milk rounds man”. Alexander’s birthday on line 32 is 19 February 1910. His job looks like clerk and salesman in provisions. The last word is hard to read.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/7579/images/ons_d19212az-0747?pId=20456478" target="_blank" rel="noopener noreferrer">A death in Camberwell <i data-i="out"></i></a></b><p>A Frederick Riches aged 39 appears in the index for April to June 1921, volume 1d, page 807. The age and district fit Alexander’s father. The index gives no address.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/7579/records/8621767" target="_blank" rel="noopener noreferrer">Alexander’s death registration <i data-i="out"></i></a></b><p>The Bromley entry for Alexander Francis Riches, aged 80, gives the same birthday as the 1939 Register. His death was registered in August 1990, volume 11, page 879.</p><small>Ancestry · A subscription may be needed</small></li></ul></details>
             <nav class="next" aria-label="Chapter 04"><a href="#preston-wedding" aria-label="Previous, John’s mum and dad"><i data-i="left"></i></a>
             <a href="#milk-rounds"><span>Two milkmen in the family</span> <i data-i="arrow"></i></a></nav>
           </div>
@@ -3020,6 +3240,780 @@ function refreshLine(host,attribute,animate,render){
  host._lineCleanup=cleanup
 }
 
+// A family belongs to one album. Never infer a connection from a shared
+// name, a street address, or the mere absence of a second parent.
+function familyGraph({persons,families,links=[],statements={},roles={}}){
+ const has=id=>Object.prototype.hasOwnProperty.call(persons,id)
+ const graph=new Map(Object.keys(persons).map(id=>[id,new Map()]))
+ const neighbours=id=>Array.from(graph.get(id).values())
+ const edge=(a,b)=>graph.get(a)?.get(b)
+ const rank={'':0,likely:1,possible:2,household:3}
+ const weakest=edges=>edges.reduce((q,e)=>rank[e.grade]>rank[q]?e.grade:q,'')
+ const pairs=(list,cb)=>list.forEach((a,i)=>list.slice(i+1).forEach(b=>cb(a,b)))
+ function join(a,b,kind,grade='',note=''){
+   if(!has(a)||!has(b)||a===b||!(grade in rank))throw Error('Invalid family link '+a+' / '+b)
+   const add=(a,b,type)=>graph.get(a).set(b,{a,b,type,grade,note})
+   add(a,b,kind);add(b,a,({U:'D',D:'U'})[kind]||kind)
+ }
+ // Parentage, siblinghood and marriage can have different levels of support.
+ for(const {adults,kids=[],uncertain={},union='',siblings='',note=''} of families){
+   pairs(adults,(a,b)=>join(a,b,'P',union,union?note:''))
+   for(const child of kids)for(const parent of adults){
+     const grade=uncertain[child+'/'+parent]||uncertain[parent]||uncertain[child]||''
+     join(child,parent,'U',grade,grade?note:'')
+   }
+   pairs(kids,(a,b)=>join(a,b,'S',siblings,siblings?note:''))
+ }
+ // Only infer half-siblings when two distinct couples are recorded.
+ const familiesWithChildren=families.filter(f=>f.adults.length===2&&f.kids?.length)
+ pairs(familiesWithChildren,(f,g)=>{
+   const common=f.adults.filter(id=>g.adults.includes(id))
+   if(common.length!==1)return
+   for(const a of f.kids)for(const b of g.kids){
+     const edges=[edge(a,common[0]),edge(b,common[0])]
+     join(a,b,'H',weakest(edges),edges.find(e=>e.note)?.note)
+   }
+ })
+ // Named exceptions include twins, independently attested siblings and
+ // households in which the link to this particular person is unresolved.
+ for(const link of links)join(...link)
+ const cache=new Map()
+ function trace(a,b){
+   if(!has(a)||!has(b))return null
+   const key=a+'/'+b
+   if(cache.has(key))return cache.get(key)
+   // Explore one generation at a time. A half-sister's father needn't be
+   // your father. Prefer the named marriage over that shortcut on a tie.
+   // Both directions must use the very same path and confidence grade.
+   if(a>b){trace(b,a);return cache.get(key)||null}
+   const visited=new Set()
+   let frontier=new Map([[a,{ids:[a],edges:[],cost:0}]])
+   while(frontier.size){
+     const winner=frontier.get(b)
+     if(winner){
+       const {ids,edges}=winner,grade=weakest(edges)
+       const save=(x,y,ids,edges)=>cache.set(x+'/'+y,{ids,edges,grade,code:edges.map(e=>e.type).join('')})
+       save(a,b,ids,edges)
+       if(a!==b)save(b,a,ids.slice().reverse(),edges.slice().reverse().map(e=>edge(e.b,e.a)))
+       return cache.get(key)
+     }
+     const next=new Map()
+     for(const last of frontier.keys())visited.add(last)
+     for(const [last,{ids,edges,cost}] of frontier){
+       for(const e of neighbours(last)){
+         if(visited.has(e.b))continue
+         const turn=(edges.at(-1)?.type||'')+e.type
+         const penalty=/D[STH]|[STH]U|[STH]{2}/.test(turn)?100:0
+         const total=cost+penalty+rank[e.grade]
+         if(!next.has(e.b)||total<next.get(e.b).cost)
+           next.set(e.b,{ids:[...ids,e.b],edges:[...edges,e],cost:total})
+       }
+     }
+     frontier=next
+   }
+   return null
+ }
+ const gender=(id,m,f)=>persons[id].female?f:m
+ const great=n=>n<3?'great-'.repeat(n):n+'× great-'
+ const title=id=>persons[id].label||persons[id].name
+ const familiar=id=>persons[id].short||title(id)
+ const direct=({type,b})=>({
+   U:gender(b,'dad','mum'),D:gender(b,'son','daughter'),S:gender(b,'brother','sister'),
+   T:gender(b,'twin brother','twin sister'),H:gender(b,'half-brother','half-sister'),
+   P:gender(b,'husband','wife'),C:'cousin',R:'in the same household'
+ })[type]
+ const qualifier=grade=>grade==='likely'?'Likely ':grade==='possible'?'Possible ':''
+ const upcase=s=>s.charAt(0).toUpperCase()+s.slice(1)
+ function describe(edges){
+   if(!edges.length)return 'starting person'
+   if(edges.length===1)return direct(edges[0])
+   const who=edges.at(-1).b,one=(m,f)=>gender(who,m,f)
+   const s=edges.map(e=>e.type).join('').replaceAll('T','S')
+   if(s.includes('R'))return 'household link'
+   if(s.includes('C'))return 'family link'
+   if(/^U+$/.test(s))return great(s.length-2)+one('grandad','granny')
+   if(/^D+$/.test(s))return great(s.length-2)+one('grandson','granddaughter')
+   if(/^U+[SH]$/.test(s))return great(s.length-2)+one('uncle','aunt')
+   if(/^[SH]D+$/.test(s))return great(s.length-2)+one('nephew','niece')
+   if(/^U+[SH]D+$/.test(s)){
+     const u=s.search(/[SH]/),d=s.length-1-u,n=Math.min(u,d),diff=Math.abs(u-d)
+     return (s.includes('H')?'half ':'')+(['','first','second','third','fourth','fifth'][n]||n+'th')+' cousin'+(diff?' '+(diff===1?'once':diff===2?'twice':diff+' times')+' removed':'')
+   }
+   if(['SP','PS','HP','PH'].includes(s))return one('brother-in-law','sister-in-law')
+   if(s==='PU')return one('father-in-law','mother-in-law')
+   if(s==='DP')return one('son-in-law','daughter-in-law')
+   if(s==='UP')return direct(edges[0])+'’s '+direct(edges[1])
+   if(s==='PD')return direct(edges[0])+'’s '+direct(edges[1])
+   if(s==='PP')return 'linked by marriage'
+   if(/^U+[SH]P$/.test(s))return great(s.length-3)+one('uncle','aunt')+' by marriage'
+   if(/^P[SH]D+$/.test(s))return great(s.length-3)+one('nephew','niece')+' by marriage'
+   if(s.startsWith('P'))return direct(edges[0])+'’s '+describe(edges.slice(1))
+   if(s.endsWith('P'))return describe(edges.slice(0,-1))+'’s '+direct(edges.at(-1))
+   if(s.includes('P'))return 'linked by marriage'
+   return 'family link'
+ }
+ function role(a,b){
+   if(roles[a+'/'+b])return roles[a+'/'+b]
+   const path=trace(a,b)
+   if(!path)return 'No known link'
+   if(path.grade==='household')return 'Household link'
+   const label=describe(path.edges)
+   if(label.includes('family link'))return 'Via '+familiar(path.ids[1])
+   if(label.includes('linked by marriage'))return path.grade?'Possibly by marriage':'By marriage'
+   return upcase(qualifier(path.grade)+label)
+ }
+ const verb=grade=>grade==='possible'?' may be ':grade==='likely'?' is probably ':' is '
+ const reverse=edges=>edges.slice().reverse().map(e=>edge(e.b,e.a))
+ function sentence(edges){
+   const first=edges[0].a,last=edges.at(-1).b,grade=weakest(edges)
+   const label=describe(edges)
+   return title(last)+verb(grade)+familiar(first)+'’s '+label+'.'
+ }
+ function statement(a,b){
+   if(a===b)return 'Choose another person to see how they fit into '+familiar(a)+'’s family.'
+   const path=trace(a,b)
+   if(!path)return 'The album doesn’t give a link between these two people.'
+   if(statements[a+'/'+b])return statements[a+'/'+b]
+   const {edges,grade,code}=path
+   if(grade==='household'||code.includes('C')&&code.length>1)return edges.find(e=>e.type==='R'||e.type==='C').note
+   const label=describe(edges),pivot=edges.find(e=>e.type==='P')
+   if(pivot&&(label.includes('linked by marriage')||label.split('’s').length>2||label.length>42)){
+     const parts=[],middle=edges.indexOf(pivot)
+     const left=reverse(edges.slice(0,middle)),right=edges.slice(middle+1)
+     if(left.length&&!/link/.test(describe(left)))parts.push(sentence(left))
+     parts.push(familiar(pivot.a)+' and '+familiar(pivot.b)+(pivot.grade?' probably married.':' married.'))
+     if(right.length&&!/link/.test(describe(right)))parts.push(sentence(right))
+     return parts.join(' ')
+   }
+   if(label.includes('family link'))return edges.map(e=>sentence([e])).join(' ')
+   return sentence(edges)
+ }
+ return {has,edge,neighbours,trace,role,title,familiar,statement,direct,qualifier,upcase}
+}
+
+// One reader for both books. The book supplies its own people, evidence
+// and chapter navigation. No separate requests, storage or account needed.
+function makeFamilyTree(book){
+ const {persons,stories,views}=book
+ const {has,edge,neighbours,trace,role,title,familiar,statement,direct,qualifier}=familyGraph(book)
+ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ const glyphs={
+  search:'M16 16l5 5M3 10.5a7.5 7.5 0 1 0 15 0 7.5 7.5 0 1 0-15 0',
+  down:'M6 9l6 6 6-6',next:'m9 5 7 7-7 7',close:'M5 5l14 14M5 19 19 5',
+  swap:'M3 8h18l-5-5M21 16H3l5 5',back:'M20 12H4l7-7m-7 7 7 7',
+  link:'M10 13a5 5 0 0 0 7.1 0l3.2-3.2A5 5 0 0 0 13.2 2.7L11.5 4.4M14 11a5 5 0 0 0-7.1 0l-3.2 3.2a5 5 0 0 0 7.1 7.1l1.7-1.7',
+  rings:'M14 12a6 6 0 1 0-12 0 6 6 0 1 0 12 0M10 12a6 6 0 1 0 12 0 6 6 0 1 0-12 0',
+  tree:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
+  line:'M3 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 6h8a3 3 0 1 1 0 6H9a3 3 0 1 0 0 6h8',
+  book:'M12 6c-2-2-6-3-10-2v15c4-1 8 0 10 2 2-2 6-3 10-2V4c-4-1-8 0-10 2v15',
+  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
+  focus:'M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M4 21v-2a8 6 0 1 1 16 0v2',
+  check:'m4 12 5 5L20 6'
+ }
+ const icon=k=>'<svg viewBox="0 0 24 24" class="ft-icon" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'
+ const root=document.createElement('dialog')
+ root.id='familyExplorer'
+ root.setAttribute('aria-labelledby','ft-heading')
+ const diagram=views.map(([,a,b,formula])=>{
+   const rows=formula.split(' / ').map(row=>row.split(' ').map(pair=>pair.split('+')))
+   const ids=rows.flat(2)
+   if(!ids.includes(a)||!ids.includes(b)||ids.some(id=>!has(id)))throw Error('Missing name on a branch')
+   return {rows,ids}
+ })
+ // The first three views are the two sides of a family and their shared home.
+ const presets=views.slice(0,3).map(([name],i)=>'<button data-ft-view="'+i+'">'+esc(name)+'</button>').join('')
+ root.innerHTML='<div class="ft-top"><h2 id="ft-heading">'+book.mark.outerHTML+'<span>Family <em>tree</em></span></h2>'+
+   '<div class="ft-actions"><button data-ft-choose="end" aria-label="Find someone" title="Find someone">'+icon('search')+'<span>Find someone</span></button>'+
+   '<button data-ft-copy aria-label="Copy link to this tree" title="Copy link to this tree">'+icon('link')+'<span>Copy link</span></button>'+
+   '<button data-ft-close aria-label="Back to the album" title="Back to the album">'+icon('close')+'</button></div></div>'+
+   '<div class="ft-shell"><div class="ft-stage" role="region" aria-label="Explore the family" tabindex="-1">'+
+   '<div class="ft-tabs" role="group" aria-label="Family branches">'+presets+
+   '<button data-ft-choose="branches" aria-label="More branches">More<span> branches</span>'+icon('down')+'</button></div>'+
+   '<div class="ft-compare"><div><span>Show relatives of</span><button data-ft-choose="start"></button></div>'+
+   '<button data-ft-swap title="Swap the two people" aria-label="Swap the two people">'+icon('swap')+'</button>'+
+   '<div><span>Compare with</span><button data-ft-choose="end"></button></div></div>'+
+   '<div class="ft-sentence" aria-live="polite" aria-atomic="true"></div>'+
+   '<div class="ft-tools"><button data-ft-mode></button><button data-ft-about></button></div>'+
+   '<div class="ft-context" hidden></div><div class="ft-paper"><svg class="ft-ink" aria-hidden="true"></svg><div class="ft-diagram"></div></div>'+
+   '<div class="ft-key"></div><div class="ft-bottom">'+
+   '<button data-ft-choose="branches">'+icon('tree')+'All branches</button><button data-ft-list>'+icon('list')+esc(book.listLabel)+'</button></div>'+
+   '</div><div class="ft-profile" role="region" aria-label="About this person"><button data-ft-return>'+icon('back')+'Back to the tree</button><div class="ft-info"></div></div></div>'+
+   '<div role="status" class="ft-feedback" hidden></div>'+
+   '<dialog id="ft-finder" aria-labelledby="ft-find-title"><div class="ft-find-head"><h3 id="ft-find-title"></h3><button data-ft-cancel aria-label="Close search">'+icon('close')+'</button></div>'+
+   '<label class="ft-search">'+icon('search')+'<input type="search" aria-label="Search by name" placeholder="First name or surname" autocomplete="off" autocapitalize="words" spellcheck="false"></label>'+
+   '<div class="ft-count" aria-live="polite"></div><div class="ft-results"></div></dialog>'
+ document.body.append(root)
+ const one=sel=>root.querySelector(sel),all=sel=>Array.from(root.querySelectorAll(sel))
+ const stage=one('.ft-stage'),sheet=one('.ft-paper'),chart=one('.ft-diagram'),ink=one('.ft-ink')
+ const profile=one('.ft-profile'),info=one('.ft-info'),finder=one('#ft-finder'),input=one('input'),results=one('.ft-results')
+ const small=matchMedia('(max-width: 900px)')
+ let a,b,v,showPath=false,path,chooser='',returnHash='',returnFocus=null,lastCard=null,messageTimer,frame
+ const focus=el=>el?.focus({preventScroll:true})
+ const defaultPair=views[0].slice(1,3)
+ const selected=id=>id===b?' current':id===a?' ft-reference':path?.ids.includes(id)?' on-line':''
+ const isTreeHash=()=>/^#tree(?:\/|$)/.test(location.hash)
+ const same=(i,x,y)=>views[i][1]===x&&views[i][2]===y
+ function url(){
+   const key=same(0,a,b)&&v===0&&!showPath?'':'/'+a+'/'+b
+   const complete=path?.ids.every(id=>diagram[v].ids.includes(id))
+   const branch=!showPath&&(!complete||v!==preferred(a,b))?'/view-'+v:''
+   return '#tree'+key+(showPath?'/line':branch)
+ }
+ function remember(add=false){
+   // A comparison is one history entry, however many names the reader tries.
+   try{history[add?'pushState':'replaceState']({treeReturn:returnHash},'',url())}catch{}
+ }
+ function closeProfile(restore=false){
+   root.classList.remove('ft-reading')
+   stage.inert=false
+   profile.inert=small.matches
+   if(restore){
+     const back=lastCard?.isConnected&&stage.contains(lastCard)?lastCard:one('[data-ft-about]')
+     if(back?.offsetHeight)back.focus()
+   }
+ }
+ function openProfile(){
+   if(!small.matches)return
+   lastCard=document.activeElement
+   root.classList.add('ft-reading')
+   profile.inert=false
+   stage.inert=true
+   profile.scrollTop=0
+   focus(one('[data-ft-return]'))
+ }
+ function close(keepHash=false){
+   if(!root.open)return
+   if(finder.open)finder.close()
+   closeProfile()
+   root.close()
+   if(!keepHash&&isTreeHash())try{history.replaceState(null,'',returnHash||location.pathname+location.search)}catch{}
+   focus(returnFocus?.isConnected?returnFocus:null)
+ }
+ function open(x,y,historyMode=false,mode=''){
+   if(!has(x)||!has(y))[x,y]=defaultPair
+   if(!root.open){
+     returnHash=isTreeHash()?(history.state?.treeReturn||''):location.hash
+     book.prepare()
+     returnFocus=document.activeElement
+     root.showModal()
+   }
+   closeProfile()
+   const view=/^view-\d+$/.test(mode)?Number(mode.slice(5)):undefined
+   select(x,y,undefined,mode==='line')
+   if(diagram[view]?.ids.includes(y)&&(v!==view||showPath)){
+     v=view;showPath=false;render()
+   }
+   if(!historyMode)remember(!isTreeHash())
+   focus(one('[data-ft-close]'))
+ }
+ function followURL(){
+   if(!isTreeHash()){close(true);return false}
+   const [,x,y,mode]=location.hash.split('/')
+   if(root.open&&location.hash===url())return true
+   open(x,y,true,mode)
+   return true
+ }
+ function preferred(x,y,keep){
+   const fits=i=>i!==undefined&&diagram[i].ids.includes(y)&&(!path||path.ids.every(id=>diagram[i].ids.includes(id)))
+   if(fits(keep))return keep
+   let match=views.findIndex((_,i)=>same(i,x,y)||same(i,y,x))
+   if(match<0)match=diagram.findIndex((_,i)=>fits(i))
+   if(match<0)match=views.findIndex(([,start,end])=>end===y||start===y)
+   return match<0?diagram.findIndex(d=>d.ids.includes(y)):match
+ }
+ function select(x,y,keep,line,write=false){
+   if(!has(x)||!has(y))return
+   const old=v,oldMode=showPath
+   a=x;b=y;path=trace(x,y)
+   v=preferred(x,y,keep)
+   const complete=path&&path.ids.every(id=>diagram[v].ids.includes(id))
+   showPath=!!(path?.edges.length&&(line||!complete))
+   render()
+   if(write)remember()
+   if(old!==v||oldMode!==showPath||keep===undefined)stage.scrollTop=0
+   profile.scrollTop=0
+ }
+ function pick(id,reference=false,viaCard=false){
+   const held=document.activeElement
+   closeProfile()
+   const x=reference?id:a,y=reference?b:id
+   select(x,y,viaCard?v:undefined,false,true)
+   const node=one('[data-ft-node="'+b+'"]')
+   focus(held?.isConnected?held:node||one('[data-ft-mode]'))
+   if(viaCard&&small.matches){
+     if(node)focus(node)
+     openProfile()
+   }
+ }
+ const listLink=(id,label)=>'<button data-ft-pick="'+id+'"><span>'+esc(title(id))+'</span><small>'+esc(label)+'</small>'+icon('next')+'</button>'
+ function about(){
+   const person=persons[b]
+   const unique=[...new Set((path?.edges||[]).map(e=>e.note).filter(note=>note&&note!==person.bio&&note!==statement(a,b)))]
+   const family=neighbours(b)
+   const chaptersHere=person.stories.map(slug=>{
+     const c=stories[slug]
+     return '<div class="ft-story"><button data-ft-story="'+slug+'">'+icon('book')+'<span>'+esc(c.title)+'<small>'+esc(c.when)+'</small></span></button>'+
+       '<button data-ft-source="'+slug+'" aria-label="Sources for '+esc(c.title)+'">Sources</button></div>'
+   }).join('')
+   const related=[['UP','Parents and partners'],['STH','Brothers and sisters'],['D','Children'],['RC','Other connections']].map(([types,heading])=>{
+     const rel=family.filter(e=>types.includes(e.type)).sort((x,y)=>types==='UP'?types.indexOf(x.type)-types.indexOf(y.type):0)
+     if(!rel.length)return ''
+     const headingText=types==='UP'?(rel.some(e=>e.type==='U')?rel.some(e=>e.type==='P')?heading:'Parents':rel.length>1?'Partners':'Partner'):heading
+     return '<h4>'+headingText+'</h4><div class="ft-family">'+rel.map(e=>listLink(e.b,role(b,e.b))).join('')+'</div>'
+   }).join('')
+   const name=title(b).length>person.name.length?title(b):person.name
+   const home=views.findIndex(([,x,y])=>x===b||y===b)
+   const next=home===-1?diagram.findIndex(d=>d.ids.includes(b)):home
+   const quick=views.map(([label,x,y],i)=>i>2&&(x===b||y===b)&&!same(i,a,b)?'<button data-ft-view="'+i+'">'+esc(label)+icon('next')+'</button>':'').join('')
+   info.innerHTML='<div class="ft-eyebrow">'+esc(person.hint||book.section)+'</div><h3 tabindex="-1">'+esc(name)+'</h3>'+
+     (person.bio?'<p>'+esc(person.bio)+'</p>':'')+
+     (unique.length?'<details class="ft-note"><summary>What we know about this link</summary>'+unique.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'')+
+     '<button data-ft-centre="'+next+'">'+icon('focus')+'Start here</button>'+
+     (quick?'<div class="ft-quick">'+quick+'</div>':'')+
+     '<h4>Stories and sources</h4>'+chaptersHere+related
+ }
+ function card(id){
+   const person=persons[id],rel=role(a,id)
+   const home=v===0&&(a===defaultPair[0]||a===defaultPair[1])
+   const tag=home&&book.homeLabels?.[id]||rel
+   const twin=neighbours(id).some(e=>e.type==='T')&&!/twin/i.test(tag)
+   return '<button data-ft-node="'+id+'" class="ft-node'+selected(id)+'" aria-pressed="'+(b===id)+'" aria-label="'+esc(title(id)+', '+tag)+'">'+
+    '<small>'+esc(id===a?'Starting point':tag)+(twin?' · twin':'')+'</small><strong>'+esc(person.node||title(id))+'</strong></button>'
+ }
+ function family(){
+   return diagram[v].rows.map(row=>'<div class="ft-level" data-count="'+row.length+'">'+row.map(group=>{
+     const union=group.map((id,j)=>{
+       const e=j?edge(group[j-1],id):null
+       return (e?'<span class="ft-pair'+(e.grade?' ft-doubt':'')+(path?.edges.includes(e)||path?.edges.includes(edge(id,e.a))?' ft-hot':'')+'" title="'+esc(qualifier(e.grade)+'Marriage')+'">'+icon('rings')+'</span>':'')+card(id)
+     }).join('')
+     return '<div class="ft-group" data-size="'+group.length+'">'+union+'</div>'
+   }).join('')+'</div>').join('')
+ }
+ function line(){
+   return '<ol class="ft-trail">'+path.ids.map((id,i)=>{
+     const e=path.edges[i-1]
+     const label=e?(e.type==='R'?'Household in the census':familiar(e.a)+'’s '+(qualifier(e.grade)+direct(e)).toLowerCase()):'Starting point'
+     return '<li class="'+(e?.grade?'ft-doubt':'')+'"><button class="ft-node'+selected(id)+'" data-ft-node="'+id+'" aria-pressed="'+(id===b)+'"><small>'+esc(label)+'</small><strong>'+esc(title(id))+'</strong></button></li>'
+   }).join('')+'</ol>'
+ }
+ function render(){
+   for(const btn of all('.ft-compare [data-ft-choose]')){
+     const first=btn.dataset.ftChoose==='start',id=first?a:b
+     btn.innerHTML='<span>'+esc(title(id))+'</span>'+icon('down')
+     btn.setAttribute('aria-label',(first?'Show relatives of ':'Compare with ')+title(id))
+   }
+   one('[data-ft-swap]').disabled=a===b
+   for(const btn of all('.ft-tabs [data-ft-view]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.ftView)===v&&!showPath))
+   one('.ft-tabs [data-ft-choose]').setAttribute('aria-pressed',String(v>2&&!showPath))
+   one('.ft-sentence').textContent=statement(a,b)
+   const mode=one('[data-ft-mode]')
+   mode.hidden=!path?.edges.length
+   mode.innerHTML=showPath?icon('tree')+'Show family':icon('line')+'Trace the line'
+   one('[data-ft-about]').innerHTML='About '+esc(familiar(b))+icon('next')
+   const context=one('.ft-context')
+   context.hidden=showPath||path?.ids.every(id=>diagram[v].ids.includes(id))
+   context.textContent=context.hidden?'':'Showing '+familiar(b)+'’s branch. Trace the line to see both people.'
+   chart.innerHTML=showPath?line():family()
+   ink.innerHTML=''
+   const doubts=path?.grade||(!showPath&&diagram[v].ids.some(id=>neighbours(id).some(e=>e.grade&&diagram[v].ids.includes(e.b))))
+   one('.ft-key').innerHTML=(showPath?'':'<span><i></i>Parent and child</span><span>'+icon('rings')+'Couple</span>')+
+     (doubts?'<span><i class="ft-dotted"></i>Link to check</span>':'')+
+     (!showPath&&a!==b?'<span><i class="ft-example"></i>Family line</span>':'')
+   about()
+   layout()
+ }
+
+ // Each generation has a row. Wide sibling groups become a list on a
+ // narrow page. Measure after text wrapping so the ink still meets each box.
+ function layout(){
+   cancelAnimationFrame(frame)
+   if(!root.open||showPath||!sheet.clientWidth)return
+   const levels=all('.ft-level')
+   const large=document.documentElement.classList.contains('large')||parseFloat(getComputedStyle(root).getPropertyValue('--ft-scale'))>1
+   const w=sheet.clientWidth,unit=(small.matches?98:111)*(large?1.22:1)
+   for(const level of levels){
+     const k=level.children.length,n=level.querySelectorAll('.ft-node').length
+     const tight=w<unit*n+(n-k)*19+(k-1)*13
+     level.classList.toggle('ft-pile',tight&&k>=4)
+     level.classList.toggle('ft-columns',tight&&k>1&&k<=3&&n>k&&n>=4)
+     level.classList.toggle('ft-close',w<385&&n>=3)
+   }
+   const box=sheet.getBoundingClientRect()
+   const position=el=>{
+     const r=el.getBoundingClientRect(),l=r.left-box.left,t=r.top-box.top
+     return {l,r:l+r.width,t,b:t+r.height,x:l+r.width/2,y:t+r.height/2}
+   }
+   const rows=levels.map(el=>({...position(el),pile:el.classList.contains('ft-pile'),cols:el.classList.contains('ft-columns')}))
+   const byId={},connections=[],ordinary=[],selectedInk=[]
+   for(const [n,el] of levels.entries()){
+     for(const group of el.children){
+       for(const node of group.querySelectorAll('.ft-node')){
+         const id=node.dataset.ftNode
+         byId[id]={el:node,...position(node),id,n,group}
+       }
+     }
+   }
+   function wire(d,hot=false,doubt=false){
+     const css=(hot?' ft-on':'')+(doubt?' ft-dash':'')
+     ;(hot?selectedInk:ordinary).push('<path class="'+css.trim()+'" d="'+d+'"/>')
+   }
+   function point(x,y){return 'M'+x+' '+y}
+   function target(node,rail=10){
+     const row=rows[node.n]
+     if(row.pile)return {x:rail,d:'V'+node.y+'H'+node.l}
+     if(row.cols&&node.el!==node.group.firstElementChild){
+       const x=node.r+7
+       return {x,d:'V'+node.y+'H'+node.r}
+     }
+     return {x:node.x,d:'V'+node.t}
+   }
+   const shared=(x,y)=>path?.edges.some(e=>(e.a===x&&e.b===y)||(e.b===x&&e.a===y))
+   for(const child of Object.values(byId)){
+     if(!child.n)continue
+     const parents=neighbours(child.id).filter(e=>['U','R'].includes(e.type)&&byId[e.b]?.n===child.n-1)
+     if(!parents.length)continue
+     const first=byId[parents[0].b],upper=rows[first.n],below=rows[child.n]
+     const pair=parents.length>1&&byId[parents[1].b].group===first.group
+     const joint=pair?position(first.el.nextElementSibling?.classList.contains('ft-pair')&&
+       first.el.nextElementSibling.nextElementSibling?.dataset.ftNode===parents[1].b?first.el.nextElementSibling:first.el.previousElementSibling):first
+     let start=point(joint.x,pair?joint.y:first.b)
+     if(upper.pile&&first.group.nextElementSibling){
+       const g=position(first.group)
+       start+='V'+(g.b+8)+'H'+(box.width-10)
+     }else if(upper.cols){
+       if(!pair&&first.el.nextElementSibling)start=point(first.l,first.y)+'H'+(first.l-7)
+       else start=point(joint.x,position(first.group).b)
+     }
+     const line=parents.find(e=>shared(e.a,e.b))
+     const doubt=line?!!line.grade:parents.some(e=>!!e.grade)
+     connections.push({child,start,source:joint.x,upper,below,hot:!!line,doubt})
+   }
+   for(const c of connections){
+     const {start,child,upper,below,hot,doubt}=c
+     const branches=[...new Set(connections.filter(d=>d.upper===upper).map(d=>d.source))].sort((a,b)=>a-b)
+     const index=branches.indexOf(c.source),offset=index-(branches.length-1)/2
+     const arm=(upper.b+below.t)/2+offset*7
+     const end=target(child,10+index*6)
+     wire(start+'V'+arm+'H'+end.x+end.d,hot,doubt)
+   }
+   // A sibling path joins the two people directly. It needn't pass through
+   // an assumed parent, including when one shared parent is uncertain.
+   let siblings=false
+   for(const one of Object.values(byId)){
+     for(const e of neighbours(one.id)){
+       const two=byId[e.b]
+       if(!two||one.id>=two.id||one.n!==two.n||!'STHC'.includes(e.type))continue
+       const hot=shared(one.id,two.id)
+       if(!hot&&(connections.some(c=>c.child===one||c.child===two)))continue
+       const row=rows[one.n],y=row.t-(one.n?13:14)
+       if(row.pile){
+         wire(point(one.l,one.y)+'H10V'+two.y+'H'+two.l,hot,!!e.grade)
+       }else{
+         const left=target(one),right=target(two)
+         wire(point(left.x,y)+left.d+point(left.x,y)+'H'+right.x+right.d,hot,!!e.grade)
+       }
+       siblings=true
+     }
+   }
+   ink.setAttribute('viewBox','0 0 '+box.width+' '+box.height)
+   ink.innerHTML=ordinary.join('')+selectedInk.join('')
+   if(siblings&&!connections.length)one('.ft-key span:first-child').textContent=path?.code==='C'?'Possible cousins':'Brother and sister'
+ }
+ const scheduleLayout=()=>{
+   cancelAnimationFrame(frame)
+   frame=requestAnimationFrame(layout)
+ }
+ new ResizeObserver(scheduleLayout).observe(sheet)
+ document.fonts.ready.then(scheduleLayout)
+ small.addEventListener('change',()=>{closeProfile();scheduleLayout()})
+ const normal=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+ const searchData=Object.entries(persons).map(([id,p])=>({
+   id,t:normal([p.name,p.aliases||'',title(id),familiar(id)].join(' ')),hint:normal(p.hint),label:normal(title(id))
+ })).sort((x,y)=>x.label.localeCompare(y.label,'en-GB'))
+ function find(){
+   const query=normal(input.value),terms=query.split(' ')
+   const branches=chooser==='branches'
+   const data=branches?views.map(([name,x,y],i)=>({
+     id:i,t:normal(name+' '+title(x)+' '+title(y)),label:normal(name)
+   })):searchData
+   // A relative mentioned in a hint should not crowd out a second
+   // person with the same name. Still accept a search such as “John’s mum”.
+   let matched=data.filter(({t})=>terms.every(term=>t.includes(term)))
+   if(!matched.length&&!branches)matched=data.filter(({t,hint})=>terms.every(term=>t.includes(term)||hint.includes(term)))
+   if(query)matched.sort((x,y)=>Number(y.label.startsWith(query))-Number(x.label.startsWith(query))||Number(y.label.includes(query))-Number(x.label.includes(query)))
+   one('.ft-count').textContent=matched.length?matched.length+(branches?matched.length===1?' branch':' branches':matched.length===1?' person':' people'):'No matches. Try another spelling.'
+   results.innerHTML=matched.map(({id})=>{
+     const person=persons[id],branch=views[id]
+     const label=branches?branch[0]:title(id)
+     const detail=branches?title(branch[1])+' & '+title(branch[2]):
+       (label!==person.name&&person.name.length>label.length?person.name+' · ':'')+person.hint
+     return '<button data-ft-'+(branches?'view':'result')+'="'+id+'"><span>'+esc(label)+'</span><small>'+esc(detail)+'</small>'+icon('next')+'</button>'
+   }).join('')
+   results.scrollTop=0
+ }
+ function choose(type){
+   chooser=type
+   const branches=type==='branches'
+   one('#ft-find-title').textContent=branches?'Family branches':type==='start'?'Start with…':'Find someone'
+   input.placeholder=branches?'Branch or name':'First name or surname'
+   input.setAttribute('aria-label',input.placeholder)
+   input.value=''
+   find()
+   if(!finder.open)finder.showModal()
+   if(branches)focus(results.firstElementChild)
+   else input.focus()
+ }
+ input.addEventListener('input',find)
+ finder.addEventListener('keydown',e=>{
+   if(e.isComposing)return
+   if(e.key==='Escape'){e.preventDefault();finder.close();return}
+   if(e.target===input&&e.key==='Enter'){e.preventDefault();results.firstElementChild?.click();return}
+   const next=e.key==='ArrowDown',prev=e.key==='ArrowUp'
+   if(!next&&!prev)return
+   const btn=e.target.closest('button')
+   if(btn?.parentElement!==results&&e.target!==input)return
+   e.preventDefault()
+   const dest=btn?(next?btn.nextElementSibling:btn.previousElementSibling||input):(next?results.firstElementChild:results.lastElementChild)
+   dest?.focus()
+ })
+ function feedback(text){
+   const note=one('.ft-feedback')
+   clearTimeout(messageTimer)
+   note.hidden=false
+   note.textContent=text
+   messageTimer=setTimeout(()=>{note.hidden=true},2500)
+ }
+ async function copy(){
+   // Share the public reading link even in the self-contained offline book.
+   // Never copy the computer's file path or a visiting reader's query string.
+   const link=book.web+url()
+   try{await navigator.clipboard.writeText(link);feedback('Link copied')}
+   catch{
+     const field=document.createElement('input')
+     field.type='text';field.readOnly=true;field.value=link
+     field.className='ft-link-field';field.setAttribute('aria-label','Link to this tree')
+     one('.ft-link-field')?.remove()
+     root.append(field);field.select()
+     field.onblur=()=>field.remove()
+     feedback('Copy the selected address')
+   }
+ }
+ root.addEventListener('cancel',e=>{
+   if(e.target!==root)return
+   e.preventDefault()
+   if(root.classList.contains('ft-reading'))closeProfile(true)
+   else close()
+ })
+ root.addEventListener('click',e=>{
+   e.stopPropagation()
+   if(e.target===finder){
+     const r=finder.getBoundingClientRect()
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)finder.close()
+     return
+   }
+   const button=e.target.closest('button')
+   if(!button||button.disabled)return
+   const d=button.dataset
+   if(d.ftCancel!==undefined){finder.close();return}
+   if(d.ftChoose){choose(d.ftChoose);return}
+   if(d.ftClose!==undefined){close();return}
+   if(d.ftCopy!==undefined){copy();return}
+   if(d.ftReturn!==undefined){closeProfile(true);return}
+   if(d.ftAbout!==undefined){openProfile();return}
+   if(d.ftStory||d.ftSource){
+     close(true)
+     if(d.ftStory)book.story(d.ftStory)
+     else book.sources(d.ftSource)
+     return
+   }
+   if(d.ftList!==undefined){const id=v===0&&same(0,a,b)?undefined:b;close();book.list(id);return}
+   if(d.ftNode||d.ftPick){pick(d.ftNode||d.ftPick,false,!!d.ftNode);return}
+   if(d.ftResult){
+     finder.close()
+     pick(d.ftResult,chooser==='start')
+     if(small.matches&&chooser==='end')openProfile()
+     return
+   }
+   if(d.ftView!==undefined){
+     const index=Number(d.ftView)
+     if(finder.open)finder.close()
+     closeProfile()
+     select(views[index][1],views[index][2],index,false,true)
+     stage.scrollTop=0
+     focus(one('.ft-tabs '+(index<3?'[data-ft-view="'+index+'"]':'[data-ft-choose]')))
+     return
+   }
+   if(d.ftSwap!==undefined){select(b,a,v,showPath,true);return}
+   if(d.ftMode!==undefined){
+     showPath=!showPath
+     render();remember()
+     stage.scrollTop=0
+     return
+   }
+   if(d.ftCentre!==undefined){
+     const index=Number(d.ftCentre),family=diagram[index].ids
+     const candidate=neighbours(b).find(e=>family.includes(e.b)&&!e.grade)||neighbours(b).find(e=>family.includes(e.b))
+     const who=b
+     closeProfile()
+     select(who,candidate?.b||who,index,false,true)
+     stage.scrollTop=0
+     focus(one('.ft-compare [data-ft-choose="start"]'))
+   }
+ })
+ return {open(id){open(...book.opening(id))},followURL}
+}
+
+// Public profiles and chapter references for this album only.
+function maternalBranches(){
+ const women=new Set('mum gillian winnie auntWin isabella ada alice lilian helena hannah victoria connie lil ford fisher elizabeth jane matilda mrsbarnard padwick audrey maryG'.split(' '))
+ const labels={steve:'Uncle Steve',connie:'Connie Barnard',auntWin:'Winnifred Riches',winnie:'Winifred Nuthall',
+   frederick:'Frederick Riches (father)',padwick:'Catherine Barnard',mrsbarnard:'Catherine, William’s wife'}
+ const extraNames={winnie:'winifer winnifer winifred lilian',auntWin:'winifer winnifer',isabella:'isabel',elizabeth:'lansdowne',steve:'uncle steve',walter:'john',lil:'lillian',jane:'jane lansdown',mrsbarnard:'catherina barnett barnard'}
+ const familyStory=['three-minutes','two-dates']
+ const childrenNote='Mum was the eldest of John and Gillian’s four children. Her brother came next, then twins, a girl and a boy. John later had six more children in Burundi.'
+ const twinNote='John and Gillian’s two youngest children were twins. Their births appear on the same page of the Greenwich birth index.'
+ const cousinNote='Stanley may have been Ada’s cousin. We still need a record naming his parents to put him on this branch with confidence.'
+ const bios={
+   harry:'John’s grandad Harry, also known as Sidney, was eighteen when he won a table lamp and a butter dish at the Harleston cycle races.',
+   alice:'Alice and Henry Nuthall raised their family in Harleston. Their son Harry was John’s grandad.',
+   lilian:'Lilian ran St John’s School in Harleston. Her niece Winifred, John’s mum, came back to the town to work there.',
+   helena:'John’s great-aunt Helena was seven when she fell out of a train near Carlton Colville. She and her dad carried on with the journey.',
+   edwin:'Edwin twice rescued children from the pond on Harleston Common. Years later he was on the music hall stage under the name Osaka.',
+   nevil:'In 1861 Nevil farmed 110 acres outside Great Yarmouth. Ten years later he was running a dairy with help from his son George.',
+   hannah:'Hannah and Nevil were the parents of Henry Chapman Nuthall. Her maiden name helped us work out who the other Henry was at the dairy.',
+   victor:'Victor was one of Harry’s younger brothers. In the family photograph he’s sitting between his parents.',
+   will:'William was one of Harry’s younger brothers. He’s the boy on the rug in the family photograph.',
+   thomas:'Thomas collected excise duties. He and his wife Janet Hopkins moved from place to place with his work.',
+   bartlett:'William worked as a waterman for the South Metropolitan Gas Company. The Grand Surrey Canal went right up to the gasworks.',
+   polisher:'William was a French polisher. When he filled in the 1911 census, all six people in the house had different jobs.',
+   matilda:'Matilda made fancy boxes. Her younger sister Elizabeth made wigs for the theatre.',
+   joseph:'Joseph worked a lift on the railway. His sister Elizabeth, Gillian’s granny, made wigs for the theatre.',
+   alfred:'Alfred worked for a firm of metal merchants. In 1911 he was still living with his parents and three of his brothers and sisters.',
+   mum:childrenNote,john:'John was Mum’s dad. In Burundi he kept a hospital’s X-ray machine working and put up sound systems for schools and churches.',
+   gillian:'Gillian is Mum’s mum. Her parents were Douglas Bartlett and Connie Barnard. When Connie married again, Arwyn Gilvear became Gillian’s stepdad.',
+   frederick:'Alexander’s father Frederick surveyed roads for a firm that laid asphalt. His eldest son was also called Frederick and went into the same trade.',
+   isabella:evidenceByChild.alex,stanley:cousinNote,logan:evidenceByChild.ada,victoria:evidenceByChild.ada,
+   wallace:'Gillian’s uncle Wallace was baptised Edgar Wallace. At sixteen he had a paper round in Downham.',
+   ford:evidenceByChild.leonard,hyson:evidenceByChild.lil,fisher:evidenceByChild.lil,
+   padwick:'Catherine and her brother Walter both named the same father when they married. He was William Barnard, a decorator.',
+   jane:evidenceByChild.elizabeth,decorator:evidenceByChild.walter,mrsbarnard:evidenceByChild.walter
+ }
+ const persons=Object.fromEntries(Object.entries(people).map(([id,[name,parent,kin,first]])=>{
+   const stories=id==='mum'?familyStory:chapters.filter(c=>c.person===id||c.also.includes(id)).map(c=>c.slug)
+   const hint=parent?people[parent][3]+'’s '+kin.toLowerCase():'John and Gillian’s daughter'
+   return [id,{name,label:labels[id],short:({frederick:'Frederick senior',mrsbarnard:'Catherine senior',padwick:'Catherine junior'})[id]||first,
+     hint,female:women.has(id),aliases:[aliases[id],extraNames[id]].filter(Boolean).join(' '),bio:bios[id]||evidenceByChild[id]||'',stories}]
+ }))
+ // Put the four children in family order. Use roles for the living siblings.
+ const anonymous=(name,short,hint,female,bio)=>({name,short,hint,female,bio,stories:familyStory})
+ Object.assign(persons,{
+   olderSon:anonymous('John and Gillian’s elder son','Their elder son','Mum’s younger brother',false,childrenNote),
+   twinGirl:anonymous('Mum’s sister','Mum’s sister','Mum’s sister · one of the twins',true,twinNote),
+   twinBoy:anonymous('John and Gillian’s younger son','Their younger son','Mum’s brother · one of the twins',false,twinNote),
+   fredJr:{name:'Frederick J Riches',short:'Frederick junior',hint:'Alexander’s eldest brother',female:false,stories:['bellwood-road'],
+     bio:'Frederick was twenty when he signed the 1921 census form for his two sisters, his three brothers and himself. Their dad, also Frederick, had died.'},
+   jm:{name:'J M Riches',short:'J M',hint:'Alexander’s younger sister',female:true,stories:['bellwood-road'],
+     bio:'In 1921 Alexander’s younger sister was nine. The census index gives her initials as J M. We don’t yet know her full name.'},
+   gordonWife:{name:'Doris Alice Sarah Norton',short:'Doris Alice Sarah Norton',hint:'Gordon’s wife',female:true,stories:['milk-rounds'],
+     bio:'Gordon married a clerk called Doris Alice Sarah Norton in Denmark Hill in July 1939. By September the couple were living in Somerton Road, Camberwell.'},
+   olderGirl:{name:'Violet Alice Barnard',short:'Violet Alice',hint:'Connie’s older sister',female:true,stories:['peabody'],
+     bio:'Three months before Connie was born, her sister Violet Alice was nearly nine. The Barnards were living at 4 M, Peabody Square.'},
+   jessie:{name:'Jessie Barnard',short:'Jessie',hint:'Connie’s older sister',female:true,aliases:'Jessey Emily',stories:['peabody'],
+     bio:'Jessie was nearly seven when her little brother Steve appeared on his first census form. The index gives her name as Jessey Emily.'}
+ })
+ persons.olderSon.node='Elder son'
+ persons.twinGirl.node='Younger daughter'
+ persons.twinBoy.node='Younger son'
+ const families=[
+   {adults:['gordon','gordonWife']},
+   {adults:['john','gillian'],kids:['mum','olderSon','twinGirl','twinBoy']},
+   {adults:['alex','winnie'],kids:['john']},
+   {adults:['frederick','isabella'],kids:['fredJr','auntWin','lionel','alex','jm','gordon'],uncertain:{isabella:'likely','jm':'likely'},note:evidenceByChild.alex},
+   {adults:['harry','ada'],kids:['winnie']},
+   {adults:['henry','alice'],kids:['harry','lilian','helena','edwin','victor','will']},
+   {adults:['nevil','hannah'],kids:['henry']},
+   {adults:['logan','victoria'],kids:['ada'],uncertain:{ada:'likely'},note:evidenceByChild.ada},
+   {adults:['thomas'],kids:['logan']},
+   {adults:['douglas','connie'],kids:['gillian']},
+   {adults:['connie','arwyn']},
+   {adults:['cecil','audrey'],kids:['arwyn']},
+   {adults:['robertG','maryG'],kids:['cecil'],uncertain:{maryG:'likely'},note:evidenceByChild.maryG},
+   {adults:['leonard','lil'],kids:['douglas','wallace'],uncertain:{douglas:'likely'},note:evidenceByChild.douglas},
+   {adults:['bartlett','ford'],kids:['leonard'],uncertain:{ford:'likely'},note:evidenceByChild.leonard},
+   {adults:['hyson','fisher'],kids:['lil'],uncertain:{lil:'likely'},note:evidenceByChild.lil},
+   {adults:['walter','elizabeth'],kids:['olderGirl','jessie','steve','connie'],uncertain:{connie:'likely'},note:evidenceByChild.connie},
+   {adults:['decorator','mrsbarnard'],kids:['padwick','walter'],uncertain:{mrsbarnard:'likely'},union:'likely',note:evidenceByChild.walter},
+   {adults:['polisher','jane'],kids:['matilda','joseph','alfred','elizabeth'],uncertain:{jane:'likely'},note:evidenceByChild.elizabeth}
+ ]
+ const links=[['twinGirl','twinBoy','T'],['ada','stanley','C','possible',cousinNote]]
+ const statements={
+   'mum/john':'John and Gillian are Mum’s parents. Mum is the eldest of their four children.',
+   'john/gillian':'John and Gillian had four children. The youngest two are twins.',
+   'gillian/john':'Gillian and John had four children. Mum is the eldest.',
+   'mum/olderSon':'The elder of Mum’s two brothers was the second of John and Gillian’s four children.',
+   'mum/twinGirl':'Mum’s younger sister is a twin. Her twin brother is John and Gillian’s younger son.',
+   'mum/twinBoy':'The younger of Mum’s two brothers is her sister’s twin.',
+   'twinGirl/twinBoy':'Mum’s sister and the younger of her two brothers are twins.',
+   'twinBoy/twinGirl':'The younger of Mum’s brothers and her sister are twins.',
+   'auntWin/winnie':'Winnifred Riches was Alexander’s sister. Winifred Nuthall was his wife. The two women were sisters-in-law.',
+   'winnie/auntWin':'Winifred Nuthall was John’s mum. Winnifred Riches, with two n’s, was his dad’s sister.',
+   'john/auntWin':'Winnifred Riches was John’s aunt. She was the older sister of his dad, Alexander.',
+   'john/winnie':'Winifred Nuthall was John’s mum. She married Alexander Riches in 1937.',
+   'john/lionel':'Lionel was John’s uncle. He was a year older than John’s dad, Alexander.',
+   'john/gordon':'Gordon was John’s uncle and the youngest brother of John’s dad, Alexander.',
+   'lionel/gordon':'Gordon was Lionel’s younger brother. Both men delivered milk in south London.',
+   'gordon/lionel':'Lionel was Gordon’s older brother. Both were milkmen in 1939.',
+   'gillian/arwyn':'Arwyn was Gillian’s stepdad. He married her mum, Connie, in 1963.',
+   'arwyn/gillian':'Gillian was Arwyn’s stepdaughter. He married her mum, Connie, in 1963.',
+   'connie/arwyn':'Arwyn Gilvear was Connie’s second husband. Her first husband was Douglas Bartlett.',
+   'douglas/arwyn':'Douglas was Connie’s first husband. Arwyn was her second.',
+   'arwyn/douglas':'Arwyn married Connie in 1963. Her first husband was Douglas Bartlett.',
+   'gillian/steve':'Uncle Steve was the older brother of Gillian’s mum, Connie. His full name was Walter Stephen Barnard.'
+ }
+ const rich='frederick+isabella / fredJr auntWin lionel alex+winnie jm gordon / john / mum'
+ const main='alex+winnie douglas+connie / john+gillian / mum olderSon twinGirl twinBoy'
+ const step='robertG+maryG / cecil+audrey / douglas+connie+arwyn / gillian'
+ const views=[
+   ['Mum & her siblings','mum','john',main],
+   ['John’s family','john','alex',rich],
+   ['Gillian’s family','gillian','connie','leonard+lil walter+elizabeth / douglas+connie+arwyn / gillian / mum'],
+   ['The two Winifreds','auntWin','winnie',rich],
+   ['The milkmen','lionel','gordon',rich],
+   ['Gordon’s wedding','gordon','gordonWife','frederick+isabella / lionel alex+winnie gordon+gordonWife / john'],
+   ['The twins','twinGirl','twinBoy',main],
+   ['The Nuthalls','john','winnie','nevil+hannah / henry+alice / harry+ada / winnie+alex / john'],
+   ['The family in Harleston','harry','helena','henry+alice / harry+ada lilian helena edwin victor will / winnie'],
+   ['The Colls family','ada','logan','thomas / logan+victoria / harry+ada / winnie / john'],
+   ['A possible cousin','ada','stanley','ada stanley'],
+   ['The Bartlett family','douglas','wallace','bartlett+ford hyson+fisher / leonard+lil / douglas+connie wallace / gillian'],
+   ['Uncle Steve','gillian','steve','walter+elizabeth / olderGirl jessie steve connie+douglas / gillian'],
+   ['Two Catherines','walter','padwick','decorator+mrsbarnard / padwick walter+elizabeth / connie / gillian'],
+   ['The Lansdowns','elizabeth','matilda','polisher+jane / matilda joseph alfred elizabeth+walter / connie / gillian'],
+   ['The Gilvears','gillian','arwyn',step]
+ ]
+ const stories=Object.fromEntries(chapters.map(c=>[c.slug,{title:c.title,when:c.when}]))
+ const roles={'gillian/arwyn':'Stepdad','arwyn/gillian':'Stepdaughter','connie/arwyn':'Second husband','connie/douglas':'First husband'}
+ return {persons,families,links,statements,roles,views,stories,
+   mark:document.querySelector('#brand svg'),section:'John and Gillian',listLabel:'Family directory',web:'https://bellfamilyhistory.co.uk/mum/',
+   opening(id){
+     if(!id)return []
+     if(id==='mum'||id==='john')return ['mum','john']
+     if(id==='gillian')return ['mum','gillian']
+     return [pathFor(id)[1],id]
+   },
+   prepare(){if(panel.open)panel.close()},
+   list(){directory()},
+   story(slug){go(slug)},
+   sources(slug){
+     go(slug)
+     const details=jumpTo(slug).querySelector('.evidence')
+     details.open=true
+     details.querySelector('summary').focus({preventScroll:true})
+     details.scrollIntoView({block:'start',behavior:'instant'})
+   }
+ }
+}
+
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>Array.from(e.querySelectorAll(s))
 const icons={
  arrow:'M3 12h17m-7-7 7 7-7 7',left:'M21 12H4m7-7-7 7 7 7',down:'M12 3v17m-7-7 7 7 7-7',up:'M12 21V4m-7 7 7-7 7 7',
@@ -3172,6 +4166,7 @@ function go(slug,add=true){
  update()
 }
 function anchor(){
+ if(familyExplorer.followURL())return
  const slug=location.hash==='#the-mason'?'the-decorator':location.hash.slice(1)
  if(slug==='home'||chapters.some(c=>c.slug===slug))go(slug,false)
  else schedule()
@@ -3213,7 +4208,7 @@ function contents(){
  modal('contents','Chapters',searchUI('chapters',chSearch));resultList()
 }
 function directory(){
- modal('directory','The family',searchUI('people',treeSearch));resultList()
+ modal('directory','The family','<button class="back" data-expand-tree="">'+symbol('tree')+'Explore the full tree</button>'+searchUI('people',treeSearch));resultList()
 }
 function resultList(){
  const tree=panel.classList.contains('directory'), query=$('#query').value, q=normal(query)
@@ -3275,7 +4270,7 @@ function person(id){
  if(id==='mum')related=[chapters[0],chapters.find(c=>c.group==='gillian')]
  if(!related.length)related=chapters.filter(c=>pathFor(c.person).includes(id))
  const note=linkNote(id)
- modal('directory',name,'<button class="back" data-open="people">'+symbol('left')+'All names</button>'+trail(id,true)+note+(relatives?'<p class="sectionLabel">Family of '+safe(people[id][3])+'</p><div class="related">'+relatives+'</div>':'')+'<p class="sectionLabel">In the album</p><ul class="entries">'+related.map(chapterLink).join('')+'</ul>')
+ modal('directory',name,'<button class="back" data-open="people">'+symbol('left')+'All names</button><button class="back" data-expand-tree="'+id+'">'+symbol('tree')+'Explore the full tree</button>'+trail(id,true)+note+(relatives?'<p class="sectionLabel">Family of '+safe(people[id][3])+'</p><div class="related">'+relatives+'</div>':'')+'<p class="sectionLabel">In the album</p><ul class="entries">'+related.map(chapterLink).join('')+'</ul>')
 }
 function chooseView(series,index){
  const tabs=$$('.years button',series), pictures=$$('.views figure',series)
@@ -3302,8 +4297,10 @@ function zoom(){
  box.scrollLeft=on?(entry?box.scrollWidth*.66-box.clientWidth/2:(box.scrollWidth-box.clientWidth)*.5):0
  box.scrollTop=on?(entry?box.scrollHeight*.725-box.clientHeight/2:(box.scrollHeight-box.clientHeight)*.42):0
 }
+const familyExplorer=makeFamilyTree(maternalBranches())
 function openTool(tool){
  if(tool==='contents')contents()
+ if(tool==='tree')familyExplorer.open(chapters[current]?.person)
  if(tool==='people')directory()
  if(tool==='atlas')atlas()
  if(tool==='credits')modal('credits','About this album',$('#creditsInfo').innerHTML)
@@ -3325,7 +4322,8 @@ document.addEventListener('click',e=>{
  if(t.matches('a[href^="#"]')){
    const slug=t.getAttribute('href').slice(1)
    if(jumpTo(slug)){e.preventDefault();go(slug)}
- }else if(d.open)openTool(d.open)
+ }else if(d.expandTree!==undefined)familyExplorer.open(d.expandTree||undefined)
+ else if(d.open)openTool(d.open)
  else if(d.person)person(d.person)
  else if(d.year!==undefined)chooseView(t.closest('.series'),Number(d.year))
  else if(d.show)showPic(d.show)
