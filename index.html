@@ -4611,7 +4611,7 @@ function visitStreet([name,lat,lon,heading,pitch,fov]){
 function movie(c){
  if(!c.film)return ''
  return '<figure class="movie" id="cinema">'+
-   '<video controls playsinline preload="none" width="1280" height="720" poster="'+films.poster+'" src="'+films[c.film]+'" aria-labelledby="filmTitle" aria-describedby="filmText">'+
+   '<video controls muted playsinline preload="none" width="1280" height="720" poster="'+films.poster+'" src="'+films[c.film]+'" aria-labelledby="filmTitle" aria-describedby="filmText">'+
    '<a href="'+films[c.film]+'">Watch the film</a></video>'+
    '<figcaption><span id="filmTitle">Number 11 in 1906</span> · 21 seconds<br><span id="filmText">David’s grandad John Bell sold bicycles here. I’ve imagined the shopfront, right down to the stripes on the blind.</span></figcaption></figure>'
 }
@@ -4660,6 +4660,27 @@ function storyPage(c,i){
 }
 el('story').innerHTML=chapters.map(storyPage).join('')
 const spreads=Array.from(document.querySelectorAll('.spread'))
+const shopFilm=el('cinema').querySelector('video')
+// Start only when the reader reaches the transformation. A pause on the
+// native controls, a blocked play request or the end leaves the viewer in charge.
+let filmReady=true
+shopFilm.addEventListener('play',()=>{if(!shopFilm.paused)filmReady=false})
+function suspendFilm(){
+ if(shopFilm.paused)return
+ shopFilm.pause()
+ filmReady=!shopFilm.ended
+}
+function watchFilm(top){
+ if(document.fullscreenElement===shopFilm||shopFilm.webkitDisplayingFullscreen)return
+ const r=shopFilm.getBoundingClientRect()
+ if(!familyLine.hidden&&familyLine.offsetWidth>=innerWidth*.9)top=Math.max(top,familyLine.getBoundingClientRect().bottom)
+ const visible=(Math.min(innerHeight,r.bottom)-Math.max(top,r.top))/Math.max(1,Math.min(r.height,innerHeight-top))
+ if(document.hidden||visible<.15||document.querySelector('dialog[open]')){suspendFilm();return}
+ if(!motion||!filmReady||visible<.65||!shopFilm.paused||shopFilm.ended)return
+ filmReady=false
+ shopFilm.muted=true
+ shopFilm.play()?.catch(()=>{})
+}
 const pictures=Array.from(document.querySelectorAll('[data-draw]'))
 for(const img of document.querySelectorAll('[data-src]'))img.src=photographs[img.dataset.src]
 const active=new Map()
@@ -4699,6 +4720,8 @@ function drawPicture(canvas,animate){
 function setMotion(value){
  motion=value
  adjustWalk()
+ if(!motion)suspendFilm()
+ onScroll()
  if(!motion){
    findOldName(Number(document.querySelector('[data-pair][aria-pressed=true]').dataset.pair))
    pauseDial()
@@ -4725,6 +4748,7 @@ function trackPosition(){
  page=position
  document.body.dataset.page=chapters[page].id
  followFamily(chapters[page].id,Math.min(mark,start+325))
+ watchFilm(start)
 }
 let tracking=false
 function onScroll(){
@@ -4734,6 +4758,8 @@ function onScroll(){
 }
 window.addEventListener('scroll',onScroll,{passive:true})
 window.addEventListener('resize',onScroll)
+document.addEventListener('visibilitychange',()=>document.hidden?suspendFilm():onScroll())
+new MutationObserver(onScroll).observe(document.body,{subtree:true,attributeFilter:['open']})
 function navigate(n,change=true){
  if(n<0||n>=chapters.length)return
  if(drawer.open)drawer.close()
@@ -4741,7 +4767,7 @@ function navigate(n,change=true){
  if(atlasDialog.open)atlasDialog.close()
  const article=spreads[n],c=chapters[n]
  if(c.id!=='dial')pauseDial()
- for(const video of document.querySelectorAll('video'))if(!article.contains(video)&&!video.paused)video.pause()
+ if(!article.contains(shopFilm))suspendFilm()
  if(change){
    const hash=n?'#'+(editions[c.id]||c.id):''
    if(location.hash!==hash)try{history.pushState(null,'',hash||location.pathname+location.search)}catch{}
@@ -4868,7 +4894,7 @@ function sizeChoice(){
  const pair=(name,one,two,state)=>'<div class="paraRow">'+[one,two].map((value,i)=>'<button data-setting="'+name+'" data-val="'+i+'" aria-pressed="'+(Boolean(i)===state)+'">'+value+'</button>').join('')+'</div>'
  return '<h3>Text size</h3>'+pair('size','Regular','Large',large)+
  '<p>'+chapters[indexOf('workshop')].copy[0]+'</p><h4>Pencil drawings</h4>'+
- pair('motion','Still','Animated',motion)+'<p class="muted">Choose Still to stop the drawings moving.</p>'+
+ pair('motion','Still','Animated',motion)+'<p class="muted">Choose Still to stop the drawings moving and play the film only when you press play.</p>'+
  '<button class="solid" data-close>Back to the album</button>'
 }
 function writePanel(){
