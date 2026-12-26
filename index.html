@@ -179,8 +179,8 @@ button.visit{color:var(--red);text-align:left;text-decoration:underline;text-dec
 #chapter-quaggy .mount{transform:rotate(-.55deg)}
 .leeWalk{display:block;position:relative}
 .leeWalk svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.leeWalk.walking .walkLine{animation:along-street 3.8s ease-in-out}
-@keyframes along-street{to{stroke-dashoffset:-321}}
+.leeWalk.walking .walkLine{animation:along-street 7s ease-in-out infinite}
+@keyframes along-street{0%{stroke-dashoffset:0}62%,100%{stroke-dashoffset:-321}}
 #chapter-quaggy .mount:before{z-index:1}
 #chapter-quaggy .copy p:first-child{font-style:italic}
 @media(max-height:500px){
@@ -860,7 +860,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</div>
 <script>
 'use strict';
 (()=>{
-const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","royal":"media/royal.jpg?v=20eb551cc5"},films={"parade":"media/royal-parade.mp4?v=424805fe75","poster":"media/poster.webp?v=58b83c2a3e"};
+const photographs={"camp":"media/camp.webp?v=29fb7af6e8","church":"media/church.webp?v=69574a59ea","curragh":"media/curragh.webp?v=f012f226dc","lee":"media/lee.webp?v=93215c3a7c","parade":"media/parade.webp?v=33b672048d","tilling":"media/tilling.webp?v=e6c3322f46","village":"media/village.webp?v=994c76b673","woolwich":"media/woolwich.webp?v=a8e0822fed","lane":"media/lane.webp?v=16e8049d69","neophone":"media/neophone.webp?v=b9711dbb4c","whatton":"media/whatton.webp?v=a144339dff","marshall":"media/marshall.jpg?v=1a9c5d625a","corner":"media/corner.jpg?v=872dad2627","brightfield":"media/brightfield.jpg?v=657803d371","meadowcourt":"media/meadowcourt.jpg?v=e098112153","amy":"media/amy.jpg?v=dbe89b63ac","ardgowan":"media/ardgowan.jpg?v=97f48d9008","alfege":"media/alfege.jpg?v=de586a1168","bloomfield":"media/bloomfield.jpg?v=c3564c60c2","royal":"media/royal.jpg?v=20eb551cc5"},films={"parade":"media/royal-parade.mp4?v=3400fdfe86","poster":"media/poster.webp?v=6a8fd80260"};
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2909,8 +2909,9 @@ const chapters=[
   refs:['bell01','grocery','avenue','sandyFirst','sandyYard','sandyChange','sandyPub','sandySchool','sandyMary','mary','sandyGirls','sandyGable']},
 
  {id:'walk',name:'Five hundred yards to church',title:'Five hundred yards <i>to church</i>',when:'Plumstead, October 1901',draw:'weddingWalk',
-  copy:['It’s about five hundred yards from the corner of The Avenue to the church where John Bell and Mary Mansfield got married. Turn left out of The Avenue and take the first right. The sign says Burrage Place now. In 1901 it said St James’ Place.',
-  'The clerk at St James’s had a shorter walk. He’s in the directory at number 6. At the corner of Bloomfield Road the baker’s shop doubled as a post office.',
+  copy:['David’s grandparents, John Sidney Bell and Mary Mansfield, married at St James’s Church in Burrage Road. It’s about five hundred yards from the corner of The Avenue.',
+  'Turn left out of The Avenue and take the first right into Burrage Place. In 1901 it was called St James’ Place.',
+  'The church clerk had a shorter walk. He’s in the directory at number 6, St James’ Place. On the corner of Bloomfield Road the baker’s shop doubled as a post office.',
   'At number 59, John would have passed a fellow cycle maker, William Green.',
   'At the far end, turn left. There’s St James’s, across the road. Look up at the little turret. When Mary Mansfield became Mary Bell, there were two bells up there.'],
   alt:'A sketch of a walk north from The Avenue, east past the milliner and the post office, then north along Burrage Road to St James’s Church.',
@@ -2918,7 +2919,7 @@ const chapters=[
   note:'One way they could have gone. It’s just over 500 yards from the turning to the church. I don’t know whether the two cycle makers knew each other. The bells dated from 1878. One went back to the Whitechapel foundry in 1968.',refs:['bell01','signedBook','sandyRoute','sandyGreen','sandyCross','sandySeats','church','sandyPath']},
 
  {id:'iron',name:'The two John Bells',title:'The two <i>John Bells</i>',when:'Canning Town',draw:'ironwork',
-  copy:['The marriage register for David’s grandad John Sidney Bell has two John Bells in it. One is the bridegroom, a cycle maker. The other is his father, John Bell, an ironmonger. I think I’ve found him in Canning Town.',
+  copy:['There are two John Bells in the marriage register. The bridegroom was David’s grandad, John Sidney Bell, a cycle maker. His father, also called John Bell, was an ironmonger. I think I’ve found the elder John in Canning Town.',
   'The ironmonger had eight children at home in 1871. His two eldest girls, Lavinia and Emily, went into business next door. He had number 94. They sold cloth at number 95.',
   'In 1891 one of his sons, eighteen-year-old Sidney, was a draper too. I think this was John Sidney, David’s grandad.',
   'Ten years later he was making bicycles in Blackheath and sharing a house with his sister Catherine Holmes, a dressmaker.'],
@@ -3736,16 +3737,15 @@ function routeFigure(c){
  return '<figure class="pencil weddingPlan"><div class="walkBoard"><canvas width="1000" height="770" data-draw="weddingWalk" role="img" aria-label="'+c.alt+'"></canvas>'+
    '<svg class="walkTrail" aria-hidden="true" viewBox="0 0 1000 770"><path id="wayLine" d="M'+walkLine.map(p=>p.join(' ')).join('L')+'" fill="none"/><g id="step" visibility="hidden"><circle r="46" fill="none" stroke="#ab4427" stroke-width="4"/><circle r="16" fill="#9b3824" stroke="#fff9ea" stroke-width="5"/></g></svg>'+
    places.map(v=>v.pin).join('')+'</div><figcaption>'+c.plate+'</figcaption>'+
-   '<button id="walkPlay" class="secondary" type="button">'+icon('play',15)+'Follow the walk</button>'+
+   '<button id="walkPlay" class="secondary" type="button" hidden>Find the first stop</button>'+
    '<div class="walkViews" role="group" aria-label="The four stops on Street View"><strong>Street View</strong>'+places.map(v=>v.item).join('')+'</div></figure>'
 }
 function prepareWalk(){
  const play=el('walkPlay'),path=el('wayLine'),dot=el('step')
- let animation=0,still=-1
+ let animation=0,still=-1,points
  function stop(){
     cancelAnimationFrame(animation);animation=0
     dot.setAttribute('visibility','hidden')
-    play.innerHTML=icon('play',15)+'Follow the walk'
  }
  play.addEventListener('click',()=>{
    if(!motion){
@@ -3753,16 +3753,25 @@ function prepareWalk(){
      const [label,x,y]=walkStops[still]
      dot.setAttribute('transform','translate('+x+','+y+')')
      dot.setAttribute('visibility','visible')
+     dot.setAttribute('opacity','1')
      dot.firstElementChild.setAttribute('r',46)
      dot.lastElementChild.setAttribute('opacity',0)
      play.textContent=(still+1)+'. '+label+(still===walkStops.length-1?' · Start again':' · Next stop')
      return
    }
-   if(animation){stop();return}
-   const canvas=el('chapter-walk').querySelector('canvas')
-   finish(canvas)
+ })
+ return visible=>{
+   if(play.hidden!==motion){
+     stop()
+     play.hidden=motion
+     still=-1
+     play.textContent='Find the first stop'
+   }
+   if(!motion)return
+   if(!visible){if(animation)stop();return}
+   if(animation)return
    const length=path.getTotalLength(),start=performance.now()
-   const points=walkStops.map(([,x,y])=>{
+   points??=walkStops.map(([,x,y])=>{
      let best=Infinity,s=0
      for(let k=0;k<length;k+=2){
        const q=path.getPointAtLength(k),d=Math.hypot(q.x-x,q.y-y)
@@ -3770,11 +3779,12 @@ function prepareWalk(){
      }
      return s
    })
-   play.innerHTML=icon('close',15)+'Stop the walk'
    dot.setAttribute('visibility','visible')
    function tick(now){
-     const time=(now-start)/1000
-     if(!motion||document.hidden||time>=8.6){stop();return}
+     // The first frame timestamp can precede performance.now() on a busy page.
+     const time=(Math.max(0,now-start)/1000)%11
+     if(!motion||document.hidden){stop();return}
+     dot.setAttribute('opacity',Math.min(clamp(time/.25),clamp((9.4-time)/.5)))
      const leg=Math.min(2,Math.floor(time/2.6)),f=clamp((time-2.6*leg-.60)/2)
      const d=mix(points[leg],points[leg+1],f*f*(3-2*f)),q=path.getPointAtLength(d)
      dot.setAttribute('transform','translate('+q.x+','+q.y+')')
@@ -3784,9 +3794,7 @@ function prepareWalk(){
      animation=requestAnimationFrame(tick)
    }
    tick(start)
- })
- if(window.IntersectionObserver)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&animation)stop()}).observe(el('chapter-walk'))
- return ()=>{stop();still=-1;if(!motion)play.textContent='Find the first stop'}
+ }
 }
 
 /* Looking south from the rear of the old Bridge Street shops, north at the
@@ -4507,7 +4515,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let page=0,motion=!reduced.matches,automatic=true,large=false,draft='',panel=''
 const bellChildren=[12,13,14,15,16,2,17],cheeseChildren=[20,21,22,23,39,24,5]
 const familyFocus={creditors:10,watergate:18,charles:39,violet:36,hut:1,bellstreet:5,walk:0,avenue:1,ardgowan:0,call:5,forty:1,dial:5,amy:30,windows:1,river:3,waterloo:2,lane:5,whatton:7,portrait:7,frontage:0,lamb:5,camp:1,plumstead:1,quaggy:3,doris:17,iron:10,sisters:11,parade:0,workshop:0,bus:0,greenwich:5,meadow:2,seven:2,letter:6}
-const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2}
+const moveTime={pedalScene:2.3,street:3.4,dialPhone:2.2,meridian:5.6}
 function movingLayer(name,t=0){
  const p=new Pencil(1888)
  if(name==='pedalScene')cycle(p,500,443,1.48,.42+TAU*2*(t*t*(3-2*t)),russet)
@@ -4517,6 +4525,7 @@ function movingLayer(name,t=0){
    bus(p,500+(d<=900?d:d-1800),599,1,d)
  }
  if(name==='dialPhone')dialWheel(p,t)
+ if(name==='meridian')signalBall(p,t)
  return p
 }
 function makeScene(name,canvas,scale){
@@ -4524,7 +4533,6 @@ function makeScene(name,canvas,scale){
  const draw={gazetteSheet,sixRooms,lambRegister,fourQuarters,oldLane,newLane,weddingWalk,twoMarys,exchangeDial,streetCard,calendar,flowers,correction,dialPhone,shop,ledger,hills,ironwork,nightStreet,pedalScene,street,wedding,meridian,letter}[name]
  draw(layer)
  if(name==="correction")inkCorrection(layer,0)
- if(name==="meridian")signalBall(layer,0)
  const extra=moveTime[name]?movingLayer(name):null
  const w=CW*scale,h=CH*scale
  canvas.width=w;canvas.height=h
@@ -4598,12 +4606,12 @@ function floatLeaf(play){
  if(!line)return
  const length=line.getTotalLength(),start=performance.now()
  function paint(now){
-   const t=motion&&play?clamp((now-start)/4850):.56
+   const t=motion&&play?clamp(((now-start)%7800)/4850):.56
    const p=line.getPointAtLength(length*t)
    const angle=50*Math.sin(15*t)+19*Math.cos(6*t)-40
    const scale=Math.min(2.35,Math.max(.66,1.32*1000/Math.max(1,full.width)))
    leaf.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+') scale('+scale+')')
-   trip=motion&&play&&t<1?requestAnimationFrame(paint):0
+   trip=motion&&play&&loupe.open?requestAnimationFrame(paint):0
  }
  paint(start)
 }
@@ -4702,7 +4710,7 @@ function movie(c){
  if(!c.film)return ''
  return '<figure class="movie" id="cinema">'+
    '<video controls muted playsinline preload="none" width="1280" height="720" poster="'+films.poster+'" src="'+films[c.film]+'" aria-labelledby="filmTitle" aria-describedby="filmText">'+
-   '<a href="'+films[c.film]+'">Watch the film</a></video>'+
+   '<a href="'+films[c.film]+'">Open the film file</a></video>'+
    '<figcaption><span id="filmTitle">Number 11 in 1906</span> · 21 seconds<br><span id="filmText">David’s grandad John Bell sold bicycles here. I’ve imagined the shopfront, right down to the stripes on the blind.</span></figcaption></figure>'
 }
 function storyPage(c,i){
@@ -4743,7 +4751,7 @@ function storyPage(c,i){
    c.id==='charles'||c.id==='lamb'?'<div class="visitRow">'+show('siblings','Maud’s brothers and sisters','visit','list')+notes+'</div>':
    c.id==='creditors'?'<div class="visitRow">'+show('pence','8¾d in today’s money','visit','list')+notes+'</div>':
    c.id==='river'?'<div class="visitRow"><button class="visit" data-river aria-haspopup="dialog">'+icon('map',18)+'Follow the river on the old map</button>'+notes+'</div>':
-   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+(c.film?'<a class="visit" data-film href="#film">'+icon('play',15)+'Watch the film</a>':'')+notes+'</div>':notes
+   c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+(content?'<div class="copy">'+content+'</div>':'')+after+'</div>'+
    '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
@@ -4751,8 +4759,9 @@ function storyPage(c,i){
 el('story').innerHTML=chapters.map(storyPage).join('')
 const spreads=Array.from(document.querySelectorAll('.spread'))
 const shopFilm=el('cinema').querySelector('video')
+shopFilm.loop=motion
 // Start only when the reader reaches the transformation. A pause on the
-// native controls, a blocked play request or the end leaves the viewer in charge.
+// native controls or a blocked play request leaves the viewer in charge.
 let filmReady=true
 shopFilm.addEventListener('play',()=>{if(!shopFilm.paused)filmReady=false})
 function suspendFilm(){
@@ -4782,13 +4791,14 @@ function finish(canvas){
  const session=active.get(canvas)
  if(!session)return
  cancelAnimationFrame(session.id)
+ clearTimeout(session.rest)
  session.scene.frame(1)
  session.scene.dispose()
  active.delete(canvas)
  canvas.dataset.finished='true'
 }
-function drawPicture(canvas,animate){
- if(active.has(canvas)||canvas.dataset.finished)return
+function drawPicture(canvas,animate,repeat=false){
+ if(active.has(canvas)||(!repeat&&canvas.dataset.finished))return
  const name=canvas.dataset.draw
  const scale=innerWidth<600?1.1:1.6
  const scene=makeScene(name,canvas,scale)
@@ -4797,18 +4807,44 @@ function drawPicture(canvas,animate){
  if(!animate){finish(canvas);return}
  // All the words are already on the page. Only the pencil strokes and moving parts animate.
  const sketch=name==='shop'?2.8:moveTime[name]?0:1.65
- const start=performance.now(),journey=moveTime[name]||0
+ let start=performance.now()
+ const journey=moveTime[name]||0
  function tick(now){
    const elapsed=Math.max(0,(now-start)/1000)
-   if(elapsed>=sketch+journey){finish(canvas);return}
+   if(elapsed>=sketch+journey){
+     if(!repeat){finish(canvas);return}
+     scene.frame(1,1)
+     canvas.dataset.finished='true'
+     session.rest=setTimeout(()=>{start=performance.now();session.id=requestAnimationFrame(tick)},3500)
+     return
+   }
    const q=sketch?clamp(elapsed/sketch):1
    scene.frame(q===1?1:.22+.78*(q*(1.4-.4*q)),journey?clamp((elapsed-sketch)/journey):0)
    session.id=requestAnimationFrame(tick)
  }
  tick(start)
 }
+// Only the moving parts repeat. The drawings, labels and map stay on
+// the paper, and an off-screen scene releases its extra drawing buffer.
+const movingPictures=pictures.filter(c=>moveTime[c.dataset.draw])
+const streetWalk=document.querySelector('.leeWalk'),weddingBoard=document.querySelector('.walkBoard')
+function updateLoops(top){
+ const running=motion&&!document.hidden&&!document.querySelector('dialog[open]')
+ const visible=el=>{
+   if(!running||!el)return false
+   const box=el.getBoundingClientRect()
+   return Math.min(innerHeight,box.bottom)-Math.max(top,box.top)>.34*Math.min(box.height,innerHeight-top)
+ }
+ adjustWalk(visible(weddingBoard))
+ streetWalk?.classList.toggle('walking',visible(streetWalk))
+ for(const canvas of movingPictures){
+   if(visible(canvas))drawPicture(canvas,true,true)
+   else if(active.has(canvas))finish(canvas)
+ }
+}
 function setMotion(value){
  motion=value
+ shopFilm.loop=value
  adjustWalk()
  if(!motion)suspendFilm()
  onScroll()
@@ -4839,6 +4875,7 @@ function trackPosition(){
  document.body.dataset.page=chapters[page].id
  followFamily(chapters[page].id,Math.min(mark,start+325))
  watchFilm(start)
+ updateLoops(start)
 }
 let tracking=false
 function onScroll(){
@@ -4848,7 +4885,10 @@ function onScroll(){
 }
 window.addEventListener('scroll',onScroll,{passive:true})
 window.addEventListener('resize',onScroll)
-document.addEventListener('visibilitychange',()=>document.hidden?suspendFilm():onScroll())
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){suspendFilm();updateLoops(0)}
+ else onScroll()
+})
 new MutationObserver(onScroll).observe(document.body,{subtree:true,attributeFilter:['open']})
 function navigate(n,change=true){
  if(n<0||n>=chapters.length)return
@@ -5192,21 +5232,12 @@ async function openAlbum(){
       for(const {target,isIntersecting} of entries){
         if(isIntersecting){
           const readable=!['fourQuarters','oldLane','newLane','weddingWalk','exchangeDial','twoMarys','ledger','correction','ironwork','letter'].includes(target.dataset.draw)
-          drawPicture(target,motion&&readable)
+          drawPicture(target,motion&&readable&&!moveTime[target.dataset.draw])
         }else if(active.has(target))finish(target)
         if(target.dataset.finished)observer.unobserve(target)
       }
     },{rootMargin:'30px 0px',threshold:0})
     pictures.forEach(c=>observer.observe(c))
-    const walk=document.querySelector('.leeWalk')
-    if(walk){
-      const travel=new IntersectionObserver(([e])=>{
-        if(!e.isIntersecting)return
-        if(motion)walk.classList.add('walking')
-        travel.disconnect()
-      },{threshold:.38})
-      travel.observe(walk)
-    }
  }else printAll()
  const first=addressChapter()
  if(first>0)navigate(first,false)
