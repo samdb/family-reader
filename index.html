@@ -13,11 +13,11 @@
 <link rel="canonical" href="https://bellfamilyhistory.co.uk/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://bellfamilyhistory.co.uk/">
-<meta property="og:image" content="https://bellfamilyhistory.co.uk/media/preview.jpg?v=ace4ddc9e8">
+<meta property="og:image" content="https://bellfamilyhistory.co.uk/media/preview.jpg?v=d114ee930d">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Bell family. David and Pauline. A drawing of John Bell’s cycle shop in Blackheath.">
+<meta property="og:image:alt" content="The Bell family. David and Pauline. John Bell’s cycle shop between the outfitter and the milliner on Royal Parade, Blackheath.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-3%2053%2052%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%2253%22%20height%3D%2252%22%20rx%3D%2211%22%20fill%3D%22%23f8f3e8%22/%3E%3Cg%20stroke%3D%22%23963c2b%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7%2034Q15%2031%2014%2018C14%204%2033%204%2033%2018Q32%2031%2040%2034Q24%2038%207%2034Z%22/%3E%3Cpath%20d%3D%22M12%2031Q23%2033%2035%2031M20%2037Q23%2044%2027%2037M23%209C16%202%2030%201%2024%209M19%2014Q17%2015%2017%2023M6%2020L2%2019M7%2013L3%2010M36%209L39%205M40%2016L45%2014M18%2027l-1%202M20%2026l-1%203M22%2026l-1%203%22/%3E%3C/g%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -1182,173 +1182,171 @@ function shop(p){
  p.at(84,154,.833,0,p=>shopFront(p))
 }
 function shopFront(p){
- clouds(p,138,-9,.84)
- birds(p,76,42,.9,3)
- winterTree(p,114,626,1.48,false,lightInk)
- winterTree(p,934,612,1.24,false,lightInk)
- p.shade(494,657,438,32,210)
- paving(p,494,648,869,6)
- p.l(67,679,244,647,1.2,.51)
- p.l(769,660,935,705,1.4,.54)
- // Neighbouring facades recede towards the common street line.
- p.poly([95,608,95,360,188,254,255,213,255,631],paper,1.28,lightInk)
- bricks(p,113,360,83,168,lightInk)
- p.line([85,354,188,252,255,212],3,.67,graphite)
- p.line([86,360,188,258,264,214],1.41,.56)
- for(let i=0;i<3;i++){
-   let a=94+i*39
-   p.rect(a,370-i*25,23,61+i*15,null,1.35,lightInk);p.box(a,370-i*25,23,61+i*15,blue,.12,4,-1,.34)
-   p.l(a,398-18*i,a+23,398-18*i,1,.74)
- }
- p.line([75,479,224,458,218,494,79,509],1.2,.62)
- for(let a=88;a<190;a+=27){p.l(a,506,a,610,1.5,.54);p.box(a,509,14,87,blue,.1,5,1,.33)}
- p.poly([747,189,899,251,899,612,749,622],paper,1.6,lightInk)
- bricks(p,788,257,98,155,stone)
- p.line([756,178,909,246,902,257,782,211],1.9,.66)
- for(let a=800;a<895;a+=57)shopWindow(p,a,283+(a-800)*.28,32,92,true)
- p.poly([774,416,911,439,914,460,770,461],stone,1.6,lightInk,.94,.2)
- p.box(800,466,77,129,lightInk,.08,7,-1.2,.32)
- p.shade(837,618,98,11,41)
- // Arkell's 1899 street notes describe four storeys in red brick.
- // A shallow cornice, chimneys and the display are artistic reconstructions.
- const upper=[199,306,204,-36,781,-85,800,285]
- p.poly(upper,paper,2)
- p.tone(upper,brick,.235,8,-.93,.17,1.22,russet)
- for(let i=0;i<7;i++)bricks(p,210+i*80,-23-i*6,77,300,russet)
- for(let i=0;i<3;i++){
-   let y=[-13,81,182][i]
-   // Bright stone bands lay out the three upper storeys.
-   let line=(x)=>y-13-(x-227)*.073
-   if(i>0){
-     p.poly([205,line(205),786,line(786),786,line(786)+6,205,line(205)+6],paper,1.2,lightInk)
-     p.l(205,line(205)+7,786,line(786)+7,2.3,.64,graphite)
+ // Three adjoining shops under one roofline. Above each fascia there
+ // are three pairs of sash windows, as in the photograph of the parade.
+ clouds(p,105,-77,.61)
+ birds(p,115,-89,.65,3)
+ paving(p,493,645,1025,6)
+ p.shade(493,644,489,23,165)
+ p.at(500,316,1,.021,p=>p.at(-500,-316,1,0,q=>{
+   const left=-43,w=362
+   // The chimney stacks rise at the party walls, not in the middle
+   // of the shop windows. The roof runs on beyond the page.
+   for(const x of [left+w-14,left+2*w-16]){
+     q.poly([x-11,-69,x-46,-128,x-12,-133,x+26,-91,x+26,-66],paper,2)
+     q.tone([x-11,-69,x-46,-128,x-12,-133,x+26,-91,x+26,-66],brick,.29,3,-1,.48,1.4)
+     for(let j=0;j<4;j++){
+       const a=x-43+j*9,b=-130+9*j
+       q.rect(a,b-19,10,19,brick,1.55);q.rect(a-1,b-21,12,5,wood,1.3)
+     }
+     q.rect(x-4,-109,31,55,paper,1.8)
+     q.box(x-4,-108,31,51,brick,.37,4,-1.2,.48,1.2)
+     for(let j=0;j<5;j++)q.l(x-4,-103+9*j,x+26,-103+9*j,1.1,.75,graphite)
+     q.rect(x-8,-113,39,7,stone,1.7)
    }
-   for(let j=0;j<4;j++){
-     let x=251+j*135,b=y-j*10+2
-     let w=65+i*2,h=62+i*9
-     p.at(x,b,1,-.033,q=>{
-       q.poly([-10,1,-16,-11,w+16,-11,w+10,1],paper,1.65)
-       q.box(-8,-9,w+17,6,lightInk,.06,4.4,1.01,.52)
-       q.l(-16,-12,w+17,-12,2.05,.78)
-       shopWindow(q,0,0,w,h,true)
-       for(let k=0;k<3;k++)q.l(7+k*4,h-3,12+k*3,h*.56,.91,.48)
-       if(i===1&&j===2||i===2&&j===0){
-         for(let k=4;k<w;k+=8)q.l(k,2,k-1,h*.48-2,3.4,.6,white)
+   q.poly([left,-54,left+13,-85,left+3*w-20,-85,left+3*w,-54],paper,1.9)
+   q.box(left+8,-84,3*w-16,34,blue,.19,4,-1.28,.39,1.3)
+   for(let j=0;j<4;j++)q.l(left+9,-79+7*j,left+3*w-18,-79+7*j,1.4,.83)
+   for(let bay=0;bay<3;bay++){
+     const x=left+w*bay
+     q.rect(x,-53,w,437,paper,1.8)
+     q.box(x,-52,w,436,brick,bay===1?.265:.157,7,-1.04,.16,1.35,russet)
+     bricks(q,x+2,-50,w-4,432,brick)
+     for(let i=0;i<3;i++){
+       const y=[-17,97,234][i],height=[76,101,115][i]
+       for(let j=0;j<2;j++){
+         const a=x+53+j*162,width=91
+         q.at(a,y,1,0,r=>{
+           if(i===2){
+             r.rect(-17,-21,125,10,paper,2)
+             r.l(-15,-10,105,-10,3.3,.8)
+             for(const k of [-8,98]){
+               r.rect(k-5,-10,10,22,paper,1.35)
+               r.arc(k,5,3,3,1.4,.79)
+             }
+           }else{
+             r.poly([-9,-4,-13,-14,width+13,-14,width+9,-4],paper,1.5)
+             r.l(-10,-3,width+10,-3,2.5,.82)
+           }
+           shopWindow(r,0,0,width,height,true)
+           if((bay+i+j)%3===1){
+             for(let k=5;k<width;k+=7)r.l(k,3,k-2,height*.48-3,2.9,.53,white)
+           }else if((i+2*j+bay)%3===0){
+             for(let k=3;k<19;k+=5)r.bez(k,2,k+9,33,k+3,height-8,k-1,height-3,3.8,.65,white)
+           }
+         })
        }
+     }
+   }
+   q.rect(left-5,-58,w*3+10,13,paper,1.8)
+   q.l(left-4,-54,left+3*w+3,-54,2.4,.96)
+   q.l(left,-42,left+3*w,-42,4.4,.85)
+   for(const x of [left,left+w,left+2*w,left+3*w]){
+     q.box(x-6,-47,15,424,graphite,.25,3.6,-1,.51)
+     q.l(x,-49,x,378,6,.87,ink)
+     q.l(x-2,-47,x-2,377,1.2,.8,white)
+     for(let j=0;j<4;j++)q.l(x-7,4+j*107,x+7,4+j*107,2.5,.9)
+   }
+   for(const [i,sign,tone] of [[0,'L. JONES','#874939'],[2,'L. FRANCIS','#526374'],[1,'J. S. BELL','#364d42']]){
+     q.at(left+i*w,0,1,0,s=>{
+       const centre=i===1,door=i===0?263:16,display=i===0?14:103
+       s.rect(0,375,w,259,tone,2.25,graphite,.94,.89)
+       s.box(1,425,w-2,205,soot,.12,5,-1.21,.43)
+       s.rect(door-4,431,92,200,null,2.3)
+       shopWindow(s,door+7,451,61,112)
+       s.l(door+37,451,door+37,565,4,.92)
+       s.l(door+6,479,door+70,479,3.1,.9)
+       for(let k=0;k<2;k++)s.rect(door+7+34*k,579,27,39,null,2,white,.63)
+       s.disk(door+70,570,3.1,3.5,bronze,1.8)
+       s.l(door+70,570,door+60,570,2.2,.8,white)
+       s.rect(door-8,633,103,8,stone,1.8)
+       s.l(door-9,643,door+94,643,3.3,.93)
+       s.at(display,0,1,0,r=>{
+         r.rect(0,438,239,151,paper,2.8)
+         r.box(1,439,237,149,blue,.25,4.5,-1.13,.47,1.55)
+         r.box(1,439,237,54,graphite,.15,3.7,1.19,.49,1.48)
+         if(centre){
+           r.shade(119,575,102,9,41)
+           cycle(r,120,538,.353,.5,graphite,true)
+           r.rect(1,442,237,146,paper,0,ink,0,.26)
+         }else if(i===0){
+           // A high-necked blouse and two folds of lace in the outfitter’s window.
+           for(let k=0;k<10;k++){
+             r.bez(3+4*k,440,4+6*k,505,17,504,14+1.3*k,538,3,.75,white)
+             r.bez(232-4*k,440,224-6*k,505,218,504,211-1.3*k,538,3,.75,white)
+           }
+           r.rect(111,480,17,17,stone,2)
+           r.poly([107,492,92,498,77,526,85,540,100,523,103,543,137,543,140,523,155,540,163,529,148,500,132,492,128,497,111,497],white,2)
+           r.l(120,499,120,542,1.9)
+           for(let k=0;k<5;k++)r.disk(125,504+8*k,1.7,1.7,wood,1)
+           r.poly([102,544,139,544,151,583,89,583],graphite,1.9)
+           for(let k=0;k<4;k++)r.l(105+9*k,547,98+14*k,582,1.3,.68,stone)
+         }else{
+           for(const [cx,y,s] of [[45,516,.84],[122,545,.75],[190,501,1]]){
+             r.l(cx,y,cx,579,4,.94,wood)
+             r.disk(cx,578,19,4,stone,1.6)
+             r.at(cx,y,s,-.17,z=>{
+               z.disk(0,0,43,9,paper,2.2)
+               z.poly([-25,1,-21,-23,19,-23,26,0],stone,1.9)
+               z.rect(-23,-10,47,8,russet,1.45)
+               z.bez(8,-8,30,-49,44,-33,12,-19,2,.81,graphite)
+               for(let j=0;j<5;j++)z.disk(9+j*3,-10-j*1.8,5,5,j%2?paper:brick,1.1)
+             })
+           }
+         }
+         for(let j=0;j<13;j++){
+           const x=r.f(3,194),y=r.f(509,583)
+           r.l(x,y,x+30,y-65,r.f(1,4),.46,white)
+         }
+         for(const x of [0,60,119,179,239]){
+           r.l(x,438,x,590,4,.95)
+           r.l(x+1,439,x+1,588,1.35,.89,white)
+         }
+         r.l(0,481,239,481,4,.93)
+         r.rect(-3,588,245,7,wood,2)
+         for(let j=0;j<3;j++)r.rect(4+j*79,601,72,22,null,1.45,white,.72)
+       })
+       for(const x of [1,349]){
+         s.rect(x,423,13,209,tone,2)
+         s.l(x+4,440,x+4,623,1.4,.62,white)
+         for(const y of [431,582,618])s.rect(x-3,y,19,7,tone,1.7)
+       }
+       s.rect(-3,376,368,56,tone,2.6)
+       s.hatch([0,377,w,377,w,430,0,430],4,-1.12,1.1,.28)
+       s.rect(5,381,352,45,null,1.15,white,.72)
+       s.text(29,413,String(10+i),22,{col:white,weight:610})
+       s.text(centre?122:181,414,sign,centre?27:30,{weight:600,col:white,track:1.35})
+       if(centre)s.text(276,411,'CYCLE MAKER',17.5,{weight:620,col:white,track:.4})
+       else for(let k of [65,299])s.poly([k-8,402,k,398,k+8,402,k,406],white,.75,white)
+       s.rect(-5,368,372,8,paper,1.9);s.l(-5,378,366,378,3.4,.89)
      })
    }
- }
- p.box(770,-53,17,315,lightInk,.15,3,-1,.65)
- for(let x of [221,761]){
-   let yy=x<400?-25:-68
-   p.l(x,yy,x+1,280,4.5,.66)
-   p.l(x-2,yy,x-1,280,1.35,.91,white)
-   for(let k=0;k<4;k++)p.l(x-6,yy+42+85*k,x+6,yy+42+85*k,2.3,.8)
- }
- p.poly([201,-36,234,-71,729,-114,784,-82],paper,2)
- p.tone([202,-36,235,-70,730,-114,784,-82],blue,.22,4,-.94,.61,1.32)
- for(let i=0;i<4;i++)p.l(230-i*6,-70+i*8,727+i*11,-113+i*8,1.65,.78)
- for(let cx of [281,634]){
-   let y=cx===281?-100:-133
-   p.rect(cx,y,51,51,paper,2)
-   bricks(p,cx,y,50,45)
-   p.box(cx+34,y,17,50,lightInk,.26,2.6,-.8,.73)
-   p.rect(cx-5,y-3,60,9,paper,1.8)
-   p.l(cx-6,y+8,cx+55,y+8,2.7)
-   for(let j=0;j<2;j++){let a=cx+7+j*21;p.rect(a,y-15,13,13,brick,1.5);p.rect(a-1,y-18,15,5,lightInk,1.3)}
- }
- p.poly([186,-39,793,-87,790,-72,197,-25],paper,1.75)
- for(let j=0;j<4;j++)p.l(184+j*4,-39+j*5,795-j*3,-87+j*5,j%2?2.8:1.6,.91)
- // Shopfront. Distinct engraved fascia, glazed door and display bay.
- const front=[186,310,814,267,814,626,186,635]
- p.poly(front,paper,2.1)
- p.tone(front,lightInk,.07,9,-1.3,.23,.85)
- p.rect(217,374,147,249,paper,2.1);p.box(222,377,134,241,graphite,.19,3,-1,.54)
- shopWindow(p,239,397,99,139)
- p.rect(238,550,104,65,paper,2.3)
- p.rect(247,558,86,48,null,1.6)
- p.box(248,561,77,40,graphite,.08,4,-.95,.46)
- p.rect(239,365,100,28,white,2.8)
- p.text(290,386,'11',24,{weight:640,track:2})
- p.l(286,401,286,532,3)
- p.disk(339,541,5,5,bronze,2)
- p.l(340,538,328,539,2.4)
- p.poly([388,359,767,340,767,557,388,560],paper,2.9)
- const glass=[394,366,762,347,762,551,394,553]
- p.tone(glass,blue,.27,4.6,-1.16,.41,1.54)
- p.tone([397,405,762,377,762,462,396,483],graphite,.18,3.5,1.19,.46,1.7)
- p.l(396,506,756,501,5.5,.86)
- p.l(398,515,758,509,1.3,.9)
- for(let i=0;i<4;i++){
-   let cx=464+i*75,cy=417+(i%2)*10
-   p.l(cx,380,cx,cy-32,1.42,.73)
-   p.arc(cx,cy,33,33,4.15,.9);p.arc(cx,cy,29,29,1.3,.86)
-   for(let j=0;j<12;j++){let a=j*TAU/12;p.l(cx,cy,cx+30*Math.cos(a),cy+30*Math.sin(a),.77,.64)}
- }
- for(let i=0;i<15;i++){
-   let x=405+i*23,h=p.f(7,28);p.rect(x,500-h,p.f(8,20),h,i%3?stone:graphite,1.2,ink,.7,.66)
- }
- for(let j=0;j<23;j++){
-   let x=p.f(409,689),y=p.f(416,538)
-   p.l(x,y,x+36,y-73,p.f(1,6),p.f(.2,.62),white)
- }
- for(let cx of [388,510,641,762]){
-   p.l(cx,349,cx,556,8.4,.96,ink);p.l(cx-1,349,cx-1,550,3,.96,white)
- }
- p.l(389,460,761,449,3.8,.92);p.l(390,458,762,447,1.4,.83,white)
- p.rect(374,556,403,69,paper,2.6)
- p.box(375,555,400,9,ink,.42,2,-1,.7)
- for(let i=0;i<3;i++){
-   let cx=394+i*125
-   p.rect(cx,572,111,44,paper,2.1)
-   p.box(cx+4,577,103,35,lightInk,.11,5,-1.19,.41)
-   p.l(cx+4,575,cx+107,575,2)
- }
- for(let i=0;i<3;i++){
-   let cx=[181,353,773][i]
-   p.rect(cx,332,35,300,paper,2.3)
-   p.box(cx+23,340,11,284,soot,.2,3.2,-1.22,.7)
-   for(let k=0;k<3;k++)p.l(cx+5+k*6,392,cx+5+k*6,558,1.6,.8)
-   for(let cy of [354,368,560,618])p.rect(cx-4,cy,43,10,paper,2.1)
-   p.rect(cx-1,572,38,44,null,2.1)
-   p.box(cx+1,577,31,36,wood,.13,4.6,1.19,.58)
- }
- p.line([151,639,193,635,806,625,847,629],3)
- p.poly([200,633,360,630,368,646,178,649],white,1.82);p.l(174,653,371,650,2.9)
- // The lettered board is an interpretation. The directory supplies name and trade only.
- p.at(167,298,1,-.064,q=>{
-   q.rect(-3,-8,656,78,paper,3.4)
-   q.rect(6,0,639,61,russet,2.2,graphite,.97,.95)
-   q.hatch([8,1,644,1,644,60,8,60],3,-1.23,1.35,.32,ink)
-   q.rect(11,5,627,51,null,1.38,white,.8)
-   q.text(172,44,'J. S. BELL',37,{col:white,track:3.25,weight:600,alpha:.99})
-   q.text(475,41,'CYCLE MAKER',28,{col:white,track:2.45,weight:575,alpha:.98})
-   for(let x of [44,322,608]){
-     q.poly([x-8,30,x,26,x+8,30,x,34],white,.75,white)
-     q.disk(x,30,2.1,2.1,brick,1,white)
-   }
-   q.rect(-10,-12,671,8,paper,2.2);q.l(-8,-2,657,-2,2.6,.94)
- })
- // Rolled striped canvas over the display window.
- p.at(378,354,1,-.054,q=>{
-   q.poly([-2,0,402,0,421,29,-17,29],white,2)
-   for(let j=0;j<17;j++){
-     let x=mix(-17,420,j/17),x1=mix(-17,420,(j+1)/17),b=mix(0,402,j/17)
-     let pts=[b,0,b+23.64,0,x1,27,x1,34,(x1+x)/2+7,39,(x1+x)/2-7,39,x,34,x,27]
-     q.poly(pts,j%2?white:'#be7660',1.23,graphite,.74)
-     q.hatch(pts,j%2?5:3.1,-1.22,1.1,.41)
-   }
-   q.l(-16,27,419,27,2.1,.9)
- })
- lamp(p,127,655,1.25)
- p.shade(565,685,258,18,132)
- cycle(p,543,608,.777,2.55,soot,true)
- p.shade(825,666,85,10,39)
- p.poly([800,592,855,592,845,661,809,661],paper,2.2)
- p.tone([800,592,855,592,845,661,809,661],wood,.42,4,-.83,.63)
- p.rect(795,588,65,11,stone,2.2)
- foliage(p,827,567,46,35,.73)
- p.l(809,659,845,659,3)
+   // Scalloped blind on the same green shopfront as the film.
+   q.at(340,435,1,0,s=>{
+     for(let i=0;i<17;i++){
+       const l=i*18.65,r=l+18.65
+       const a=l*1.046+6,b=r*1.046+6
+       const shape=[l,0,r,0,b,44,b,50,(a+b)/2+4,54,(a+b)/2-4,54,a,50,a,44]
+       s.poly(shape,i%2?white:'#b85c40',1.4)
+       s.hatch(shape,i%2?6:3,-1.18,1.1,.36)
+     }
+     s.l(6,44,338,44,2.3,.94)
+     s.l(1,0,317,0,3,.84)
+     for(const x of [0,317])s.l(x,91,6+x*1.046,49,2.4,.92)
+   })
+   // Let the edges of the row soften into the page.
+   for(const x of [left,left+2*w])q.rect(x,-46,w,682,paper,0,paper,0,.23)
+ }))
+ lamp(p,249,668,1.13)
+ p.shade(542,682,178,14,125)
+ for(const x of [470.6,631.4])p.arc(x,629,52,52,6,.72,white)
+ cycle(p,551,629,.522,2.55,soot,true)
+ p.shade(754,661,63,10,29)
+ p.poly([728,600,784,600,775,655,738,655],paper,1.9)
+ p.box(737,610,38,44,wood,.37,4,-.83,.63)
+ p.rect(726,597,60,11,stone,2)
+ foliage(p,756,579,41,33,.74)
+ p.l(738,656,775,656,3)
 }
 function pedalScene(p){
  p.shade(495,599,396,20,165)
@@ -2855,8 +2853,8 @@ const albumPhotos={
 const chapters=[
  {id:'cover',name:'The Bell family',title:'The Bell <i>family</i>',when:'',draw:'shop',
   copy:[],
-  plate:'How the cycle shop at 11 Royal Parade, Blackheath, might have looked',alt:'A bicycle leans against a shop window under a striped blind. The sign reads J S Bell, cycle maker.',
-  note:'The Bells lived at 11 Royal Parade. The shop sign and the striped blind are the artist’s guess.',refs:['shop','street','booth']},
+  plate:'How John Bell’s cycle shop at 11 Royal Parade, Blackheath, might have looked in 1906',alt:'Three adjoining shops with two windows on each floor above each shop. A bicycle stands under the striped blind at number 11, between the outfitter and the milliner.',
+  note:'The Bells lived at 11 Royal Parade. The 1906 directory names the three shopkeepers. The pairs of windows follow the photographs of the terrace. I’ve imagined the signs, colours, blinds and window displays.',refs:['shop','street','booth','roy06','oldParade','shop12']},
 
  {id:'workshop',part:'David’s family',name:'Four rooms at number 11',title:'Four rooms at <i>number 11</i>',when:'Blackheath, 1911',draw:'pedalScene',
   copy:['David’s grandad John Sidney Bell made bicycles at 11 Royal Parade in Blackheath. He lived there too, with his family.',
