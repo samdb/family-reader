@@ -158,6 +158,8 @@ details[open] summary [data-i]{transform:rotate(180deg)}
 .twohomes>div+div{border-left:1px solid var(--rule)}
 .twohomes b,.ages b{display:block;font:540 clamp(23px,1.91vw,30px)/1.2 var(--serif);color:var(--rust)}
 .twohomes span,.twohomes small{display:block;font-size:14px}
+.twohomes.names a{font:570 14px/1.35 var(--sans);color:var(--rust);text-underline-offset:4px;display:inline-block;padding:10px 5px}
+.twohomes.names [data-i] svg{width:15px;height:15px}
 .twohomes small{font-size:13px;color:var(--warm)}
 .ages{list-style:none;grid-template-columns:repeat(5,1fr);font-size:14px}
 .ages li+li{border-left:1px solid var(--rule)}
@@ -445,6 +447,7 @@ dialog::backdrop{background:#201c16a8}
  #cash-book .plate,#sea-view .plate{width:80mm}
  #thirteen-days .plate{width:91mm}
  #preston-wedding .plate{width:78mm}
+ #arwyn .names{display:none}
  .photo.bank{width:53mm}
  .photo figcaption{font-size:11pt;line-height:1.15;margin-top:3mm;max-width:none}
  .photo>button{transform:none!important}
@@ -498,7 +501,7 @@ dialog::backdrop{background:#201c16a8}
   <div id="reading"><article id="three-minutes" data-route="john" data-number="01" aria-labelledby="three-minutes-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>01 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>01 / 31</span></div>
             <p class="label date">About 1997 · Rwanda to Burundi</p>
             <h2 tabindex="-1" id="three-minutes-title">Three minutes to pack</h2>
             <button data-person="john" class="whom">John Logan Riches<span>Mum’s dad</span> <i data-i="tree"></i></button>
@@ -519,7 +522,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-ceiling" data-route="john" data-number="02" aria-labelledby="the-ceiling-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>02 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>02 / 31</span></div>
             <p class="label date">Burundi, about 2016</p>
             <h2 tabindex="-1" id="the-ceiling-title">The hole in the ceiling</h2>
             <button data-person="john" class="whom">John Logan Riches<span>Mum’s dad</span> <i data-i="tree"></i></button>
@@ -543,7 +546,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="preston-wedding" data-route="john" data-number="03" aria-labelledby="preston-wedding-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>03 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>03 / 31</span></div>
             <p class="label date">5 June 1937 · Preston, Sussex</p>
             <h2 tabindex="-1" id="preston-wedding-title">John’s mum and dad</h2>
             <button data-person="alex" class="whom">Alexander Francis Riches<span>John’s dad</span> <i data-i="tree"></i></button>
@@ -564,7 +567,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="bellwood-road" data-route="john" data-number="04" aria-labelledby="bellwood-road-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>04 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>04 / 31</span></div>
             <p class="label date">19 June 1921 · Peckham, south London</p>
             <h2 tabindex="-1" id="bellwood-road-title">The address on the back</h2>
             <button data-person="alex" class="whom">Alexander Francis Riches<span>John’s dad</span> <i data-i="tree"></i></button>
@@ -585,7 +588,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="milk-rounds" data-route="john" data-number="05" aria-labelledby="milk-rounds-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>05 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>05 / 31</span></div>
             <p class="label date">September 1939 · South London</p>
             <h2 tabindex="-1" id="milk-rounds-title">Two milkmen in the family</h2>
             <button data-person="lionel" class="whom">Lionel James Riches<span>John’s uncle</span> <i data-i="tree"></i></button>
@@ -606,7 +609,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-school" data-route="john" data-number="06" aria-labelledby="the-school-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>06 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>06 / 31</span></div>
             <p class="label date">1906 and after · Norfolk</p>
             <h2 tabindex="-1" id="the-school-title">Back to Harleston</h2>
             <button data-person="winnie" class="whom">Winifred Lillian Nuthall<span>John’s mum</span> <i data-i="tree"></i></button>
@@ -630,7 +633,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-dairy" data-route="john" data-number="07" aria-labelledby="the-dairy-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>07 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>07 / 31</span></div>
             <p class="label date">1850–1871 · Great Yarmouth</p>
             <h2 tabindex="-1" id="the-dairy-title">The other Henry</h2>
             <button data-person="nevil" class="whom">Nevil Nuthall<span>John’s great-great-grandad</span> <i data-i="tree"></i></button>
@@ -654,7 +657,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="carriage" data-route="john" data-number="08" aria-labelledby="carriage-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>08 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>08 / 31</span></div>
             <p class="label date">April 1881 · Near Carlton Colville</p>
             <h2 tabindex="-1" id="carriage-title">The girl who fell out of a train</h2>
             <button data-person="helena" class="whom">Helena Adine Nuthall<span>John’s great-aunt</span> <i data-i="tree"></i></button>
@@ -675,7 +678,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-cart" data-route="john" data-number="09" aria-labelledby="the-cart-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>09 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>09 / 31</span></div>
             <p class="label date">1903–1907 · Harleston and Homersfield</p>
             <h2 tabindex="-1" id="the-cart-title">The price of a bridge toll</h2>
             <button data-person="henry" class="whom">Henry Chapman Nuthall<span>John’s great-grandad</span> <i data-i="tree"></i></button>
@@ -696,7 +699,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="butter-dish" data-route="john" data-number="10" aria-labelledby="butter-dish-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>10 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>10 / 31</span></div>
             <p class="label date">1894 · Harleston</p>
             <h2 tabindex="-1" id="butter-dish-title">A butter dish and a table lamp</h2>
             <button data-person="harry" class="whom">Harry Sidney Nuthall<span>John’s grandad</span> <i data-i="tree"></i></button>
@@ -717,7 +720,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="two-shillings" data-route="john" data-number="11" aria-labelledby="two-shillings-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>11 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>11 / 31</span></div>
             <p class="label date">1898–1900 · Harleston</p>
             <h2 tabindex="-1" id="two-shillings-title">Harry’s little brothers</h2>
             <button data-person="victor" class="whom">Herbert Victor Nuthall<span>John’s great-uncle</span> <i data-i="tree"></i></button>
@@ -741,7 +744,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="cash-book" data-route="john" data-number="12" aria-labelledby="cash-book-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>12 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>12 / 31</span></div>
             <p class="label date">1907–1908 · London Road, Harleston</p>
             <h2 tabindex="-1" id="cash-book-title">One creditor came</h2>
             <button data-person="harry" class="whom">Harry Sidney Nuthall<span>John’s grandad</span> <i data-i="tree"></i></button>
@@ -765,7 +768,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="osaka" data-route="john" data-number="13" aria-labelledby="osaka-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>13 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>13 / 31</span></div>
             <p class="label date">1900–1918 · Harleston Common</p>
             <h2 tabindex="-1" id="osaka-title">Twice in the same pond</h2>
             <button data-person="edwin" class="whom">Edwin Walter Nuthall<span>John’s great-uncle</span> <i data-i="tree"></i></button>
@@ -789,7 +792,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="john-logan" data-route="john" data-number="14" aria-labelledby="john-logan-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>14 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>14 / 31</span></div>
             <p class="label date">1837–1868 · Aylsham and Newport</p>
             <h2 tabindex="-1" id="john-logan-title">The other John Logan</h2>
             <button data-person="logan" class="whom">John Logan Colls<span>Ada’s likely dad</span> <i data-i="tree"></i></button>
@@ -810,7 +813,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="khartoum" data-route="john" data-number="15" aria-labelledby="khartoum-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>I  John’s family</span> <span>15 / 29</span></div>
+            <div class="folio"><span>I  John’s family</span> <span>15 / 31</span></div>
             <p class="label date">Good Friday, 1914 · Khartoum</p>
             <h2 tabindex="-1" id="khartoum-title">Tennis at 105 degrees</h2>
             <button data-person="stanley" class="whom">Stanley Reeve Colls<span>Ada’s possible cousin</span> <i data-i="tree"></i></button>
@@ -834,7 +837,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="two-dates" data-route="gillian" data-number="16" aria-labelledby="two-dates-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>16 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>16 / 31</span></div>
             <p class="label date">Winter 1943 · Lewisham</p>
             <h2 tabindex="-1" id="two-dates-title">One wedding, two dates</h2>
             <button data-person="gillian" class="whom">Gillian<span>Mum’s mum</span> <i data-i="tree"></i></button>
@@ -855,7 +858,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="thirteen-days" data-route="gillian" data-number="17" aria-labelledby="thirteen-days-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>17 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>17 / 31</span></div>
             <p class="label date">19 June 1921 · Peckham and Brockley</p>
             <h2 tabindex="-1" id="thirteen-days-title">Thirteen days to go</h2>
             <button data-person="lil" class="whom">Lilian Hyson<span>Gillian’s likely granny</span> <i data-i="tree"></i></button>
@@ -879,7 +882,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="sea-view" data-route="gillian" data-number="18" aria-labelledby="sea-view-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>18 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>18 / 31</span></div>
             <p class="label date">About 1921 · Cliftonville, Margate</p>
             <h2 tabindex="-1" id="sea-view-title">One of the best bedrooms</h2>
             <button data-person="lil" class="whom">Lilian Hyson<span>Gillian’s likely granny</span> <i data-i="tree"></i></button>
@@ -900,7 +903,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="two-weddings" data-route="gillian" data-number="19" aria-labelledby="two-weddings-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>19 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>19 / 31</span></div>
             <p class="label date">2–3 August 1890 · South London</p>
             <h2 tabindex="-1" id="two-weddings-title">Saturday in Walworth, Sunday in Camberwell</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Gillian’s likely grandad</span> <i data-i="tree"></i></button>
@@ -921,7 +924,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="york-road" data-route="gillian" data-number="20" aria-labelledby="york-road-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>20 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>20 / 31</span></div>
             <p class="label date">September 1895 · Lambeth</p>
             <h2 tabindex="-1" id="york-road-title">Sheep on York Road</h2>
             <button data-person="ford" class="whom">Alice Ford<span>Leonard’s likely mum</span> <i data-i="tree"></i></button>
@@ -955,7 +958,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="overleaf" data-route="gillian" data-number="21" aria-labelledby="overleaf-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>21 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>21 / 31</span></div>
             <p class="label date">1901 · 4 Bradshaw Street, Peckham</p>
             <h2 tabindex="-1" id="overleaf-title">Turn the page for the children</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Gillian’s likely grandad</span> <i data-i="tree"></i></button>
@@ -976,7 +979,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="waterman" data-route="gillian" data-number="22" aria-labelledby="waterman-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>22 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>22 / 31</span></div>
             <p class="label date">1921 · South London</p>
             <h2 tabindex="-1" id="waterman-title">A waterman on the Old Kent Road</h2>
             <button data-person="bartlett" class="whom">William Arthur Bartlett<span>Gillian’s great-grandad</span> <i data-i="tree"></i></button>
@@ -1000,7 +1003,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="paper-round" data-route="gillian" data-number="23" aria-labelledby="paper-round-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>23 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>23 / 31</span></div>
             <p class="label date">September 1939 · Moorside Road, Downham</p>
             <h2 tabindex="-1" id="paper-round-title">A bus driver and a paper round</h2>
             <button data-person="leonard" class="whom">Leonard Edward Bartlett<span>Gillian’s likely grandad</span> <i data-i="tree"></i></button>
@@ -1021,7 +1024,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="jack" data-route="gillian" data-number="24" aria-labelledby="jack-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>24 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>24 / 31</span></div>
             <p class="label date">17 December 1911 · Southwark</p>
             <h2 tabindex="-1" id="jack-title">The name he signed</h2>
             <button data-person="connie" class="whom">Constance Edith Barnard<span>Gillian’s mum</span> <i data-i="tree"></i></button>
@@ -1045,7 +1048,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="four-rooms" data-route="gillian" data-number="25" aria-labelledby="four-rooms-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>25 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>25 / 31</span></div>
             <p class="label date">April 1911 · Southwark</p>
             <h2 tabindex="-1" id="four-rooms-title">Six trades in four rooms</h2>
             <button data-person="jane" class="whom">Jane Johnson<span>Elizabeth’s likely mum</span> <i data-i="tree"></i></button>
@@ -1066,7 +1069,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-wig" data-route="gillian" data-number="26" aria-labelledby="the-wig-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>26 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>26 / 31</span></div>
             <p class="label date">1911 · Southwark</p>
             <h2 tabindex="-1" id="the-wig-title">What Elizabeth did for a living</h2>
             <button data-person="elizabeth" class="whom">Elizabeth Alice Lansdown<span>Gillian’s likely granny</span> <i data-i="tree"></i></button>
@@ -1087,7 +1090,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="friar-street" data-route="gillian" data-number="27" aria-labelledby="friar-street-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>27 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>27 / 31</span></div>
             <p class="label date">2 April 1911 · Southwark</p>
             <h2 tabindex="-1" id="friar-street-title">A line through Friar Street</h2>
             <button data-person="walter" class="whom">Walter Jack Barnard<span>Gillian’s likely grandad</span> <i data-i="tree"></i></button>
@@ -1108,7 +1111,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="the-decorator" data-route="gillian" data-number="28" aria-labelledby="the-decorator-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>28 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>28 / 31</span></div>
             <p class="label date">September 1910 · Blackfriars Road</p>
             <h2 tabindex="-1" id="the-decorator-title">Catherine’s wedding</h2>
             <button data-person="decorator" class="whom">William Barnard, decorator<span>Gillian’s great-grandad</span> <i data-i="tree"></i></button>
@@ -1129,7 +1132,7 @@ dialog::backdrop{background:#201c16a8}
         </div></article><article id="peabody" data-route="gillian" data-number="29" aria-labelledby="peabody-title">
         <div class="story">
           <div class="headline">
-            <div class="folio"><span>II  Gillian’s family</span> <span>29 / 29</span></div>
+            <div class="folio"><span>II  Gillian’s family</span> <span>29 / 31</span></div>
             <p class="label date">19 June 1921 · Blackfriars Road</p>
             <h2 tabindex="-1" id="peabody-title">Through the arch</h2>
             <button data-person="connie" class="whom">Constance Edith Barnard<span>Gillian’s mum</span> <i data-i="tree"></i></button>
@@ -1150,6 +1153,48 @@ dialog::backdrop{background:#201c16a8}
             <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/4289209" target="_blank" rel="noopener noreferrer">The Barnards at 4 M <i data-i="out"></i></a> · How we know him as Uncle Steve · <a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a> · Family notes and photographs · <a class="" href="https://stilwellhistory.uk/wp-content/uploads/2024/05/london_housing_southwark_philanthropy_part_2.pdf#page=9" target="_blank" rel="noopener noreferrer">The plan of Peabody Square <i data-i="out"></i></a> · <a class="" href="https://historicengland.org.uk/education/schools-resources/educational-images/workers-housing-peabody-estate-southwark-greater-london-ioe01-04556-15" target="_blank" rel="noopener noreferrer">The flats in Blackfriars Road <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_01755_0513_03" target="_blank" rel="noopener noreferrer">The three places of birth <i data-i="out"></i></a> · <a class="" href="https://maps.nls.uk/openlayers/?m=1&amp;id=188&amp;zoom=18&amp;lat=51.50060&amp;lon=-0.10435" target="_blank" rel="noopener noreferrer">The two sides of Blackfriars Road <i data-i="out"></i></a><br>Photograph by <a class="" href="https://commons.wikimedia.org/wiki/File:Peabody_Estate_01.jpg" target="_blank" rel="noopener noreferrer">Jwslubbock <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 <i data-i="out"></i></a><p class="reason">The plan shows Block M. Connie’s birth was registered in Lambeth in the September quarter. We don’t know if the family were still at 4 M then.</p></div>
             <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The plan shows Block M. Connie’s birth was registered in Lambeth in the September quarter. We don’t know if the family were still at 4 M then.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/63150/records/4289209" target="_blank" rel="noopener noreferrer">The Barnards at 4 M <i data-i="out"></i></a></b><p>1921 census, Blackfriars Road, RG 15/1800, schedule 192. The index lists Walter Barnard, his wife Elizabeth Alice, Violet Alice, Jessey Emily and Walter Stephen, aged one year and seven months. The original page would let us check the spelling and relationships.</p><small>Ancestry · A subscription may be needed</small></li><li><b>How we know him as Uncle Steve</b><p>The family tree lists Walter Stephen Barnard and Constance Edith Barnard as brother and sister. The photograph listed under his name is captioned “Uncle Steve”, just as the family remember him.</p></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8782/records/35791333" target="_blank" rel="noopener noreferrer">Connie’s birth index <i data-i="out"></i></a></b><p>Lambeth, July to September 1921, volume 1d, page 502. The index spells her mother’s maiden name Lansdowne.</p><small>Ancestry · A subscription may be needed</small></li><li><b>Family notes and photographs</b><p>Names, family relationships and captions passed down in the family. Only the details relevant to this chapter are given here.</p></li><li><b><a class="" href="https://stilwellhistory.uk/wp-content/uploads/2024/05/london_housing_southwark_philanthropy_part_2.pdf#page=9" target="_blank" rel="noopener noreferrer">The plan of Peabody Square <i data-i="out"></i></a></b><p>Martin Stilwell, Victorian Heroes, 2015, pp. 7–9. Figure 9 shows M beside K, beyond the second courtyard. The text describes the shared washrooms and the bathroom on the ground floor.</p></li><li><b><a class="" href="https://historicengland.org.uk/education/schools-resources/educational-images/workers-housing-peabody-estate-southwark-greater-london-ioe01-04556-15" target="_blank" rel="noopener noreferrer">The flats in Blackfriars Road <i data-i="out"></i></a></b><p>Historic England, Peabody Estate, Southwark. The original sixteen blocks were built in 1871 around two squares.</p></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2352/images/rg14_01755_0513_03" target="_blank" rel="noopener noreferrer">The three places of birth <i data-i="out"></i></a></b><p>Southwark, 1911 census, RG 14/1755, schedule 252. Walter Padwick signed the return for Letter U, Whitehill Houses, Orange Street. On the page Walter Barnard is “Brother of Wife”. His birthplace begins “Friar St Blackfriars”. The index gives only London.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://maps.nls.uk/openlayers/?m=1&amp;id=188&amp;zoom=18&amp;lat=51.50060&amp;lon=-0.10435" target="_blank" rel="noopener noreferrer">The two sides of Blackfriars Road <i data-i="out"></i></a></b><p>Ordnance Survey, London, 1890s, National Library of Scotland. Start at the west end of Friar Street. Look across the road and a little further south for the two courtyards of Peabody Square.</p></li><li><b>Photograph</b><p><a class="" href="https://commons.wikimedia.org/wiki/File:Peabody_Estate_01.jpg" target="_blank" rel="noopener noreferrer">Jwslubbock <i data-i="out"></i></a> · <a class="" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 <i data-i="out"></i></a></p></li></ul></details>
             <nav class="next" aria-label="Chapter 29"><a href="#the-decorator" aria-label="Previous, Catherine’s wedding"><i data-i="left"></i></a>
+            <a href="#arwyn"><span>The extra d</span> <i data-i="arrow"></i></a></nav>
+          </div>
+        </div></article><article id="arwyn" data-route="gillian" data-number="30" aria-labelledby="arwyn-title">
+        <div class="story">
+          <div class="headline">
+            <div class="folio"><span>II  Gillian’s family</span> <span>30 / 31</span></div>
+            <p class="label date">1937 and 1963 · Cardiff and Bromley</p>
+            <h2 tabindex="-1" id="arwyn-title">The extra d</h2>
+            <button data-person="arwyn" class="whom">Arwyn Edward Gilvear<span>Gillian’s stepdad</span> <i data-i="tree"></i></button>
+            <p class="printLine">Mum <span aria-hidden="true">›</span> Gillian <span aria-hidden="true">›</span> Connie <span aria-hidden="true">›</span> Arwyn</p>
+          </div>
+          <div class="imageblock"><figure class="plate">
+        <canvas data-plate="twoNames" role="img" aria-label="A pencil drawing of two index cards. One reads Ardwyn and the other Arwyn."></canvas>
+        <figcaption><button type="button" data-replay aria-label="Draw again, The extra d"><i data-i="replay"></i> Draw again</button></figcaption></figure></div>
+          <div class="copy">
+            <div class="prose"><p>Gillian’s mum Connie married again in 1963. Her new husband was Arwyn Gilvear.</p><p>That’s how his name appears in the marriage index. It’s how the family labelled his photographs too. But look him up in the Cardiff births for 1937 and there’s an extra letter. About two thirds of the way down the left column, just below Giltrow, he’s <em>Ardwyn</em>.</p><p>Was it a typing mistake? We found four other Ardwyns in the birth index for the 1930s, all in Wales and all registered before our Arwyn. Across England and Wales there were ninety-six Arwyns.</p><p>We still don’t know which spelling is on his birth certificate. By the time he and Connie were living at 4 Byron Court in Lordship Lane, the d had gone. There they are, one below the other in the electoral register, <em>Arwyn E. Gilvear</em> and <em>Constance E. Gilvear</em>.</p></div>
+            <div class="twohomes names"><div><b>Ardwyn E.</b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8782/images/ons_b19371az-0410?pId=31670485" target="_blank" rel="noopener noreferrer">1937 birth index <i data-i="out"></i></a></div><div><b>Arwyn E.</b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8753/images/ons_m19633az-0473?pId=41694327" target="_blank" rel="noopener noreferrer">1963 marriage index <i data-i="out"></i></a></div></div>
+            <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Byron%20Court%2C%20Lordship%20Lane%2C%20London%20SE22%2C%20England" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
+            <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8753/images/ons_m19633az-0473?pId=41694327" target="_blank" rel="noopener noreferrer">The marriage index, 1963 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_611411_1275-00167?pId=256081336" target="_blank" rel="noopener noreferrer">Arwyn and Connie at home <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8782/images/ons_b19371az-0410?pId=31670485" target="_blank" rel="noopener noreferrer">The birth index, 1937 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/45143010" target="_blank" rel="noopener noreferrer">Cecil and Audrey <i data-i="out"></i></a> · <a class="" href="https://www.freebmd.org.uk/search" target="_blank" rel="noopener noreferrer">The two spellings in the 1930s <i data-i="out"></i></a> · <a class="" href="https://probatesearch.service.gov.uk/" target="_blank" rel="noopener noreferrer">Arwyn’s full name <i data-i="out"></i></a><p class="reason">The d is on the printed page. The cards are drawings. Arwyn’s parents, Cecil Gilvear and Audrey Swinford, married in Cardiff the previous year.</p></div>
+            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The d is on the printed page. The cards are drawings. Arwyn’s parents, Cecil Gilvear and Audrey Swinford, married in Cardiff the previous year.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8753/images/ons_m19633az-0473?pId=41694327" target="_blank" rel="noopener noreferrer">The marriage index, 1963 <i data-i="out"></i></a></b><p>Bromley, July to September, volume 5b, page 481. The printed entry reads Arwyn E Gilvear and gives Bartlett as his bride’s surname. The linked entry names Constance E Bartlett.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/1795/images/40020_611411_1275-00167?pId=256081336" target="_blank" rel="noopener noreferrer">Arwyn and Connie at home <i data-i="out"></i></a></b><p>Dulwich, electoral register filed under 1963, College ward VB, page 3. The two names are at 4 Byron Court, Lordship Lane. Look down the first column of the right-hand page to entries 400 and 401. Campbell Court starts at 463.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8782/images/ons_b19371az-0410?pId=31670485" target="_blank" rel="noopener noreferrer">The birth index, 1937 <i data-i="out"></i></a></b><p>March quarter, printed page 334, left column below Giltrow. Ardwyn E Gilvear, mother’s maiden surname Swinford, Cardiff, volume 11a, page 427. The index abbreviates his middle name.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/45143010" target="_blank" rel="noopener noreferrer">Cecil and Audrey <i data-i="out"></i></a></b><p>Cecil E Gilvear and Audrey L Swinford. Cardiff, April to June 1936, volume 11a, page 729. The family also has a photograph captioned “Cecil and Arwyn Gilvear”.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.freebmd.org.uk/search" target="_blank" rel="noopener noreferrer">The two spellings in the 1930s <i data-i="out"></i></a></b><p>Births in England and Wales, March quarter 1930 to December quarter 1939. Leave the surname blank and search the first names separately, allowing middle initials. On 26 December 2026 the counts were 96 for Arwyn and five for Ardwyn. These are counts of index entries.</p></li><li><b><a class="" href="https://probatesearch.service.gov.uk/" target="_blank" rel="noopener noreferrer">Arwyn’s full name <i data-i="out"></i></a></b><p>The 2017 probate index gives Arwyn Edward Gilvear. Search Gilvear in 2017, grant number 5258915.</p></li></ul></details>
+            <nav class="next" aria-label="Chapter 30"><a href="#peabody" aria-label="Previous, Through the arch"><i data-i="left"></i></a>
+            <a href="#bernard-avenue"><span>Twenty-nine years later</span> <i data-i="arrow"></i></a></nav>
+          </div>
+        </div></article><article id="bernard-avenue" data-route="gillian" data-number="31" aria-labelledby="bernard-avenue-title">
+        <div class="story">
+          <div class="headline">
+            <div class="folio"><span>II  Gillian’s family</span> <span>31 / 31</span></div>
+            <p class="label date">1924 and 1954 · Cardiff</p>
+            <h2 tabindex="-1" id="bernard-avenue-title">Twenty-nine years later</h2>
+            <button data-person="robertG" class="whom">Robert Gilvear<span>Arwyn’s grandad</span> <i data-i="tree"></i></button>
+            <p class="printLine">Mum <span aria-hidden="true">›</span> Gillian <span aria-hidden="true">›</span> Connie <span aria-hidden="true">›</span> Arwyn <span aria-hidden="true">›</span> Cecil <span aria-hidden="true">›</span> Robert</p>
+          </div>
+          <div class="imageblock"><figure class="plate">
+        <canvas data-plate="riveter" role="img" aria-label="A riveted steamship at the docks, with a crane on the quay. An illustration of the work Robert and John did in Cardiff."></canvas>
+        <figcaption><button type="button" data-replay aria-label="Draw again, Twenty-nine years later"><i data-i="replay"></i> Draw again</button></figcaption></figure></div>
+          <div class="copy">
+            <div class="prose"><p>Robert Gilvear was the grandfather of Gillian’s stepdad, Arwyn. He was a boilermaker at Cardiff docks. In 1911 his eldest boy, John, worked there too. John was seventeen and already a shipwright.</p><p>At home in Brook Street, the baby of the family was Cecil, Arwyn’s dad. He was a year old. When Robert sat down to fill in the census that April, he had twelve people to fit on the form. Four of them were visitors.</p><p>Robert died in November 1924. We looked for him in the probate book for that year, then in the one for 1925. No sign of him.</p><p>He turns up in January 1954. Twenty-nine years after his death, his widow Mary was given authority to deal with his estate. The entry puts it at £505. It gives their address, 11 Bernard Avenue, but no clue as to what took so long.</p><p>When Mary died in 1966 her address was still number 11.</p></div>
+
+            <div class="more"><a class="go maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Bernard%20Avenue%2C%20Victoria%20Park%2C%20Cardiff%2C%20Wales" target="_blank" rel="noopener noreferrer">See the place today <i data-i="out"></i></a></div>
+            <div class="paperRefs"><b>Sources  </b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2353/images/rg14_32135_0435_06?pId=216877" target="_blank" rel="noopener noreferrer">The Gilvears in Cardiff <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/45143010" target="_blank" rel="noopener noreferrer">Cecil and Audrey <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8782/images/ons_b19371az-0410?pId=31670485" target="_blank" rel="noopener noreferrer">The birth index, 1937 <i data-i="out"></i></a> · <a class="" href="https://www.ancestry.co.uk/imageviewer/collections/1904/images/32858_611411_2013-00278?pId=14800161" target="_blank" rel="noopener noreferrer">Robert’s entry in 1954 <i data-i="out"></i></a> · <a class="" href="https://probatesearch.service.gov.uk/" target="_blank" rel="noopener noreferrer">Mary’s entry in 1966 <i data-i="out"></i></a><p class="reason">The calendar lists grants in the year they were made. The £505 is the value recorded for Robert’s estate. It doesn’t tell us how much Mary received. The ship is imagined.</p></div>
+            <details class="evidence"><summary>Sources and notes <i data-i="chevron"></i></summary><p class="reason">The calendar lists grants in the year they were made. The £505 is the value recorded for Robert’s estate. It doesn’t tell us how much Mary received. The ship is imagined.</p><ul><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/2353/images/rg14_32135_0435_06?pId=216877" target="_blank" rel="noopener noreferrer">The Gilvears in Cardiff <i data-i="out"></i></a></b><p>1911 census, RG 14/32135, schedule 219. Robert signed the form for 47 Brook Street, Riverside. His wife Mary A and six children were at home, including Cecil E aged one. Four members of the Spencer family were visiting.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/search/collections/8753/records/45143010" target="_blank" rel="noopener noreferrer">Cecil and Audrey <i data-i="out"></i></a></b><p>Cecil E Gilvear and Audrey L Swinford. Cardiff, April to June 1936, volume 11a, page 729. The family also has a photograph captioned “Cecil and Arwyn Gilvear”.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/8782/images/ons_b19371az-0410?pId=31670485" target="_blank" rel="noopener noreferrer">The birth index, 1937 <i data-i="out"></i></a></b><p>March quarter, printed page 334, left column below Giltrow. Ardwyn E Gilvear, mother’s maiden surname Swinford, Cardiff, volume 11a, page 427. The index abbreviates his middle name.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://www.ancestry.co.uk/imageviewer/collections/1904/images/32858_611411_2013-00278?pId=14800161" target="_blank" rel="noopener noreferrer">Robert’s entry in 1954 <i data-i="out"></i></a></b><p>National Probate Calendar, 1954, page 545, top of the right column. Robert Gilvear, 11 Bernard Avenue, Cardiff. Death on 26 November 1924. Administration in London on 9 January 1954 to his widow, Mary Ann Amelia Gilvear. Effects £505.</p><small>Ancestry · A subscription may be needed</small></li><li><b><a class="" href="https://probatesearch.service.gov.uk/" target="_blank" rel="noopener noreferrer">Mary’s entry in 1966 <i data-i="out"></i></a></b><p>Search Gilvear in 1966. The entry for Mary Ann Amelia, on page 153, gives 11 Bernard Avenue, Victoria Park, Cardiff. Her probate was granted at Llandaff on 16 June.</p></li></ul></details>
+            <nav class="next" aria-label="Chapter 31"><a href="#arwyn" aria-label="Previous, The extra d"><i data-i="left"></i></a>
             <a href="#home"><span>Back to the cover</span> <i data-i="arrow"></i></a></nav>
           </div>
         </div></article></div>
@@ -1373,7 +1418,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details>
 <script>
 (()=>{
 'use strict'
-const album={"people":{"mum":["Mum","","","Mum"],"john":["John Logan Riches","mum","Dad","John"],"gillian":["Gillian","mum","Mum","Gillian"],"alex":["Alexander Francis Riches","john","Dad","Alexander"],"winnie":["Winifred Lillian Nuthall","john","Mum","Winifred"],"auntWin":["Winnifred Riches","alex","Sister","Winnifred"],"lionel":["Lionel James Riches","alex","Brother","Lionel"],"gordon":["Gordon Keith Riches","alex","Brother","Gordon"],"frederick":["Frederick Riches","alex","Dad","Frederick"],"isabella":["Isabella J Riches","alex","Likely mum","Isabella"],"harry":["Harry Sidney Nuthall","winnie","Dad","Harry"],"ada":["Ada Victoria Colls","winnie","Mum","Ada"],"henry":["Henry Chapman Nuthall","harry","Dad","Henry"],"alice":["Alice Adeline Wright","harry","Mum","Alice"],"lilian":["Lilian Margaret Nuthall","harry","Sister","Lilian"],"helena":["Helena Adine Nuthall","harry","Sister","Helena"],"edwin":["Edwin Walter Nuthall","harry","Brother","Edwin"],"nevil":["Nevil Nuthall","henry","Dad","Nevil"],"hannah":["Hannah Simons","henry","Mum","Hannah"],"victor":["Herbert Victor Nuthall","harry","Brother","Victor"],"will":["William Robert Stanley Nuthall","harry","Brother","William"],"logan":["John Logan Colls","ada","Likely dad","John Logan"],"victoria":["Victoria Mills","ada","Likely mum","Victoria"],"thomas":["Thomas Reeve Colls","logan","Dad","Thomas"],"stanley":["Stanley Reeve Colls","ada","Possible cousin","Stanley"],"douglas":["Douglas Leonard Bartlett","gillian","Dad","Douglas"],"connie":["Constance Edith Barnard","gillian","Mum","Connie"],"leonard":["Leonard Edward Bartlett","douglas","Likely dad","Leonard"],"lil":["Lilian Hyson","douglas","Likely mum","Lilian"],"bartlett":["William Arthur Bartlett","leonard","Dad","William"],"ford":["Alice Ford","leonard","Likely mum","Alice"],"hyson":["Samuel William Hyson","lil","Likely dad","Samuel"],"fisher":["Mary Ann Fisher","lil","Likely mum","Mary Ann"],"wallace":["Edgar Wallace Bartlett","douglas","Brother","Wallace"],"elizabeth":["Elizabeth Alice Lansdown","connie","Likely mum","Elizabeth"],"walter":["Walter Jack Barnard","connie","Likely dad","Walter Jack"],"steve":["Walter Stephen Barnard","connie","Brother","Uncle Steve"],"polisher":["William Lansdown","elizabeth","Dad","William"],"jane":["Jane Johnson","elizabeth","Likely mum","Jane"],"matilda":["Matilda Lansdown","elizabeth","Sister","Matilda"],"joseph":["Joseph Lansdown","elizabeth","Brother","Joseph"],"alfred":["Alfred George Lansdown","elizabeth","Brother","Alfred"],"decorator":["William Barnard, decorator","walter","Dad","William"],"mrsbarnard":["Catherine, William’s wife","walter","Likely mum","Catherine"],"padwick":["Catherine Barnard","walter","Sister","Catherine"]},"chapters":[{"slug":"three-minutes","group":"john","person":"john","title":"Three minutes to pack","when":"About 1997","town":"Rwanda to Burundi","also":[],"place":""},{"slug":"the-ceiling","group":"john","person":"john","title":"The hole in the ceiling","when":"Burundi, about 2016","town":"Bujumbura","also":[],"place":"Bujumbura, Burundi"},{"slug":"preston-wedding","group":"john","person":"alex","title":"John’s mum and dad","when":"5 June 1937","town":"Preston, Sussex","also":["winnie","auntWin","gordon","frederick","harry","john"],"place":"St Peter’s Church, Preston Park, Brighton, Sussex, UK"},{"slug":"bellwood-road","group":"john","person":"alex","title":"The address on the back","when":"19 June 1921","town":"Peckham, south London","also":["frederick","isabella","auntWin","lionel","gordon","john"],"place":"31 Bellwood Road, Nunhead, London, UK"},{"slug":"milk-rounds","group":"john","person":"lionel","title":"Two milkmen in the family","when":"September 1939","town":"South London","also":["gordon","alex","john"],"place":"31 Bellwood Road, Nunhead, London, UK"},{"slug":"the-school","group":"john","person":"winnie","title":"Back to Harleston","when":"1906 and after","town":"Norfolk","also":["harry","ada","lilian","henry","alice"],"place":"The Thoroughfare, Harleston, Norfolk, UK"},{"slug":"the-dairy","group":"john","person":"nevil","title":"The other Henry","when":"1850–1871","town":"Great Yarmouth","also":["hannah","henry","harry"],"place":"Market Place, Great Yarmouth, Norfolk, UK"},{"slug":"carriage","group":"john","person":"helena","title":"The girl who fell out of a train","when":"April 1881","town":"Near Carlton Colville","also":["henry"],"place":"Carlton Colville, Suffolk, UK"},{"slug":"the-cart","group":"john","person":"henry","title":"The price of a bridge toll","when":"1903–1907","town":"Harleston and Homersfield","also":["alice"],"place":"Homersfield Bridge, Suffolk, UK"},{"slug":"butter-dish","group":"john","person":"harry","title":"A butter dish and a table lamp","when":"1894","town":"Harleston","also":["henry"],"place":"The Swan Hotel, Harleston, Norfolk, UK"},{"slug":"two-shillings","group":"john","person":"victor","title":"Harry’s little brothers","when":"1898–1900","town":"Harleston","also":["will","harry","helena","lilian"],"place":""},{"slug":"cash-book","group":"john","person":"harry","title":"One creditor came","when":"1907–1908","town":"London Road, Harleston","also":["ada"],"place":"London Road, Harleston, Norfolk, UK"},{"slug":"osaka","group":"john","person":"edwin","title":"Twice in the same pond","when":"1900–1918","town":"Harleston Common","also":[],"place":"Menin Gate, Ieper, Belgium"},{"slug":"john-logan","group":"john","person":"logan","title":"The other John Logan","when":"1837–1868","town":"Aylsham and Newport","also":["ada","thomas","victoria"],"place":"Newport, Essex, UK"},{"slug":"khartoum","group":"john","person":"stanley","title":"Tennis at 105 degrees","when":"Good Friday, 1914","town":"Khartoum","also":[],"place":"Khartoum, Sudan"},{"slug":"two-dates","group":"gillian","person":"gillian","title":"One wedding, two dates","when":"Winter 1943","town":"Lewisham","also":["douglas","connie","leonard","lil"],"place":"Lewisham, London, UK"},{"slug":"thirteen-days","group":"gillian","person":"lil","title":"Thirteen days to go","when":"19 June 1921","town":"Peckham and Brockley","also":["leonard","douglas","hyson","fisher"],"place":"Peckham, London, UK"},{"slug":"sea-view","group":"gillian","person":"lil","title":"One of the best bedrooms","when":"About 1921","town":"Cliftonville, Margate","also":[],"place":"79 Eastern Esplanade, Cliftonville, Margate, Kent CT9 2JP, UK"},{"slug":"two-weddings","group":"gillian","person":"leonard","title":"Saturday in Walworth, Sunday in Camberwell","when":"2–3 August 1890","town":"South London","also":["lil","hyson","fisher","bartlett","ford"],"place":"Surrey Square, Walworth, London, UK"},{"slug":"york-road","group":"gillian","person":"ford","title":"Sheep on York Road","when":"September 1895","town":"Lambeth","also":["leonard","bartlett"],"place":"Former General Lying-In Hospital, York Road, Lambeth, London SE1, UK"},{"slug":"overleaf","group":"gillian","person":"leonard","title":"Turn the page for the children","when":"1901","town":"4 Bradshaw Street, Peckham","also":["bartlett","ford"],"place":"Leyton Square, Peckham, London, UK"},{"slug":"waterman","group":"gillian","person":"bartlett","title":"A waterman on the Old Kent Road","when":"1921","town":"South London","also":["leonard"],"place":"Gasholder 13, Old Kent Road, London, UK"},{"slug":"paper-round","group":"gillian","person":"leonard","title":"A bus driver and a paper round","when":"September 1939","town":"Moorside Road, Downham","also":["lil","wallace"],"place":"Moorside Road, Downham, Bromley, UK"},{"slug":"jack","group":"gillian","person":"connie","title":"The name he signed","when":"17 December 1911","town":"Southwark","also":["elizabeth","walter","decorator"],"place":"St George the Martyr, Borough High Street, London, UK"},{"slug":"four-rooms","group":"gillian","person":"jane","title":"Six trades in four rooms","when":"April 1911","town":"Southwark","also":["polisher","matilda","joseph","alfred","elizabeth"],"place":"Borough High Street, Southwark, London, UK"},{"slug":"the-wig","group":"gillian","person":"elizabeth","title":"What Elizabeth did for a living","when":"1911","town":"Southwark","also":["polisher","connie","walter"],"place":""},{"slug":"friar-street","group":"gillian","person":"walter","title":"A line through Friar Street","when":"2 April 1911","town":"Southwark","also":["padwick","decorator","elizabeth"],"place":"Webber Street and Blackfriars Road, Southwark, London, UK"},{"slug":"the-decorator","group":"gillian","person":"decorator","title":"Catherine’s wedding","when":"September 1910","town":"Blackfriars Road","also":["padwick","walter","mrsbarnard"],"place":"Christ Church, Blackfriars Road, Southwark, London, UK"},{"slug":"peabody","group":"gillian","person":"connie","title":"Through the arch","when":"19 June 1921","town":"Blackfriars Road","also":["walter","elizabeth","steve"],"place":"Peabody Square, Blackfriars Road, Southwark, London SE1, UK"}],"images":{"engraving":["Sheep outside the General Lying-In Hospital in 1830. Look for the boy with a hoop on the right.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_General_Lying-in_Hospital,_York_Road,_Waterloo._Engravin_Wellcome_L0014341.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">J. Shury after N. Whittock, Wellcome Collection, L0014341 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"nurse":["A nurse with a baby in an incubator at the hospital in 1908, thirteen years after Leonard’s birth.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:General_Lying_In_Hospital,_York_Road;_nurse_sitting_with_bab_Wellcome_L0013048.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wellcome Collection, L0013048 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"york":["The same entrance on York Road in May 2021. The four columns are still there.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:General_Lying_in_Hospital,_near_Waterloo_(02).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Ethan Doyle White \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"collection":["The children’s collection in the Harleston parish magazine, 1898.","\u003ca class=\"\" href=\"https://archive.org/details/1898-home-words-for-heart-hearth.-the-redenhall-harleston-wortwell-parish-magazi/page/n332/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Home Words, Redenhall, Harleston and Wortwell \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"market":["Great Yarmouth market in the 1890s. The spire of St Nicholas’s rises above the stalls.","\u003ca class=\"\" href=\"https://www.loc.gov/resource/ppmsc.09028/\" target=\"_blank\" rel=\"noopener noreferrer\">Library of Congress, Photochrom collection, no. 10246 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_market%2C_Yarmouth%2C_England-LCCN2002708287.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"road":["Bunting over The Thoroughfare, Harleston, in April 2021.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:-2021-04-24_The_Thoroughfare%2C_Harleston%2C_Norfolk.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Hilton \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"shore":["Bujumbura and Lake Tanganyika, seen from the hills in 2006.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Bujumbura.JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Attributed to Tequendamia \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Public domain"],"works":["The iron frame of gasholder no. 13 at the Old Kent Road works in 2022.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Doyle of London \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"bank":["St George the Martyr, Southwark, on a December evening in 2007.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">LoopZilla \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"menin":["The Menin Gate in Ypres, photographed in 2007. Edwin’s name is among those on the memorial.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_Menin_Gate_Memorial_in_leper_%28Ypres%29%2C_Belgium_%281059339251%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jim Linwood \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"colls":["The Sudan detachment of the Royal Army Medical Corps. Staff-Serjeant Colls stands at the far right of the middle row.","\u003ca class=\"\" href=\"https://archive.org/details/jramc-1914-vol23/page/n687/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of the Royal Army Medical Corps, 1914 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Corps News, p. 9"],"peabody":["The entrance from Blackfriars Road, September 2019. Look for the name in the stone above the lamp.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Peabody_Estate_01.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jwslubbock \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"]}}
+const album={"people":{"mum":["Mum","","","Mum"],"john":["John Logan Riches","mum","Dad","John"],"gillian":["Gillian","mum","Mum","Gillian"],"alex":["Alexander Francis Riches","john","Dad","Alexander"],"winnie":["Winifred Lillian Nuthall","john","Mum","Winifred"],"auntWin":["Winnifred Riches","alex","Sister","Winnifred"],"lionel":["Lionel James Riches","alex","Brother","Lionel"],"gordon":["Gordon Keith Riches","alex","Brother","Gordon"],"frederick":["Frederick Riches","alex","Dad","Frederick"],"isabella":["Isabella J Riches","alex","Likely mum","Isabella"],"harry":["Harry Sidney Nuthall","winnie","Dad","Harry"],"ada":["Ada Victoria Colls","winnie","Mum","Ada"],"henry":["Henry Chapman Nuthall","harry","Dad","Henry"],"alice":["Alice Adeline Wright","harry","Mum","Alice"],"lilian":["Lilian Margaret Nuthall","harry","Sister","Lilian"],"helena":["Helena Adine Nuthall","harry","Sister","Helena"],"edwin":["Edwin Walter Nuthall","harry","Brother","Edwin"],"nevil":["Nevil Nuthall","henry","Dad","Nevil"],"hannah":["Hannah Simons","henry","Mum","Hannah"],"victor":["Herbert Victor Nuthall","harry","Brother","Victor"],"will":["William Robert Stanley Nuthall","harry","Brother","William"],"logan":["John Logan Colls","ada","Likely dad","John Logan"],"victoria":["Victoria Mills","ada","Likely mum","Victoria"],"thomas":["Thomas Reeve Colls","logan","Dad","Thomas"],"stanley":["Stanley Reeve Colls","ada","Possible cousin","Stanley"],"douglas":["Douglas Leonard Bartlett","gillian","Dad","Douglas"],"connie":["Constance Edith Barnard","gillian","Mum","Connie"],"leonard":["Leonard Edward Bartlett","douglas","Likely dad","Leonard"],"lil":["Lilian Hyson","douglas","Likely mum","Lilian"],"bartlett":["William Arthur Bartlett","leonard","Dad","William"],"ford":["Alice Ford","leonard","Likely mum","Alice"],"hyson":["Samuel William Hyson","lil","Likely dad","Samuel"],"fisher":["Mary Ann Fisher","lil","Likely mum","Mary Ann"],"wallace":["Edgar Wallace Bartlett","douglas","Brother","Wallace"],"elizabeth":["Elizabeth Alice Lansdown","connie","Likely mum","Elizabeth"],"walter":["Walter Jack Barnard","connie","Likely dad","Walter Jack"],"steve":["Walter Stephen Barnard","connie","Brother","Uncle Steve"],"polisher":["William Lansdown","elizabeth","Dad","William"],"jane":["Jane Johnson","elizabeth","Likely mum","Jane"],"matilda":["Matilda Lansdown","elizabeth","Sister","Matilda"],"joseph":["Joseph Lansdown","elizabeth","Brother","Joseph"],"alfred":["Alfred George Lansdown","elizabeth","Brother","Alfred"],"decorator":["William Barnard, decorator","walter","Dad","William"],"mrsbarnard":["Catherine, William’s wife","walter","Likely mum","Catherine"],"padwick":["Catherine Barnard","walter","Sister","Catherine"],"arwyn":["Arwyn Edward Gilvear","connie","Second husband","Arwyn"],"cecil":["Cecil Edward Gilvear","arwyn","Dad","Cecil"],"audrey":["Audrey Lilian Swinford","arwyn","Mum","Audrey"],"robertG":["Robert Gilvear","cecil","Dad","Robert"],"maryG":["Mary Ann Amelia Gilvear","cecil","Likely mum","Mary"]},"chapters":[{"slug":"three-minutes","group":"john","person":"john","title":"Three minutes to pack","when":"About 1997","town":"Rwanda to Burundi","also":[],"place":""},{"slug":"the-ceiling","group":"john","person":"john","title":"The hole in the ceiling","when":"Burundi, about 2016","town":"Bujumbura","also":[],"place":"Bujumbura, Burundi"},{"slug":"preston-wedding","group":"john","person":"alex","title":"John’s mum and dad","when":"5 June 1937","town":"Preston, Sussex","also":["winnie","auntWin","gordon","frederick","harry","john"],"place":"St Peter’s Church, Preston Park, Brighton, Sussex, UK"},{"slug":"bellwood-road","group":"john","person":"alex","title":"The address on the back","when":"19 June 1921","town":"Peckham, south London","also":["frederick","isabella","auntWin","lionel","gordon","john"],"place":"31 Bellwood Road, Nunhead, London, UK"},{"slug":"milk-rounds","group":"john","person":"lionel","title":"Two milkmen in the family","when":"September 1939","town":"South London","also":["gordon","alex","john"],"place":"31 Bellwood Road, Nunhead, London, UK"},{"slug":"the-school","group":"john","person":"winnie","title":"Back to Harleston","when":"1906 and after","town":"Norfolk","also":["harry","ada","lilian","henry","alice"],"place":"The Thoroughfare, Harleston, Norfolk, UK"},{"slug":"the-dairy","group":"john","person":"nevil","title":"The other Henry","when":"1850–1871","town":"Great Yarmouth","also":["hannah","henry","harry"],"place":"Market Place, Great Yarmouth, Norfolk, UK"},{"slug":"carriage","group":"john","person":"helena","title":"The girl who fell out of a train","when":"April 1881","town":"Near Carlton Colville","also":["henry"],"place":"Carlton Colville, Suffolk, UK"},{"slug":"the-cart","group":"john","person":"henry","title":"The price of a bridge toll","when":"1903–1907","town":"Harleston and Homersfield","also":["alice"],"place":"Homersfield Bridge, Suffolk, UK"},{"slug":"butter-dish","group":"john","person":"harry","title":"A butter dish and a table lamp","when":"1894","town":"Harleston","also":["henry"],"place":"The Swan Hotel, Harleston, Norfolk, UK"},{"slug":"two-shillings","group":"john","person":"victor","title":"Harry’s little brothers","when":"1898–1900","town":"Harleston","also":["will","harry","helena","lilian"],"place":""},{"slug":"cash-book","group":"john","person":"harry","title":"One creditor came","when":"1907–1908","town":"London Road, Harleston","also":["ada"],"place":"London Road, Harleston, Norfolk, UK"},{"slug":"osaka","group":"john","person":"edwin","title":"Twice in the same pond","when":"1900–1918","town":"Harleston Common","also":[],"place":"Menin Gate, Ieper, Belgium"},{"slug":"john-logan","group":"john","person":"logan","title":"The other John Logan","when":"1837–1868","town":"Aylsham and Newport","also":["ada","thomas","victoria"],"place":"Newport, Essex, UK"},{"slug":"khartoum","group":"john","person":"stanley","title":"Tennis at 105 degrees","when":"Good Friday, 1914","town":"Khartoum","also":[],"place":"Khartoum, Sudan"},{"slug":"two-dates","group":"gillian","person":"gillian","title":"One wedding, two dates","when":"Winter 1943","town":"Lewisham","also":["douglas","connie","leonard","lil"],"place":"Lewisham, London, UK"},{"slug":"thirteen-days","group":"gillian","person":"lil","title":"Thirteen days to go","when":"19 June 1921","town":"Peckham and Brockley","also":["leonard","douglas","hyson","fisher"],"place":"Peckham, London, UK"},{"slug":"sea-view","group":"gillian","person":"lil","title":"One of the best bedrooms","when":"About 1921","town":"Cliftonville, Margate","also":[],"place":"79 Eastern Esplanade, Cliftonville, Margate, Kent CT9 2JP, UK"},{"slug":"two-weddings","group":"gillian","person":"leonard","title":"Saturday in Walworth, Sunday in Camberwell","when":"2–3 August 1890","town":"South London","also":["lil","hyson","fisher","bartlett","ford"],"place":"Surrey Square, Walworth, London, UK"},{"slug":"york-road","group":"gillian","person":"ford","title":"Sheep on York Road","when":"September 1895","town":"Lambeth","also":["leonard","bartlett"],"place":"Former General Lying-In Hospital, York Road, Lambeth, London SE1, UK"},{"slug":"overleaf","group":"gillian","person":"leonard","title":"Turn the page for the children","when":"1901","town":"4 Bradshaw Street, Peckham","also":["bartlett","ford"],"place":"Leyton Square, Peckham, London, UK"},{"slug":"waterman","group":"gillian","person":"bartlett","title":"A waterman on the Old Kent Road","when":"1921","town":"South London","also":["leonard"],"place":"Gasholder 13, Old Kent Road, London, UK"},{"slug":"paper-round","group":"gillian","person":"leonard","title":"A bus driver and a paper round","when":"September 1939","town":"Moorside Road, Downham","also":["lil","wallace"],"place":"Moorside Road, Downham, Bromley, UK"},{"slug":"jack","group":"gillian","person":"connie","title":"The name he signed","when":"17 December 1911","town":"Southwark","also":["elizabeth","walter","decorator"],"place":"St George the Martyr, Borough High Street, London, UK"},{"slug":"four-rooms","group":"gillian","person":"jane","title":"Six trades in four rooms","when":"April 1911","town":"Southwark","also":["polisher","matilda","joseph","alfred","elizabeth"],"place":"Borough High Street, Southwark, London, UK"},{"slug":"the-wig","group":"gillian","person":"elizabeth","title":"What Elizabeth did for a living","when":"1911","town":"Southwark","also":["polisher","connie","walter"],"place":""},{"slug":"friar-street","group":"gillian","person":"walter","title":"A line through Friar Street","when":"2 April 1911","town":"Southwark","also":["padwick","decorator","elizabeth"],"place":"Webber Street and Blackfriars Road, Southwark, London, UK"},{"slug":"the-decorator","group":"gillian","person":"decorator","title":"Catherine’s wedding","when":"September 1910","town":"Blackfriars Road","also":["padwick","walter","mrsbarnard"],"place":"Christ Church, Blackfriars Road, Southwark, London, UK"},{"slug":"peabody","group":"gillian","person":"connie","title":"Through the arch","when":"19 June 1921","town":"Blackfriars Road","also":["walter","elizabeth","steve"],"place":"Peabody Square, Blackfriars Road, Southwark, London SE1, UK"},{"slug":"arwyn","group":"gillian","person":"arwyn","title":"The extra d","when":"1937 and 1963","town":"Cardiff and Bromley","also":["connie","gillian","cecil","audrey"],"place":"Byron Court, Lordship Lane, London SE22, England"},{"slug":"bernard-avenue","group":"gillian","person":"robertG","title":"Twenty-nine years later","when":"1924 and 1954","town":"Cardiff","also":["cecil","arwyn","connie","maryG"],"place":"Bernard Avenue, Victoria Park, Cardiff, Wales"}],"images":{"engraving":["Sheep outside the General Lying-In Hospital in 1830. Look for the boy with a hoop on the right.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_General_Lying-in_Hospital,_York_Road,_Waterloo._Engravin_Wellcome_L0014341.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">J. Shury after N. Whittock, Wellcome Collection, L0014341 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"nurse":["A nurse with a baby in an incubator at the hospital in 1908, thirteen years after Leonard’s birth.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:General_Lying_In_Hospital,_York_Road;_nurse_sitting_with_bab_Wellcome_L0013048.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wellcome Collection, L0013048 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"york":["The same entrance on York Road in May 2021. The four columns are still there.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:General_Lying_in_Hospital,_near_Waterloo_(02).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Ethan Doyle White \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"collection":["The children’s collection in the Harleston parish magazine, 1898.","\u003ca class=\"\" href=\"https://archive.org/details/1898-home-words-for-heart-hearth.-the-redenhall-harleston-wortwell-parish-magazi/page/n332/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Home Words, Redenhall, Harleston and Wortwell \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"market":["Great Yarmouth market in the 1890s. The spire of St Nicholas’s rises above the stalls.","\u003ca class=\"\" href=\"https://www.loc.gov/resource/ppmsc.09028/\" target=\"_blank\" rel=\"noopener noreferrer\">Library of Congress, Photochrom collection, no. 10246 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_market%2C_Yarmouth%2C_England-LCCN2002708287.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Public domain \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"road":["Bunting over The Thoroughfare, Harleston, in April 2021.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:-2021-04-24_The_Thoroughfare%2C_Harleston%2C_Norfolk.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Christopher Hilton \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"shore":["Bujumbura and Lake Tanganyika, seen from the hills in 2006.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Bujumbura.JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Attributed to Tequendamia \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Public domain"],"works":["The iron frame of gasholder no. 13 at the Old Kent Road works in 2022.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Gasholder_Number_13%2C_Old_Kent_Road_%2801%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Doyle of London \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"bank":["St George the Martyr, Southwark, on a December evening in 2007.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:St_George_the_Martyr%2C_Borough_IMG_4516.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">LoopZilla \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"menin":["The Menin Gate in Ypres, photographed in 2007. Edwin’s name is among those on the memorial.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:The_Menin_Gate_Memorial_in_leper_%28Ypres%29%2C_Belgium_%281059339251%29.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jim Linwood \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY 2.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"],"colls":["The Sudan detachment of the Royal Army Medical Corps. Staff-Serjeant Colls stands at the far right of the middle row.","\u003ca class=\"\" href=\"https://archive.org/details/jramc-1914-vol23/page/n687/mode/1up\" target=\"_blank\" rel=\"noopener noreferrer\">Journal of the Royal Army Medical Corps, 1914 \u003ci data-i=\"out\">\u003c/i>\u003c/a> · Corps News, p. 9"],"peabody":["The entrance from Blackfriars Road, September 2019. Look for the name in the stone above the lamp.","\u003ca class=\"\" href=\"https://commons.wikimedia.org/wiki/File:Peabody_Estate_01.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Jwslubbock \u003ci data-i=\"out\">\u003c/i>\u003c/a> · \u003ca class=\"\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC BY-SA 4.0 \u003ci data-i=\"out\">\u003c/i>\u003c/a>"]}}
 /* A drawing is a series of pencil marks in paper coordinates. Strokes are
    generated once, then accumulated onto an off-screen sheet as the page opens.
    No network resources, bitmap tracing or film playback are involved. */
@@ -2784,6 +2829,112 @@ drawings.milk=p=>{
  })
 }
 
+drawings.twoNames=p=>{
+ function slip(x,y,a,town,date,line,number,col,mark){
+  p.at(x,y,1,a,q=>{
+   q.shade(13,121,330,33,145,wood)
+   part(q,[-314,-127,314,-127,312,124,310,129,-314,128],cap,.3,6,-.93,2.1,wood)
+   q.l(-310,-122,309,-122,1.65,.83,white)
+   q.l(-296,113,300,113,1,.46,stone)
+   q.l(-295,-52,294,-52,2,.65,col);q.l(-295,-46,294,-46,1,.64,col)
+   q.l(-295,54,294,54,1.3,.7,sea)
+   q.text(-272,-73,town,32,{col,weight:650,align:'left',track:2})
+   q.text(266,-73,date,30,{col,weight:580,align:'right'})
+   q.text(-258,24,'Gilvear,',53,{align:'left',style:'italic'})
+   q.text(-48,24,line,57,{align:'left',style:'italic'})
+   q.text(257,94,number,32,{align:'right',col:graphite})
+   if(mark){
+    q.at(28,7,1,.21,r=>{
+     r.arc(0,0,20,36,2.8,.89,russet,-.56,6.14)
+     r.arc(2,1,21,35,1.45,.58,russet,1.9,5.03)
+    })
+   }
+  })
+ }
+ slip(427,232,-.112,'CARDIFF','1937','Ardwyn E.','11a   427',berry,true)
+ slip(552,507,.078,'BROMLEY','1963','Arwyn E.','5b   481',moss,false)
+ oldKey(p,192,521,.91,-1.2)
+}
+drawings.riveter=p=>{
+ // The shapes are illustrative. No named vessel is implied.
+ clouds(p,363,155,1.15);clouds(p,744,176,1)
+ birds(p,480,105,.85,5)
+ p.l(52,490,964,490,2.2,.42,blue)
+ for(let j=0;j<108;j++){
+   const x=p.f(90,904),y=p.f(497,665)
+   p.l(x-30,y,x+p.f(0,45),y+p.around(3),p.f(.8,2.9),p.f(.2,.57),sea)
+ }
+ // Warehouses on the far quay.
+ for(let x of [105,222,362,720,830]){
+   const y=p.f(367,419)
+   part(p,[x,478,x,y,x+53,y-43,x+107,y,x+107,478],tan,.23,5,1.2,1.3,lightInk)
+   p.line([x-5,y,x+53,y-48,x+112,y],3,.62,graphite)
+   for(let j=0;j<3;j++)slab(p,x+8+j*34,y+5,19,21,blue,.44,4,1.37)
+ }
+ // Dockside lattice crane, boom, cables and hook.
+ p.shade(211,529,172,20,110,graphite)
+ const frame=(x1,y1,x2,y2,w,h,n)=>{
+    let a=Math.atan2(y2-y1,x2-x1),len=Math.hypot(x1-x2,y1-y2)
+    p.at(x1,y1,1,a,q=>{
+      part(q,[0,-w,len,-h,len,h,0,w],stone,.28,6,.8,2.9)
+      for(let j=0;j<n;j++){
+        let x=j*len/n,X=(j+1)*len/n,r=mix(w,h,j/n),R=mix(w,h,(j+1)/n)
+        q.line([x,-r,X,R,X,-R,x,r],2,.88,soot)
+      }
+    })
+ }
+ frame(122,482,190,290,16,10,6);frame(276,481,208,287,16,10,6)
+ p.l(156,399,247,399,5,.89,graphite)
+ p.line([100,475,186,305,291,474],4,.77,ink)
+ frame(199,260,385,95,17,8,9)
+ p.line([129,259,172,122,386,91],2.4,.84,ink)
+ p.line([153,260,172,122,202,249],3,.9,graphite)
+ p.l(180,128,381,97,1.6,.65,ink)
+ slab(p,110,235,126,64,field,.54,4,-.83)
+ for(let x of [123,155,187])slab(p,x,247,26,30,blue,.6,4,-.88)
+ slab(p,91,294,174,15,wood,.72)
+ p.disk(386,96,9,9,ink,1.5);p.l(391,97,391,232,1.9);p.l(381,96,381,232,1.7)
+ p.disk(386,233,9,13,bronze,2)
+ p.bez(386,242,409,268,365,269,374,249,4)
+ part(p,[68,474,365,474,383,527,74,528],wood,.55,5,1.14)
+ for(let x=86;x<381;x+=67)slab(p,x,484,19,81,wood,.72,4,1.46)
+ // Tramp steamer with a riveted hull and a high bow.
+ p.shade(610,572,284,25,160,blue)
+ p.l(747,443,740,156,6);p.l(710,201,776,195,3)
+ p.line([643,362,740,158,866,365],1.5,.78,graphite)
+ p.line([528,354,740,186,818,373],1.4,.71,graphite)
+ p.at(522,358,1,-.1,q=>{
+   slab(q,-33,-165,67,186,brick,.75,4,1.4)
+   slab(q,-35,-166,71,38,soot,.9,3,-1)
+   q.disk(0,-165,35,7,soot,2)
+   q.l(-26,-124,-26,-22,4,.72,cap)
+ })
+ slab(p,409,320,252,112,stone,.41,5,-1.32)
+ slab(p,556,265,126,61,tan,.54,4,-1.4)
+ for(let x=567;x<675;x+=29)slab(p,x,277,20,27,blue,.72)
+ slab(p,540,257,159,10,wood,.79);slab(p,390,315,297,8,graphite,.72)
+ for(let x=430;x<655;x+=42)p.disk(x,345,10,10,blue,2)
+ for(let x=312;x<894;x+=21){
+    let y=387-Math.max(0,x-635)*.19
+    p.l(x,y,x,y-25,1.9,.89);p.l(x,y-25,x+21,y-25-(x>620?4:0),1.4)
+ }
+ let skin=[274,371,437,388,640,387,899,336,903,366,874,421,843,540,801,569,366,569,327,536,305,470]
+ part(p,skin,blue,.88,4,.98,4)
+ p.hatch(skin,7,-1.08,1.4,.42,soot)
+ part(p,[337,543,836,535,815,568,365,572],brick,.82,5,1.03)
+ p.line([275,379,434,394,638,394,898,345],3.4,.8,white)
+ p.line([310,456,479,467,763,451,868,430],1.7,.81,soot)
+ for(let x=345;x<=830;x+=45)p.disk(x,423-Math.max(0,x-650)*.23,7,7,soot,1.8,cap)
+ for(let j=0;j<9;j++){
+   let x=361+j*56
+   for(let y=478;y<537;y+=9)p.disk(x,y,1.9,1.9,cap,0,ink,.78)
+   p.l(x+4,470,x+4,538,1.3,.52,ink)
+ }
+ p.l(276,451,319,482,4,.86,soot)
+ p.shade(619,570,268,10,80,blue)
+ p.text(512,706,'Cardiff docks',41,{style:'italic',col:blue})
+}
+
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>Array.from(e.querySelectorAll(s))
 const icons={
  arrow:'M3 12h17m-7-7 7 7-7 7',left:'M21 12H4m7-7-7 7 7 7',down:'M12 3v17m-7-7 7 7 7-7',up:'M12 21V4m-7 7 7-7 7 7',
@@ -2812,9 +2963,9 @@ const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[’'\u0300-\u036f]/g,'').trim()
 const branch=k=>k==='john'?'John’s family':'Gillian’s family'
 const pathFor=id=>{const arr=[];while(id){arr.unshift(id);id=people[id][1]}return arr}
-const aliases={auntWin:'aunt winifred winifred riches winnifred',winnie:'winifred riches winnifred nuthall winnie',lionel:'uncle lionel milkman',gordon:'uncle gordon milkman'}
+const aliases={arwyn:'ardwyn e gilvear gilvia',auntWin:'aunt winifred winifred riches winnifred',winnie:'winifred riches winnifred nuthall winnie',lionel:'uncle lionel milkman',gordon:'uncle gordon milkman'}
 const familiarName=id=>id==='steve'?people[id][3]:people[id][0]
-const special=k=>/brother|sister|possible|likely/i.test(people[k][2])
+const special=k=>/brother|sister|husband|possible|likely/i.test(people[k][2])
 const symbol=k=>'<i data-i="'+k+'"></i>'
 const jumpTo=id=>document.getElementById(id)
 const here=c=>chapters[current]===c?' aria-current="location"':''
@@ -2996,6 +3147,11 @@ function resultList(){
 // A name can be certain even when the link to a particular household is not.
 // Use the closest unsettled relationship in the path, with its own evidence.
 const evidenceByChild={
+ arwyn:'Arwyn was Connie’s second husband and Gillian’s stepdad. The couple appear together in the Dulwich electoral register. The 1937 birth index spells his name Ardwyn.',
+ cecil:'Cecil was Arwyn’s dad. His parents’ household in 1911 includes a one-year-old Cecil. Robert names him as his son. The ages and number of children suggest that Mary was his mum.',
+ audrey:'Audrey Swinford married Cecil Gilvear in Cardiff in 1936. Swinford is the mother’s maiden name beside Arwyn’s entry in the birth index.',
+ robertG:'Robert was the father of Cecil and the grandfather of Arwyn. In 1911 he worked on ships at Cardiff docks.',
+ maryG:'Mary was Robert’s wife and probably Cecil’s mum. The five younger children at home in 1911 fit the number of surviving children she gave for the marriage.',
  auntWin:'John’s aunt Winnifred was his dad Alexander’s older sister. She was five when the family were living in Leyton in 1911. John’s mum, Winifred Nuthall, was four and living in Brighton.',
  lionel:'John’s uncle Lionel was Alexander’s older brother. He was a milkman. He and Alexander were both at 31 Bellwood Road in 1939.',
  gordon:'John’s uncle Gordon was the youngest of the Riches brothers. He signed as a witness when John’s parents married. Like his brother Lionel, he delivered milk.',
@@ -3012,7 +3168,7 @@ const evidenceByChild={
  elizabeth:'The 1911 census names Elizabeth as William’s daughter. It also names his wife Jane. It doesn’t give Jane’s maiden name.'
 }
 function linkNote(id){
- if(['winnie','alex','frederick','steve','auntWin','lionel','gordon'].includes(id))return '<p class="kinNote">'+safe(evidenceByChild[id==='frederick'?'alex':id])+'</p>'
+ if(['winnie','alex','frederick','steve','auntWin','lionel','gordon','arwyn','cecil','audrey','robertG','maryG'].includes(id))return '<p class="kinNote">'+safe(evidenceByChild[id==='frederick'?'alex':id])+'</p>'
  const uncertain=pathFor(id).reverse().find(k=>/possible|likely/i.test(people[k][2]))
  if(!uncertain)return ''
  const why=id==='decorator'?evidenceByChild.walter:uncertain==='stanley'?'Stanley’s name and the family dates fit. We still need a record naming his parents before we can say he was Ada’s cousin.':
