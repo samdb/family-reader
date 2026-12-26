@@ -599,6 +599,13 @@ figcaption:empty{display:none}
  .kinStep b span,.kinStep small span{display:inline}
  .kinStep small em{display:none}
 }
+@media(max-width:715px){
+ #familyLine[data-route="mansfield"] .kinStep small span{display:none}
+ #familyLine[data-route="mansfield"] .kinStep small em{display:inline}
+ #familyLine[data-route="mansfield"] .kinStep:nth-child(-n+2){flex:.8}
+ #familyLine[data-route="mansfield"] .kinStep:nth-child(3){flex:1.11}
+ #familyLine[data-route="mansfield"] .kinStep:last-child{flex:1.32}
+}
 @media(max-width:484px){
  #familyLine[data-route="meadow"] .kinStep:nth-last-child(-n+2){flex:1.13}
  #familyLine[data-route="parents"] .kinStep:last-child{flex:1.13}
@@ -3262,28 +3269,29 @@ const chapters=[
   plate:'What John’s creditors could claim, September 1888',alt:'A pencil drawing of the Gazette entry for John Bell and Co. The dividend column reads eight and three-quarter pence.',
   note:'The High Court delayed John’s discharge from bankruptcy by three months. Eightpence three farthings was less than 4p in the pound. The notices name his business, John Bell and Co., but none of his children. The 1891 census puts a son called Sidney, aged eighteen, at number 94. His age and birthplace fit David’s grandad.',refs:['receiving','discharge','dividend','bothShops','linen','iron71','dock91','laterShops','oldPence','bell01','john72','iron81']},
 
- {id:'camp',name:'Mary and Ellen in Ireland',title:'Mary’s little sister <i>Ellen</i>',when:'The Curragh, County Kildare',photos:['camp','curragh'],
-  copy:['David’s granny Mary Mansfield was born in January 1879 at the Curragh, an army camp in County Kildare. Her dad, John Philip Mansfield, was a sergeant in the Royal Engineers.',
-  'Her mum was Mary too, Mary Meadus before she married. Little Mary was nineteen months old when her sister Ellen Louisa was born at the camp.',
-  'Most of the camp was built of wood in those days. As many as four families could share one of the long huts.'],
+ {id:'amy',name:'Amy, Mary and Ellen Mansfield',title:'The Mansfield <i>sisters</i>',when:'The Curragh, County Kildare',photos:['amy'],
+  copy:['Amy, Mary and Ellen Mansfield were all born at the Curragh, an army camp in County Kildare. Mary, the middle one of the three, was David’s granny.',
+  'Amy was born on 5 December 1873. Five days later her dad, John Philip Mansfield, went to register her birth. He was a corporal in the Royal Engineers.',
+  'On the fifth line of the page you can see his signature and the name of the girls’ mum, Mary Mansfield, formerly Meadus.',
+  'So far that one line is all I’ve found of Amy.'],
+  captions:['The Curragh about 1860, with two little windows propped open and a tent in front of the clock tower.'],
+  note:'Look for entry 231 in the left margin. Amy’s dad signed as John P Mansfield. The two later birth entries give the same parents. The photograph was taken about thirteen years before Amy was born.',
+  refs:['amyBirth','mary','ellen','bell01','hut']},
+
+ {id:'camp',name:'Mary and Ellen at the Curragh',title:'Mary and <i>little Ellen</i>',when:'The Curragh, 1879–80',photos:['camp','curragh'],
+  copy:['Five years after Amy’s birth, John Mansfield went to register another daughter. This time the baby and her mum were both called Mary.',
+  'The baby was David’s granny, born on 16 January 1879. By then her dad had gone up a rank in the Royal Engineers, from corporal to sergeant.',
+  'Mary was nineteen months old when her little sister Ellen Louisa was born on 31 August 1880.',
+  'Most of the buildings at the Curragh were wooden huts. Some had been divided up so that four families could live in one hut.'],
   captions:['The Curragh about 1860. A sentry stands by his box on the right.','The new post office at the Curragh. The sheep had the run of the road.'],
-  note:'Mary was born on 16 January 1879. Her father registered the birth six days later. Ellen arrived on 31 August 1880. A plan of the married quarters shows how a hut could be divided up. I don’t know which quarters the Mansfields had.',refs:['mary','ellen','bell01','hut','campMap','nlihuts','campPost']},
+  note:'John registered Mary’s birth six days after she was born. The left edge of Ellen’s entry is missing, but her birthday and both parents’ names are legible. The post office in the second picture was built in 1899 and 1900.',refs:['amyBirth','mary','ellen','bell01','hut','campMap','nlihuts','campPost']},
 
  {id:'hut',name:'The middle door',title:'The middle <i>door</i>',when:'Married quarters at the Curragh',draw:'fourQuarters',
-  copy:['This hut has three doors at the front, but the plan shows four rooms, one for each family. These were married quarters at the Curragh, the army camp in Ireland where David’s granny Mary Mansfield was born.',
-  'The middle door opens into a passage that runs straight through to the back. There are two doors on the left and two on the right.',
-  'Behind each door was a room about sixteen feet by ten. That one room was a family’s whole home. Each fireplace backed on to the one next door.',
-  'Mary was only nineteen months old when her sister Ellen was born. If the Mansfields had a room like this, they needed space for a cot for Ellen and somewhere for Mary to sleep as well.'],
+  copy:['From the front you can only see three doors. Yet four families could live in a hut like this at the Curragh, where David’s granny Mary Mansfield and her sisters were born.',
+  'The clue is in the plan. The middle door opened into a passage that ran straight through to the back. Off it were four more doors, two on the left and two on the right.',
+  'Each led to a room about sixteen feet by ten, with a fireplace backing on to the one next door. That one room was a family’s whole home.'],
   plate:'A hut divided into four homes',alt:'A timber hut with three doors and two chimneys. The plan below shows four rooms, each with its own way out through a porch and another door into the shared passage.',
-  note:'The army converted 114 huts between 1867 and 1869. Stephen Coy’s drawing, after the plan at The National Archives, gives each room as 4.8 metres by 3. I’ve drawn an example. I don’t know which quarters the Mansfield family had.',refs:['hut','mary','ellen','hutsCount','hutsExcluded']},
-
- {id:'amy',name:'Mary’s older sister Amy',title:'An older sister <i>called Amy</i>',when:'The Curragh, December 1873',photos:['amy'],
-  copy:['David’s granny Mary Mansfield had an older sister called Amy. Both girls were born at the Curragh, an army camp in Ireland.',
-  'On 10 December 1873 their dad, John Philip Mansfield, went to register Amy’s birth. She was five days old. On the fifth line of the register you can see his signature and the name of the girls’ mum, Mary Meadus.',
-  'When Amy was born, John was a corporal. Five years later, when he went to register Mary, he was a sergeant.'],
-  captions:['The camp about 1860. Two little windows propped open and a tent in front of the clock tower.'],
-  note:'Amy was born on 5 December 1873. Look for 231 in the left margin and read across. I haven’t found her again in the records yet. The photograph was taken about thirteen years before her birth. I don’t know which hut the family lived in.',
-  refs:['amyBirth','mary','ellen','bell01','hut']},
+  note:'The army converted 114 huts between 1867 and 1869. Stephen Coy’s drawing, after the plan at The National Archives, gives each room as 4.8 metres by 3. We don’t know which quarters the Mansfields had.',refs:['hut','amyBirth','mary','ellen','hutsCount','hutsExcluded']},
 
  {id:'forty',name:'The other Mary Mansfield',title:'The other <i>Mary Mansfield</i>',when:'Census night, 2 April 1911',draw:'twoMarys',
   copy:['Two girls called Mary Mansfield were born six months apart in the same part of County Kildare. David’s granny was the daughter of an army sergeant at the Curragh. The other Mary lived at Morristown Lattin with her father George, a landowner. It would have been easy to pick the wrong one.',
@@ -3347,11 +3355,11 @@ const chapters=[
   refs:['wool39','pring39','pring21','reg39','family']},
 
  {id:'sisters',name:'Mary and Ellen in Lee',title:'The sisters from <i>the Curragh</i>',when:'Lee, 1939',draw:'hills',
-  copy:['David’s granny Mary Bell was nineteen months old when her younger sister Ellen Mansfield was born at the Curragh in Ireland. Nearly sixty years later the two of them were living under the same roof, at 13 Aislibie Road in Lee.',
-  'Mary turned sixty in January 1939. Ellen’s fifty-ninth birthday fell on the last day of August, three days before Britain went to war.'],
+  copy:['Nearly sixty years after their dad registered their births in Ireland, David’s granny Mary Bell and her younger sister Ellen Mansfield were living under the same roof in London. Both sisters are on the page for 13 Aislibie Road in Lee.',
+  'Ellen’s birthday in the 1939 Register is 31 August 1880, just as her dad had recorded it at the Curragh. Mary’s is down as 16 January 1878. Somewhere along the way she’d gained a year.'],
   alt:'A pencil sketch of a lane in County Kildare, with a stone wall and a red door.',
   plate:'A lane in County Kildare, where the Mansfield sisters were born',
-  note:'Ellen gave exactly the birthday her father recorded in Ireland. For Mary the London register says 16 January 1878. I’ve used 1879, the year her father gave when she was six days old.',
+  note:'I’ve used 16 January 1879 for Mary. Her dad registered her birth in Ireland when she was six days old.',
   refs:['mary','ellen','reg39','bell01']},
 
  {id:'windows',name:'Opposite number 13',title:'The gap <i>across the road</i>',when:'Aislibie Road, Lee',draw:'streetCard',
@@ -4727,7 +4735,7 @@ const kinRoutes={
  first:[[6,''],[2,'His dad'],[0,'Victor’s dad'],[1,'Victor’s mum','pair']],
  walter:[[6,''],[2,'His dad'],[12,'Victor’s brother','side'],[0,'Their dad'],[1,'Their mum','pair']],
  meadow:[[6,''],[2,'His dad'],[3,'His mum','pair'],[0,'Victor’s dad'],[1,'Victor’s mum','pair']],
- amy:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[30,'Mary’s sister','side']],
+ mansfield:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[30,'Mary’s older sister','side'],[11,'Mary’s younger sister','side']],
  ellen:[[6,''],[2,'His dad'],[1,'Victor’s mum'],[11,'Mary’s sister','side']],
  lee:[[6,''],[3,'His mum'],[2,'His dad','pair']],
  doris:[[6,''],[3,'His mum'],[2,'His dad','pair'],[17,'Victor’s sister','side']],
@@ -4741,7 +4749,7 @@ const kinRoutes={
 }
 const kinChapters={
  bell:'iron creditors',walter:'bus',meadow:'meadow',
- first:'workshop parade frontage ardgowan plumstead avenue walk waterloo seven windows',mary:'forty',amy:'amy',ellen:'hut camp sisters',lee:'quaggy river',doris:'doris',
+ first:'workshop parade frontage ardgowan plumstead avenue walk waterloo seven windows',mary:'forty hut',mansfield:'amy camp',ellen:'sisters',lee:'quaggy river',doris:'doris',
  brother:'charles',parents:'watergate',cheese:'lane bellstreet call dial',mauds:'lamb violet',
  home:'greenwich',girls:'portrait whatton',both:'letter'
 }
@@ -4751,7 +4759,7 @@ const kinTogether={plumstead:[0,1],walk:[0,1],camp:[1,11],meadow:[2,3],greenwich
 // Paragraph numbers are one-based. Leave the line in place as the emphasis
 // shifts. The initial chapter selection also works before fonts have loaded.
 const kinPassages={
- seven:[[3,0,2],[4,0,1],[5,1]],charles:[[3,5],[4,39]],workshop:[[2,0,1],[3,12],[4,2]],bus:[[2,12],[3,0]],iron:[[3,0]],camp:[[2,11]],hut:[[4,1,11]],
+ seven:[[3,0,2],[4,0,1],[5,1]],charles:[[3,5],[4,39]],workshop:[[2,0,1],[3,12],[4,2]],bus:[[2,12],[3,0]],iron:[[3,0]],camp:[[2,1],[3,11],[4,1,11]],
  quaggy:[[2,2],[4,3]],doris:[[2,3]],meadow:[[3,0,1]],
  portrait:[[2,4,5],[3,5]],lamb:[[4,36]],dial:[[5,18]],
  watergate:[[2,18,19]],whatton:[[2,5],[3,7,29]],
@@ -4807,7 +4815,7 @@ function followFamily(id,mark){
      if(route==='doris')name=i===3?'Doris P.':i===17?'Doris B.':name
      const surname=i===36?'Monk':full.startsWith(name)?full.slice(name.length).trim():full.split(' ').at(-1)
      const display=i===0&&kinRoutes[route].length>4?'John<span> Sidney</span>':name
-     const short={12:'His brother',29:'Her sister',36:'Her aunt',39:'His son'}[i]
+     const short=route==='mansfield'?{30:'Older sister',11:'Younger sister'}[i]:{12:'His brother',29:'Her sister',36:'Her aunt',39:'His son'}[i]
      const relation=i===29?'Pauline’s sister':label
      const caption=short?'<span>'+relation+'</span><em>'+short+'</em>':label
      return '<button type="button" class="kinStep '+kind+'" data-kin="'+i+'" aria-haspopup="dialog" aria-label="'+(relation?relation+', ':'')+full+'. Open family tree"><small>'+caption+'</small><b>'+display+'</b><span>'+surname+'</span></button>'
@@ -5706,11 +5714,11 @@ function albumBranches(){
    20:'Rose Louise',21:'Lena Maud',36:'Violet Revell Great-aunt Violet',42:'Leonard F W Revell'}
  const also={
    0:'parade frontage ardgowan plumstead avenue walk iron seven bus sisters meadow windows',
-   1:'plumstead workshop walk hut amy forty sisters seven windows',2:'waterloo doris meadow river',3:'quaggy meadow river',
+   1:'plumstead workshop walk amy hut forty sisters seven windows',2:'waterloo doris meadow river',3:'quaggy meadow river',
    4:'portrait',5:'portrait greenwich charles lamb lane bellstreet call violet',6:'workshop portrait',7:'whatton letter',
-   8:'camp hut plumstead',9:'amy hut',10:'creditors plumstead',11:'camp hut',12:'workshop seven',13:'workshop seven',
+   8:'camp hut plumstead',9:'amy hut',10:'creditors plumstead',11:'camp hut amy',12:'workshop seven',13:'workshop seven',
    14:'seven',15:'workshop',16:'seven',17:'seven sisters',18:'charles lamb',19:'watergate charles lamb',
-   20:'watergate',21:'watergate',22:'watergate',23:'lamb violet',24:'lamb charles violet',29:'whatton',30:'camp',33:'creditors',34:'creditors',35:'plumstead'
+   20:'watergate',21:'watergate',22:'watergate',23:'lamb violet',24:'lamb charles violet',29:'whatton',30:'camp hut',33:'creditors',34:'creditors',35:'plumstead'
  }
  const persons=Object.fromEntries(people.map(([name,hint,bio,chapter],i)=>{
    const stories=[...new Set([chapter,...(also[i]||'').split(' ').filter(Boolean)])]
