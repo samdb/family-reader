@@ -618,8 +618,17 @@ figcaption:empty{display:none}
 #detail .birthOrder button:hover span{text-decoration:underline}
 #detail .birthOrder+small+h3{margin-top:28px}
 
-/* A sketch in the margin of the Greenwich story opens the old street plan. */
-.greenwichPlan{margin:1.12em auto .96em;max-width:530px}
+/* Keep the map with the photograph, alongside the uninterrupted story. */
+#chapter-call .drawing{gap:clamp(13px,2vw,28px)}
+#chapter-call .greenwichPlan{max-width:440px;margin:0 auto}
+@media(min-width:821px){
+ #chapter-call{grid-template-areas:"words pictures"}
+ #chapter-call .mount img{max-height:clamp(280px,40svh,475px)}
+}
+@media(max-width:820px){
+ #chapter-call .greenwichPlan{max-width:375px}
+ #chapter-call .archives{margin-top:10px}
+}
 .greenwichPlan>button{display:block;width:100%;cursor:zoom-in}
 .greenwichPlan>button svg{width:100%;height:auto}
 .greenwichPlan figcaption{margin:2px auto 0}
@@ -4941,7 +4950,7 @@ function storyPage(c,i){
    if(c.id==='windows')p=p.replace('a map of Lee','<a href="'+shelf.aisMap[3]+'" target="_blank" rel="noopener noreferrer">a map of Lee</a>').replace('a card for Aislibie Road','<a href="'+shelf.warCard[3]+'" target="_blank" rel="noopener noreferrer">a card for Aislibie Road</a>')
    if(c.id==='bellstreet')p=p.replace('the council’s list','<a href="'+shelf.laneWorks[3]+'" target="_blank" rel="noopener noreferrer">the council’s list</a>')
    if(c.id==='frontage')p=p.replace('white KÖY sign', '<button class="mapLink" type="button" data-royal="0" aria-haspopup="dialog">white KÖY sign</button>').replace('driving a bus','<a data-go="bus" href="#bus">driving a bus</a>')
-   if(c.id==='call'&&paragraph===1)return '<p>'+p.replace('Thames Street','<button class="mapLink" data-lane="1" aria-haspopup="dialog">Thames Street</button>')+'</p>'+greenwichPlan()
+   if(c.id==='call')p=p.replace('Thames Street','<button class="mapLink" data-lane="1" aria-haspopup="dialog">Thames Street</button>')
    if(c.id==='whatton')p=p.replace('East Midlands Oral History Archive','<a href="'+shelf.whattonMums[3]+'" target="_blank" rel="noopener noreferrer">East Midlands Oral History Archive</a>')
    if(c.id==='parade'&&paragraph===1)return '<p>'+p.replace('1906','<a href="'+shelf.roy06[3]+'" target="_blank" rel="noopener noreferrer">1906</a>')+'</p>'+paradeInvitation()
    if(c.id==='quaggy'||c.id==='meadow'){
@@ -4960,7 +4969,7 @@ function storyPage(c,i){
    c.id==='letter'?'<div class="endLinks">'+show('write','Write a memory','secondary','note')+show('years','Year by year','secondary','years')+notes+'</div>':c.visit?'<div class="visitRow">'+visitStreet(c.visit)+notes+'</div>':notes
  return '<article id="chapter-'+c.id+'" class="spread'+(i?'':' cover')+'" aria-labelledby="title-'+c.id+'">'+
    '<div class="prose">'+before+heading+(content?'<div class="copy">'+content+'</div>':'')+after+'</div>'+
-   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
+   '<div class="drawing'+(c.photos?.length>1?' pair':'')+'">'+albumPicture(c)+(c.id==='call'?greenwichPlan():'')+'</div>'+(c.photos&&c.draw?pencilPlate(c):'')+movie(c)+'</article>'
 }
 el('story').innerHTML=chapters.map(storyPage).join('')
 const spreads=Array.from(document.querySelectorAll('.spread'))
